@@ -345,6 +345,8 @@
         const bar = document.getElementById(`lc-${key}-bar`);
         if (bar) bar.style.width = `${Math.max(0, Math.min(100, count / denominator * 100))}%`;
       });
+      const heroTotal = document.getElementById('hero-lc-total');
+      if (heroTotal && Number.isFinite(values.total)) heroTotal.textContent = format(values.total);
       status.classList.add('is-live');
       status.innerHTML = '<span class="lc-sync-dot"></span>LIVE PROFILE · UPDATED JUST NOW';
     };
@@ -362,29 +364,19 @@
   // ═════════════════════════════════════════════════════════════════════════
   // INITIALIZATION
   // ═════════════════════════════════════════════════════════════════════════
-  function initIntro() {
-    const intro = document.getElementById('intro-sequence');
-    const skip = document.getElementById('intro-skip');
-    if (!intro) return;
-
-    let finished = false;
-    const finish = () => {
-      if (finished) return;
-      finished = true;
-      intro.classList.add('is-done');
-      document.documentElement.classList.add('intro-finished');
-      window.setTimeout(() => intro.remove(), 1050);
-    };
-
-    if (skip) skip.addEventListener('click', finish);
-    window.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !finished) finish();
-    }, { once: true });
-    window.setTimeout(finish, 3100);
+  // Open the collapsed credentials list when a link points inside it.
+  function initCredentialDisclosure() {
+    const more = document.getElementById('cred-more');
+    if (!more) return;
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target && more.contains(target)) more.open = true;
+      });
+    });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    initIntro();
     initTypewriter();
     init3DTilt();
     initProjectFilters();
@@ -393,5 +385,6 @@
     initEmailCopy();
     initMobileMenu();
     initLeetCodeStats();
+    initCredentialDisclosure();
   });
 })();

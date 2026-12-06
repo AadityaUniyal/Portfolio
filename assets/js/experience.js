@@ -2,7 +2,7 @@
 (() => {
   const root = document.documentElement;
   const picker = document.getElementById('theme-select');
-  const savedTheme = localStorage.getItem('portfolio-theme') || 'studio';
+  const savedTheme = 'studio';
   root.dataset.theme = savedTheme;
   if (picker) {
     picker.value = savedTheme;
@@ -15,9 +15,9 @@
   // Treat each major chapter as a distinct visual world while the reader moves.
   const sceneSections = [...document.querySelectorAll('[data-scene]')];
   const sceneNames = {
-    gdg: 'GDG LEADERSHIP', systems: 'HOW I BUILD', impact: 'BUILDING IMPACT',
+    gdg: 'INTRO', experience: 'EXPERIENCE', systems: 'HOW I BUILD', impact: 'BUILDING IMPACT',
     projects: 'PROJECT WORLDS', leetcode: 'LEETCODE / PRACTICE', skills: 'ENGINEERING TOOLKIT',
-    community: 'COMMUNITY & EXPERIENCE', credentials: 'CREDENTIALS / LEARNING', contact: 'LET’S BUILD TOGETHER'
+    community: 'LEADERSHIP', credentials: 'CREDENTIALS / LEARNING', contact: 'LET’S BUILD TOGETHER'
   };
   const sceneName = document.getElementById('world-hud-name');
   const sceneCount = document.getElementById('world-hud-count');

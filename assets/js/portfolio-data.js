@@ -97,7 +97,7 @@ window.PORTFOLIO_DATA = {
   ],
   experience: [
     {
-      role: "AI Engineering Intern", company: "Cenlub Systems", type: "Internship", duration: "May 2026 – July 2026", location: "India",
+      role: "Artificial Intelligence Intern", company: "ANSWRS by Cenlub Systems", type: "Internship", duration: "May 2026 – Aug 2026", location: "Remote",
       bullets: [
         "Worked on an AI-assisted document workflow for engineering RFQs, structuring source information for review.",
         "Built an extraction and validation flow with a human review step for fields that need confirmation.",
