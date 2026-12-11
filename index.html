@@ -10,9 +10,20 @@
   <meta property="og:title" content="Aaditya Uniyal | Software Engineer — AI &amp; Backend">
   <meta property="og:description" content="Two AI internships, five end-to-end products, 600+ LeetCode problems, GDG on Campus Lead. Open to internships.">
   <meta property="og:type" content="website">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://aadityauniyal.vercel.app/">
+  <meta property="og:url" content="https://aadityauniyal.vercel.app/">
+  <meta property="og:site_name" content="Aaditya Uniyal">
+  <meta property="og:image" content="https://aadityauniyal.vercel.app/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aaditya Uniyal — Software Engineer, AI and Backend">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://aadityauniyal.vercel.app/assets/images/og-card.png">
 
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22><text y=%2222%22 font-size=%2222%22>⚡</text></svg>">
 
   <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,6 +38,8 @@
   <link rel="stylesheet" href="assets/css/experience.css">
   <link rel="stylesheet" href="assets/css/intro.css">
   <link rel="stylesheet" href="assets/css/recruiter.css">
+  <link rel="stylesheet" href="assets/css/leetcode.css">
+  <link rel="stylesheet" href="assets/css/mobile.css">
   <script>try{if(sessionStorage.getItem('au-intro-seen')==='1'&&!/[?&]intro=1/.test(location.search))document.documentElement.classList.add('intro-skipped')}catch(e){}</script>
   <noscript><style>.cine-intro{display:none}</style></noscript>
   <meta name="theme-color" content="#101210">
@@ -51,7 +64,7 @@
         <div class="ci-terminal" aria-label="Loading profile">
           <div class="ci-terminal-bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="ci-line"><span>~$</span><span>whoami --verbose</span></div>
-          <div class="ci-line"><span>›</span><span>loading projects</span><b>5 shipped · 3 live</b></div>
+          <div class="ci-line"><span>›</span><span>loading projects</span><b>5 built · 2 live</b></div>
           <div class="ci-line"><span>›</span><span>loading experience</span><b>2 AI internships</b></div>
           <div class="ci-line"><span>›</span><span>verifying credentials</span><b>Oracle · Google · Microsoft · AWS</b></div>
           <div class="ci-line"><span>›</span><span>leetcode.solved</span><b>600+</b></div>
@@ -75,7 +88,7 @@
         <p class="ci-kicker">The record so far</p>
         <div class="ci-stats">
           <div class="ci-stat" style="--i:0;--c:#7ee0c3"><strong data-count="600" data-suffix="+">0</strong><span>Problems solved</span><small>LeetCode · data structures &amp; algorithms</small></div>
-          <div class="ci-stat" style="--i:1;--c:#8fb8ff"><strong data-count="5" data-pad="2">00</strong><span>End-to-end products</span><small>3 with live demos</small></div>
+          <div class="ci-stat" style="--i:1;--c:#8fb8ff"><strong data-count="5" data-pad="2">00</strong><span>End-to-end products</span><small>2 with live demos</small></div>
           <div class="ci-stat" style="--i:2;--c:#ffc46b"><strong data-count="2" data-pad="2">00</strong><span>AI internships</span><small>FlyRank AI · ANSWRS by Cenlub</small></div>
           <div class="ci-stat" style="--i:3;--c:#f49ad8"><strong data-count="40" data-suffix="+">0</strong><span>Certifications &amp; badges</span><small>Oracle · Google Cloud · Microsoft · AWS</small></div>
         </div>
@@ -85,10 +98,10 @@
       <section class="ci-scene" data-label="04 · WORK" data-duration="3300" aria-hidden="true">
         <p class="ci-kicker">What I’ve built</p>
         <div class="ci-projects">
-          <div class="ci-project" style="--i:0"><b>BarrierLens</b><small>Agentic accessibility testing</small></div>
-          <div class="ci-project" style="--i:1"><b>Quorum OS</b><small>7-agent document intelligence</small></div>
-          <div class="ci-project" style="--i:2"><b>DarkStori</b><small>Quick-commerce ops + forecasting</small></div>
-          <div class="ci-project" style="--i:3"><b>Fitness_Smarty</b><small>YOLOv8 + Gemini meal vision</small></div>
+          <div class="ci-project" style="--i:0"><b>BarrierLens</b><small>Keyboard-only accessibility agent</small></div>
+          <div class="ci-project" style="--i:1"><b>Quorum OS</b><small>Invoices checked, not trusted</small></div>
+          <div class="ci-project" style="--i:2"><b>DarkStori</b><small>Markdown pricing for perishables</small></div>
+          <div class="ci-project" style="--i:3"><b>Fitness_Smarty</b><small>Rules decide, the model narrates</small></div>
           <div class="ci-project" style="--i:4"><b>MiniCloud</b><small>Local AWS in Spring Boot</small></div>
         </div>
         <div class="ci-marquee" aria-hidden="true"><div class="ci-track">
@@ -96,8 +109,8 @@
           <span>Python</span><span>Java</span><span>TypeScript</span><span>FastAPI</span><span>Spring Boot</span><span>Next.js</span><span>React</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>GitHub Actions</span>
         </div></div>
         <div class="ci-marquee reverse" aria-hidden="true"><div class="ci-track">
-          <span>Agentic workflows</span><span>LLM apps</span><span>YOLOv8</span><span>Gemini</span><span>Groq</span><span>XGBoost</span><span>Prophet</span><span>Vector search</span><span>OCI</span><span>Azure</span><span>Google Cloud</span><span>AWS</span>
-          <span>Agentic workflows</span><span>LLM apps</span><span>YOLOv8</span><span>Gemini</span><span>Groq</span><span>XGBoost</span><span>Prophet</span><span>Vector search</span><span>OCI</span><span>Azure</span><span>Google Cloud</span><span>AWS</span>
+          <span>Agentic workflows</span><span>LLM apps</span><span>YOLOv8</span><span>Gemini</span><span>Groq</span><span>LightGBM</span><span>Dynamic programming</span><span>Vector search</span><span>OCI</span><span>Azure</span><span>Google Cloud</span><span>AWS</span>
+          <span>Agentic workflows</span><span>LLM apps</span><span>YOLOv8</span><span>Gemini</span><span>Groq</span><span>LightGBM</span><span>Dynamic programming</span><span>Vector search</span><span>OCI</span><span>Azure</span><span>Google Cloud</span><span>AWS</span>
         </div></div>
       </section>
 
@@ -198,13 +211,13 @@
             </div>
 
             <p class="hero-bio">
-              I’m <strong>Aaditya Uniyal</strong>, a Computer Science student at Graphic Era University. I’ve completed <strong>two AI internships</strong> (FlyRank AI and ANSWRS by Cenlub), shipped <strong>five end-to-end products</strong> across agents, computer vision, forecasting and cloud, and I lead <strong>GDG on Campus Graphic Era</strong>.
+              I’m <strong>Aaditya Uniyal</strong>, a Computer Science student at Graphic Era University. I’ve completed <strong>two AI internships</strong> (FlyRank AI and ANSWRS by Cenlub), shipped <strong>five end-to-end products</strong> across AI agents, accessibility, pricing and cloud, and I lead <strong>GDG on Campus Graphic Era</strong>.
             </p>
 
             <ul class="hero-proof" aria-label="Highlights">
               <li><a href="#leetcode"><strong id="hero-lc-total">600+</strong><span>LeetCode problems solved</span></a></li>
               <li><a href="#experience"><strong>02</strong><span>AI internships completed</span></a></li>
-              <li><a href="#projects"><strong>05</strong><span>Products shipped · 3 live</span></a></li>
+              <li><a href="#projects"><strong>05</strong><span>Products built · 2 live</span></a></li>
               <li><a href="#education"><strong>40+</strong><span>Certifications &amp; badges</span></a></li>
             </ul>
 
@@ -247,7 +260,7 @@
           <!-- Right Column: Editorial Portrait Presentation -->
           <div class="hero-image-wrapper">
             <div class="hero-sculpture-scene" aria-hidden="true">
-              <img class="hero-sculpture" src="assets/images/hero-sculpture.png" alt="">
+              <picture><source type="image/webp" srcset="assets/images/hero-sculpture-640.webp 640w, assets/images/hero-sculpture-1100.webp 1100w" sizes="(max-width: 760px) 138vw, 650px"><img class="hero-sculpture" src="assets/images/hero-sculpture.png" alt="" width="1774" height="887" decoding="async"></picture>
             </div>
             <div class="portrait-frame">
               <div class="float-badge badge-top-left">
@@ -264,7 +277,7 @@
               </div>
 
               <div class="portrait-inner">
-                <img src="assets/images/aaditya.jpg" alt="Aaditya Uniyal" class="portrait-img">
+                <picture><source type="image/webp" srcset="assets/images/aaditya-480.webp 480w, assets/images/aaditya-800.webp 800w" sizes="(max-width: 760px) 80vw, 420px"><img src="assets/images/aaditya.jpg" alt="Aaditya Uniyal" class="portrait-img" width="1024" height="1024" decoding="async" fetchpriority="high"></picture>
               </div>
 
               <div class="float-badge badge-bottom-right">
@@ -298,7 +311,7 @@
             <article class="xp-card">
               <header class="xp-head">
                 <div><h3>Artificial Intelligence Intern</h3><p class="xp-org">ANSWRS by Cenlub Systems</p></div>
-                <div class="xp-meta"><span>May – Aug 2026</span><span>Remote · Internship</span></div>
+                <div class="xp-meta"><span>May – Jul 2026</span><span>Remote · Internship</span></div>
               </header>
               <ul class="xp-points">
                 <li>Built an <strong>AI-assisted workflow for engineering RFQ documents</strong> that turns unstructured source material into structured fields ready for review.</li>
@@ -379,26 +392,26 @@
                 <div class="diagram-node-flow">
                   <div class="diagram-node">Web App</div>
                   <span class="diagram-arrow">→</span>
-                  <div class="diagram-node active-pulse" style="border-color: #f59e0b; color: #f59e0b;">Agentic Traversal</div>
+                  <div class="diagram-node active-pulse" style="border-color: #f59e0b; color: #f59e0b;">Keyboard Agent</div>
                   <span class="diagram-arrow">→</span>
-                  <div class="diagram-node">Verified Fixes</div>
+                  <div class="diagram-node">Findings + Report</div>
                 </div>
-                <div class="diagram-caption" style="color: #f59e0b;">Behavioral Accessibility Checks · Code Remediation</div>
+                <div class="diagram-caption" style="color: #f59e0b;">Keyboard traps · Focus order · Silent updates</div>
               </div>
             </div>
 
             <div class="project-content">
               <h3 class="project-title">BarrierLens</h3>
-              <div class="project-tagline">Agentic web accessibility testing and code remediation</div>
+              <div class="project-tagline">Finds accessibility barriers by using the page with only a keyboard</div>
               <p class="project-description">
-                BarrierLens navigates a live web app using keyboard and assistive constraints, checks interactive behavior such as focus order and announcement support, then prepares source-level fixes and an evidence report.
+                BarrierLens drives a website in headless Chromium using only the keyboard. It records where focus goes and what changes after every key press, then flags keyboard traps, tab order that fights the layout, and updates a screen reader would never announce.
               </p>
 
-              <div class="project-proof-line">Flow: target URL → keyboard traversal → behavioral checks → proposed patch and evidence report</div>
+              <div class="project-proof-line">Flow: target URL → guardrails → keyboard step loop → behavioural detectors → WCAG-tagged findings → conformance report</div>
               <p class="project-audience"><span>BUILT TO HELP</span> Engineers catch barriers that appear during real keyboard and assistive-technology use.</p>
 
-              <div class="project-facts"><span>Live demo</span><span>Next.js 15 · React 19</span><span>WCAG behavior checks</span></div>
-              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li>An agent drives a real browser under <strong>keyboard-only and assistive constraints</strong>, catching focus traps, broken focus order and unannounced UI changes that static scanners miss.</li><li>Maps each barrier back to source and <strong>drafts a code patch</strong>, with GitHub pull request generation.</li><li>Produces a <strong>VPAT-style conformance report</strong> that keeps the evidence behind every finding.</li></ul></div>
+              <div class="project-facts"><span>Next.js 15 · Playwright</span><span>Fixtures tested in CI</span><span>140 commits</span></div>
+              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li>A bounded agent presses one key per step; a cheap ranker picks most keys and an <strong>LLM cascade</strong> only steps in when it is unsure.</li><li>Detects traps with <strong>Tarjan’s strongly-connected components</strong> over the focus graph, and disordered tab order with <strong>Kendall τ</strong>.</li><li>An <strong>announcement-gap detector</strong> checks every visible change against live regions and focus; each detector is tested against a seeded fixture in CI.</li></ul></div>
 
               <div class="project-tags">
                 <span class="tech-tag">Next.js</span>
@@ -417,7 +430,6 @@
                   <a href="https://github.com/AadityaUniyal/BarrierLens" target="_blank" rel="noopener noreferrer" class="icon-btn" title="View Source on GitHub">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                   </a>
-                  <a href="http://43.205.254.136" target="_blank" rel="noopener noreferrer" class="project-live-link">Live demo ↗</a>
                 </div>
               </div>
               <a class="project-case-link" href="projects/barrier-lens.html">Read the engineering case study <span aria-hidden="true">↗</span></a>
@@ -428,7 +440,7 @@
           <article class="project-card" data-project-id="fitness-smarty" data-category="ai">
             <div class="project-badge-top">
               <span class="project-index">02 / FITNESS PLATFORM</span>
-              <span class="project-status"><span class="status-dot"></span>Computer Vision</span>
+              <span class="project-status"><span class="status-dot"></span>Applied AI</span>
             </div>
 
             <div class="project-visual">
@@ -436,28 +448,28 @@
               <div class="vision-reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
               <div class="project-diagram-preview">
                 <div class="diagram-node-flow">
-                  <div class="diagram-node">Camera Stream</div>
+                  <div class="diagram-node">Daily Logs</div>
                   <span class="diagram-arrow">→</span>
-                  <div class="diagram-node active-pulse" style="border-color: #10b981; color: #10b981;">YOLOv8 Detection</div>
+                  <div class="diagram-node active-pulse" style="border-color: #10b981; color: #10b981;">Rules + Ranker</div>
                   <span class="diagram-arrow">→</span>
-                  <div class="diagram-node">Gemini Vision</div>
+                  <div class="diagram-node">LLM Summary</div>
                 </div>
-                <div class="diagram-caption" style="color: #10b981;">Meal Scanning · Coaching · Personal Progress</div>
+                <div class="diagram-caption" style="color: #10b981;">Nutrition maths · Recovery · Daily plan</div>
               </div>
             </div>
 
             <div class="project-content">
               <h3 class="project-title">Fitness_Smarty</h3>
-              <div class="project-tagline">AI-assisted fitness, nutrition, and wellness platform</div>
+              <div class="project-tagline">A daily training and nutrition plan where rules decide and a model narrates</div>
               <p class="project-description">
-                Fitness_Smarty combines a React and FastAPI product with meal vision, an AI coach, workout planning, progress tracking, and wellness features. Its hybrid meal flow uses YOLOv8 detection with Gemini analysis; user and activity data persist in a relational database.
+                Fitness_Smarty turns workout, meal, sleep and body logs into one daily plan: what to train, what to eat next, and what to do now. Formulas and a weighted ranker make every decision; a language model only writes a two-sentence summary and is told not to add numbers.
               </p>
 
-              <div class="project-proof-line">Product scope: 30+ dashboard views · 39 API routers · meal vision and coaching workflows</div>
+              <div class="project-proof-line">Flow: log → targets (Mifflin-St Jeor) → recovery score → ranked session and foods → two-sentence summary</div>
               <p class="project-audience"><span>BUILT TO HELP</span> People connect meal logging, training, and progress in one wellness routine.</p>
 
-              <div class="project-facts"><span>39 API routers</span><span>100+ endpoints</span><span>30+ dashboard views</span></div>
-              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li>Designed a <strong>JWT-protected FastAPI backend</strong> with 39 routers and a SQLAlchemy model layer on PostgreSQL or SQLite.</li><li>Built a hybrid meal-vision pipeline: <strong>YOLOv8 detects food items, Gemini reasons about portions and nutrition</strong>.</li><li>Connected coaching, workout planning and progress tracking in one <strong>React + TypeScript</strong> client.</li></ul></div>
+              <div class="project-facts"><span>30 dashboard views</span><span>~300 endpoints</span><span>216 tests</span></div>
+              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li>A <strong>recovery engine</strong> with exponential fatigue decay gates which muscles a <strong>weighted ranker</strong> may pick, plus progressive-overload and plateau rules.</li><li>Meal photos go to <strong>Gemini with a fixed JSON schema</strong>; every AI call has a deterministic fallback, so the app runs with no keys.</li><li>A <strong>FastAPI + SQLAlchemy</strong> backend with JWT auth and encrypted cycle data, and a <strong>React + TypeScript</strong> client in English and Hindi.</li></ul></div>
 
               <div class="project-tags">
                 <span class="tech-tag">Python</span>
@@ -486,7 +498,7 @@
           <!-- PROJECT 03: QUORUM -->
           <article class="project-card" data-project-id="quorum" data-category="cloud ai">
             <div class="project-badge-top">
-              <span class="project-index">03 / DOCUMENT VERIFICATION</span>
+              <span class="project-index">03 / INVOICE VERIFICATION</span>
               <span class="project-status"><span class="status-dot"></span>Document Intelligence</span>
             </div>
 
@@ -495,28 +507,28 @@
               <div class="evidence-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <div class="project-diagram-preview">
                 <div class="diagram-node-flow">
-                  <div class="diagram-node">Documents</div>
+                  <div class="diagram-node">Invoice</div>
                   <span class="diagram-arrow">→</span>
-                  <div class="diagram-node active-pulse" style="border-color: #6366f1; color: #6366f1;">7-Agent Review</div>
+                  <div class="diagram-node active-pulse" style="border-color: #6366f1; color: #6366f1;">Exact Checks</div>
                   <span class="diagram-arrow">→</span>
-                  <div class="diagram-node">Verified Result</div>
+                  <div class="diagram-node">Approve or Review</div>
                 </div>
-                <div class="diagram-caption" style="color: #6366f1;">Document Evidence · Agent Consensus · Deterministic Checks</div>
+                <div class="diagram-caption" style="color: #6366f1;">Decimal arithmetic · Evidence on the page · Confidence gate</div>
               </div>
             </div>
 
             <div class="project-content">
               <h3 class="project-title">Quorum OS</h3>
-              <div class="project-tagline">Document intelligence for financial and legal review</div>
+              <div class="project-tagline">An invoice checker that doesn’t take a model’s word for it</div>
               <p class="project-description">
-                Quorum OS turns financial and legal documents into reviewable findings. A seven-agent workflow combines Groq and Gemini inference with deterministic Python Decimal checks and spatial provenance, so a result can be traced back to its source evidence.
+                Quorum reads an invoice, re-does the arithmetic in exact decimals, finds every extracted value again on the page, and auto-approves only when every check passes. Everything else goes to a person, with the evidence boxed on the page.
               </p>
 
-              <div class="project-proof-line">Design choice: keep arithmetic deterministic and preserve where each extracted value came from</div>
+              <div class="project-proof-line">Held-out result (SROIE, n=326): 90.9% of auto-approvals fully correct; dates correct 32.5% → 92.3% after extraction fixes</div>
               <p class="project-audience"><span>BUILT TO HELP</span> Reviewers inspect document findings, check calculations, and trace evidence to its source.</p>
 
-              <div class="project-facts"><span>Live demo</span><span>7-agent consensus</span><span>Merkle provenance</span></div>
-              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li>Orchestrated a <strong>seven-agent review with adversarial checks</strong> across Groq and Gemini, so no single model output is trusted on its own.</li><li>Moved all arithmetic to <strong>deterministic Python Decimal</strong>, so totals and ratios are calculated rather than generated.</li><li>Recorded <strong>page coordinates and a Merkle-based seal</strong> for every extracted value, so a finding traces back to its source.</li></ul></div>
+              <div class="project-facts"><span>Live demo</span><span>81 tests · CI</span><span>Evaluated on real receipts</span></div>
+              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li>A rule-based, layout-aware extractor followed by checking agents, each with a deterministic version; models are an optional fallback chain.</li><li>All arithmetic in <strong>Python Decimal with tolerance bands</strong>, so totals are recomputed, never generated.</li><li><strong>Calibrated per-field confidence</strong> decides what is auto-approved; every value is located on the page as reviewable evidence.</li></ul></div>
 
               <div class="project-tags">
                 <span class="tech-tag">FastAPI</span>
@@ -555,41 +567,41 @@
               <div class="dispatch-route" aria-hidden="true"><i></i><i></i><i></i></div>
               <div class="project-diagram-preview">
                 <div class="diagram-node-flow">
-                  <div class="diagram-node">Store Network</div>
+                  <div class="diagram-node">Stock + Sales</div>
                   <span class="diagram-arrow">→</span>
-                  <div class="diagram-node active-pulse" style="border-color: #f97316; color: #f97316;">Ops Engines</div>
+                  <div class="diagram-node active-pulse" style="border-color: #f97316; color: #f97316;">Demand + Price</div>
                   <span class="diagram-arrow">→</span>
-                  <div class="diagram-node">Dispatch Plan</div>
+                  <div class="diagram-node">Approved Markdown</div>
                 </div>
-                <div class="diagram-caption" style="color: #f97316;">Site Selection · Demand · Picking · Routing</div>
+                <div class="diagram-caption" style="color: #f97316;">Censored demand · Dynamic pricing · Exactly-once delivery</div>
               </div>
             </div>
 
             <div class="project-content">
               <h3 class="project-title">DarkStori</h3>
-              <div class="project-tagline">Operating system for quick-commerce networks</div>
+              <div class="project-tagline">Nightly markdown pricing for near-expiry perishables</div>
               <p class="project-description">
-                DarkStori models the linked decisions behind a dark-store network: where to open, what demand to expect, how pickers move, and how orders should be dispatched. Its modules include site scoring, demand forecasting, layout optimization, rider batching, and perishables planning.
+                Every night DarkStori tells a dark-store manager which near-expiry perishables to mark down, to what price, and why. It pushes the approved price to the storefront exactly once, then records what sold so tomorrow’s estimate is better informed.
               </p>
 
-              <div class="project-proof-line">Algorithms: XGBoost / Prophet forecasting · simulated annealing · 2-Opt · Clarke–Wright batching</div>
-              <p class="project-audience"><span>BUILT TO HELP</span> Operators reason across demand, store layout, picking, dispatch, and inventory.</p>
+              <div class="project-proof-line">Evaluated on FreshRetailNet-50K: deviance −21.9% with a sell-out-aware demand model; in simulation, DP regret 1.4% vs 16.8%</div>
+              <p class="project-audience"><span>BUILT TO HELP</span> Store managers cut waste on perishables without guessing at discounts.</p>
 
             <div class="project-metrics-chip" style="background: rgba(249, 115, 22, 0.08); border-color: rgba(249, 115, 22, 0.25); color: #fb923c;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-                <span>One operating view across the site, store, and delivery workflow</span>
+                <span>Every price ships with what the other policy would have done</span>
               </div>
 
-              <div class="project-facts"><span>Live demo</span><span>5 operations engines</span><span>React · FastAPI · Redis</span></div>
-              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li>Demand forecasting with an <strong>XGBoost + Prophet ensemble</strong> at the neighbourhood level.</li><li>Store layout and pick paths optimised with <strong>simulated annealing and 2-Opt</strong>; rider batching with <strong>Clarke–Wright savings</strong>.</li><li>One product across site scoring, forecasting, picking, dispatch and perishables, backed by <strong>PostgreSQL and Redis</strong>.</li></ul></div>
+              <div class="project-facts"><span>Live demo</span><span>166 + 20 tests</span><span>FastAPI · Postgres · React</span></div>
+              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li>A <strong>censored Poisson</strong> demand model that doesn’t mistake a sell-out for low demand.</li><li>A <strong>dynamic program</strong> over hours × units that picks discounts, with a simple freshness rule as the default and the other policy logged as a shadow.</li><li><strong>Idempotent price delivery</strong> through an outbox (960 duplicate requests → one row per key) and off-policy evaluation from logs.</li></ul></div>
 
               <div class="project-tags">
                 <span class="tech-tag">Python</span>
                 <span class="tech-tag">FastAPI</span>
-                <span class="tech-tag">XGBoost</span>
+                <span class="tech-tag">LightGBM</span>
                 <span class="tech-tag">React</span>
                 <span class="tech-tag">Neon Postgres</span>
-                <span class="tech-tag">Redis</span>
+                <span class="tech-tag">Off-policy evaluation</span>
                 <span class="tech-tag">Optimization</span>
               </div>
 
@@ -635,26 +647,26 @@
               <h3 class="project-title">Mini-AWS (MiniCloud)</h3>
               <div class="project-tagline">A local cloud platform built as a modular monolith</div>
               <p class="project-description">
-                MiniCloud recreates core cloud-service workflows on a local machine. The Java 17 and Spring Boot monolith connects IAM policy checks, EC2 lifecycle management, S3 storage, Docker-backed Lambda execution, VPC networking, and CloudWatch-style metrics through a desktop UI, REST API, and CLI.
+                MiniCloud imitates core AWS services inside one Spring Boot application. You can launch an instance as a Docker container, upload to a bucket and watch a function fire on that upload, all on a laptop with no account and no bill, through a desktop UI, REST API or CLI.
               </p>
 
-              <div class="project-proof-line">Architecture: IAM · EC2 · S3 · Lambda · VPC · metrics, with local and container launch paths</div>
+              <div class="project-proof-line">Flow: sign in → IAM policy check → launch / upload → S3 event → Lambda with retry + circuit breaker → live progress over WebSocket</div>
               <p class="project-audience"><span>BUILT TO HELP</span> Developers explore cloud service boundaries and event flows in a local lab.</p>
 
               <div class="project-metrics-chip" style="background: rgba(14, 165, 233, 0.08); border-color: rgba(14, 165, 233, 0.25); color: #38bdf8;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-                <span>S3 events can invoke Lambda workloads; runtime can stream execution logs</span>
+                <span>S3 uploads trigger Lambda functions; progress streams live over WebSocket</span>
               </div>
 
-              <div class="project-facts"><span>6 simulated services</span><span>Java 17 · Spring Boot</span><span>Docker Lambda runtime</span></div>
-              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li>Modelled <strong>IAM policy evaluation, EC2 lifecycle, S3, VPC and metrics</strong> as modules in a Spring Boot modular monolith.</li><li>Wired <strong>S3 events to Docker-backed Lambda execution</strong> with streamed runtime logs.</li><li>Exposed the platform through three interfaces: a <strong>Java Swing desktop app, a REST API and a Python CLI</strong>.</li></ul></div>
+              <div class="project-facts"><span>IAM · EC2 · S3 · Lambda · VPC · RDS</span><span>Java 17 · Spring Boot</span><span>80 JUnit tests</span></div>
+              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li><strong>AWS-style IAM evaluation</strong> (explicit deny wins, then allow, else deny), enforced on EC2 actions.</li><li>An EC2 <strong>state machine</strong> with Docker-backed instances, and S3 events that trigger <strong>Lambda behind a concurrency cap, retry and circuit breaker</strong>.</li><li>Three ways in: a <strong>Java Swing desktop app, a REST API and a Python CLI</strong>, plus an S3-compatible endpoint.</li></ul></div>
 
               <div class="project-tags">
                 <span class="tech-tag">Java</span>
                 <span class="tech-tag">Spring Boot</span>
                 <span class="tech-tag">Java 17</span>
                 <span class="tech-tag">Docker</span>
-                <span class="tech-tag">Cloud networking</span>
+                <span class="tech-tag">Resilience4j</span>
                 <span class="tech-tag">Python CLI</span>
               </div>
 
@@ -717,7 +729,7 @@
               <span class="skill-pill">YOLOv8</span>
               <span class="skill-pill">Gemini</span>
               <span class="skill-pill">Groq</span>
-              <span class="skill-pill">XGBoost</span>
+              <span class="skill-pill">LightGBM</span>
             </div>
           </div>
 
@@ -782,47 +794,97 @@
     </section>
 
     <!-- LEETCODE & COMPETITIVE ALGORITHMS (LIVE AUTO-UPDATING WIDGET) -->
-    <section class="section" id="leetcode" data-scene="leetcode">
+    <section class="section lc-world" id="leetcode" data-scene="leetcode" aria-labelledby="lc-title">
+      <div class="lc-glow" aria-hidden="true"></div>
       <div class="container">
-        
+
         <div class="section-header">
           <div class="section-indicator">[ 04 // PROBLEM SOLVING ]</div>
-          <h2 class="section-title">Keep the fundamentals sharp.</h2>
-          <p class="section-desc">I practice data structures and algorithms to get better at reasoning through constraints, edge cases, and trade-offs. My public profile is the current record.</p>
+          <h2 class="section-title" id="lc-title">Knight on LeetCode.</h2>
+          <p class="section-desc">I compete in weekly contests to practise reasoning under a clock: reading constraints fast, picking the right structure, and handling edge cases. The rating, solves and streak below come live from my public profile.</p>
         </div>
 
-        <div class="leetcode-section-card">
-          <div class="leetcode-header">
-            <div class="leetcode-title-group">
-              <div class="leetcode-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.874 5.874 0 0 0 .349 1.017 5.938 5.938 0 0 0 4.818 3.662 5.895 5.895 0 0 0 3.343-.934l3.03-2.13a1.36 1.36 0 0 0 .223-1.916 1.372 1.372 0 0 0-1.924-.228l-3.03 2.13a3.178 3.178 0 0 1-1.802.503 3.208 3.208 0 0 1-2.6-1.974 3.174 3.174 0 0 1-.188-.55 3.018 3.018 0 0 1-.034-1.281 2.87 2.87 0 0 1 .658-1.144L8.85 8.412l4.633-4.966a1.363 1.363 0 0 0 0-1.933 1.354 1.354 0 0 0-.96-.407zM16.97 7.07a1.36 1.36 0 0 0-.96.402l-4.545 4.872a1.364 1.364 0 0 0 .005 1.933 1.362 1.362 0 0 0 1.93-.005l4.545-4.872a1.364 1.364 0 0 0-.96-2.33h-.015zM22.25 10.667h-6.848a1.36 1.36 0 1 0 0 2.72h6.848a1.36 1.36 0 1 0 0-2.72z"/></svg>
+        <div class="lc-grid" id="lc-app" data-state="loading">
+
+          <!-- Badge -->
+          <article class="lc-card lc-badge-card">
+            <div class="lc-badge-stage" id="lc-badge-stage">
+              <div class="lc-badge-tilt" id="lc-badge-tilt">
+                <img class="lc-badge-bg" src="https://assets.leetcode.com/static_assets/others/badge-background.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                <img class="lc-badge-img" id="lc-badge-img" src="https://assets.leetcode.com/static_assets/others/Knight.gif" alt="LeetCode Knight contest badge" loading="lazy" decoding="async">
+                <span class="lc-badge-shine" aria-hidden="true"></span>
               </div>
+              <span class="lc-orbit" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <div class="lc-badge-copy">
+              <p class="lc-eyebrow"><span id="lc-badge-name">Knight</span> · contest badge</p>
+              <div class="lc-rating"><strong id="lc-rating" data-fallback="1866">—</strong><span>contest rating</span></div>
+              <p class="lc-percentile">Top <b id="lc-top">—</b> of contest participants · global <b id="lc-global">—</b></p>
+              <dl class="lc-mini">
+                <div><dt>Contests</dt><dd id="lc-contests">—</dd></div>
+                <div><dt>Best rank</dt><dd id="lc-best">—</dd></div>
+                <div><dt>Earned</dt><dd id="lc-earned">—</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- Rating history -->
+          <article class="lc-card lc-chart-card">
+            <header class="lc-card-head">
               <div>
-                <h3 style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: var(--text-primary);">A little time with the fundamentals</h3>
-              <div class="lc-sync-status" id="lc-sync-status" role="status" aria-live="polite"><span class="lc-sync-dot"></span>Connecting to live stats</div>
+                <h3>Contest rating</h3>
+                <p id="lc-climb">Every rated contest I've entered</p>
               </div>
+              <span class="lc-sync" id="lc-sync" role="status" aria-live="polite"><i></i>Connecting</span>
+            </header>
+            <div class="lc-chart" id="lc-chart">
+              <svg id="lc-chart-svg" viewBox="0 0 640 260" preserveAspectRatio="none" role="img" aria-label="Contest rating over time"></svg>
+              <div class="lc-tip" id="lc-tip" hidden></div>
             </div>
+          </article>
 
-            <div style="display: flex; gap: 0.75rem; align-items: center;">
-              <a href="https://leetcode.com/u/Aaditya_Cheeks/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.45rem 1rem; font-size: 0.825rem;">
-                <span>View Profile</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              </a>
+          <!-- Solved ring -->
+          <article class="lc-card lc-solved-card">
+            <header class="lc-card-head"><h3>Solved</h3><p>Accepted problems by difficulty</p></header>
+            <div class="lc-solved">
+              <div class="lc-ring">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="lc-ring-track" cx="60" cy="60" r="50"></circle>
+                  <circle class="lc-ring-arc easy" id="lc-arc-easy" cx="60" cy="60" r="50"></circle>
+                  <circle class="lc-ring-arc medium" id="lc-arc-medium" cx="60" cy="60" r="50"></circle>
+                  <circle class="lc-ring-arc hard" id="lc-arc-hard" cx="60" cy="60" r="50"></circle>
+                </svg>
+                <div class="lc-ring-label"><strong id="lc-total">—</strong><span>solved</span><small id="lc-accept">—</small></div>
+              </div>
+              <ul class="lc-diff">
+                <li class="easy"><span>Easy</span><b id="lc-easy">—</b></li>
+                <li class="medium"><span>Medium</span><b id="lc-medium">—</b></li>
+                <li class="hard"><span>Hard</span><b id="lc-hard">—</b></li>
+              </ul>
             </div>
-          </div>
+          </article>
 
-          <div class="leetcode-stats-row leetcode-live-stats" aria-label="Live LeetCode solved problem counts">
-            <div class="lc-stat-box total"><div class="lc-val" id="lc-total" data-count="—">—</div><div class="lc-label">Solved</div></div>
-            <div class="lc-stat-box easy"><div class="lc-val" id="lc-easy" data-count="—">—</div><div class="lc-label">Easy</div></div>
-            <div class="lc-stat-box medium"><div class="lc-val" id="lc-medium" data-count="—">—</div><div class="lc-label">Medium</div></div>
-            <div class="lc-stat-box hard"><div class="lc-val" id="lc-hard" data-count="—">—</div><div class="lc-label">Hard</div></div>
-            <div class="lc-stat-box lc-rank"><div class="lc-val" id="lc-rank" data-count="—">—</div><div class="lc-label">Global rank</div></div>
-          </div>
-          <div class="lc-breakdown" aria-hidden="true"><i id="lc-easy-bar"></i><i id="lc-medium-bar"></i><i id="lc-hard-bar"></i></div>
-          <p class="profile-note">Live public profile snapshot · refreshes every 30 minutes. Stats are served by <a href="https://leetcode-api-pied.vercel.app/" target="_blank" rel="noopener noreferrer">LeetCode API</a>; LeetCode remains the source of truth.</p>
+          <!-- Heatmap -->
+          <article class="lc-card lc-heat-card">
+            <header class="lc-card-head">
+              <div><h3><span id="lc-year-subs">—</span> submissions in the past year</h3></div>
+              <p class="lc-heat-meta">Active days <b id="lc-active">—</b> · Max streak <b id="lc-streak">—</b></p>
+            </header>
+            <div class="lc-heat-scroll"><div class="lc-heat" id="lc-heat" role="img" aria-label="Submission activity over the past year"></div></div>
+            <div class="lc-heat-legend" aria-hidden="true">Less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</div>
+          </article>
 
+          <!-- Badges -->
+          <article class="lc-card lc-badges-card">
+            <header class="lc-card-head"><h3>Badges <span id="lc-badge-count"></span></h3><p>Consistency badges for daily solving, plus the Knight contest badge</p></header>
+            <ul class="lc-badges" id="lc-badges"></ul>
+          </article>
         </div>
 
+        <div class="lc-footer">
+          <p class="profile-note" id="lc-note">Stats come from my public profile through a community <a href="https://leetcode-api-pied.vercel.app/" target="_blank" rel="noopener noreferrer">LeetCode API</a>. LeetCode itself is the source of truth.</p>
+          <a href="https://leetcode.com/u/Aaditya_Cheeks/" target="_blank" rel="noopener noreferrer" class="lc-cta">View profile on LeetCode <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
 
@@ -841,7 +903,7 @@
             <h3>GDG Lead<br><em>Graphic Era</em></h3><p>Campus Organizer (Lead), GDG on Campus Graphic Era · Oct 2026–Present. Leading the community where students learn, collaborate, and build.</p><span class="community-world-cta">Explore this chapter <b>↗</b></span>
           </a>
           <a class="community-world community-world-google" href="experience.html#google-ambassador">
-            <span class="community-world-top"><img src="https://www.gstatic.com/images/branding/product/1x/googleg_32dp.png" alt="Google" width="24" height="24"><small>GOOGLE · AMBASSADOR</small></span>
+            <span class="community-world-top"><img src="https://www.gstatic.com/images/branding/product/1x/googleg_32dp.png" alt="Google" width="24" height="24" loading="lazy" decoding="async"><small>GOOGLE · AMBASSADOR</small></span>
             <h3>Google Student<br><em>Ambassador</em></h3><p>Apr–Oct 2026 · Promoted Google technologies, organized campus tech events and workshops, and helped students explore AI and development.</p><span class="community-world-cta">Explore this chapter <b>↗</b></span>
           </a>
           <a class="community-world community-world-aws" href="experience.html#aws-community">
@@ -1074,8 +1136,10 @@
 
   <!-- JavaScript Modules in Order -->
   <script src="assets/js/intro.js"></script>
+  <script src="assets/js/mobile-nav.js" defer></script>
   <script src="assets/js/portfolio-data.js"></script>
   <script src="assets/js/experience.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/leetcode.js"></script>
 </body>
 </html>

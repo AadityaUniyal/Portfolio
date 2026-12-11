@@ -122,6 +122,8 @@
 
     if (!modalBackdrop) return;
 
+    let lastFocus = null;
+
     function openModal(projectId) {
       if (!window.PORTFOLIO_DATA || !window.PORTFOLIO_DATA.projects) return;
       const project = window.PORTFOLIO_DATA.projects.find((p) => p.id === projectId);
@@ -154,12 +156,21 @@
         modalDemoLink.style.display = 'none';
       }
 
+      lastFocus = document.activeElement;
       modalBackdrop.classList.add('open');
+      modalBackdrop.setAttribute('aria-hidden', 'false');
+      modalBackdrop.setAttribute('aria-modal', 'true');
+      document.documentElement.classList.add('modal-open');
+      if (modalCloseBtn) modalCloseBtn.focus({ preventScroll: true });
       if (window.AudioEngine) window.AudioEngine.playChime();
     }
 
     function closeModal() {
+      if (!modalBackdrop.classList.contains('open')) return;
       modalBackdrop.classList.remove('open');
+      modalBackdrop.setAttribute('aria-hidden', 'true');
+      document.documentElement.classList.remove('modal-open');
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
       if (window.AudioEngine) window.AudioEngine.playClick();
     }
 
@@ -288,78 +299,7 @@
     if (btn) btn.addEventListener('click', copyEmail);
   }
 
-  // ═════════════════════════════════════════════════════════════════════════
-  // 7. MOBILE MENU TOGGLE
-  // ═════════════════════════════════════════════════════════════════════════
-  function initMobileMenu() {
-    const toggle = document.getElementById('mobile-toggle');
-    const links = document.getElementById('nav-links');
-    if (!toggle || !links) return;
-
-    toggle.addEventListener('click', () => {
-      links.classList.toggle('mobile-open');
-      if (window.AudioEngine) window.AudioEngine.playClick();
-    });
-
-    links.querySelectorAll('.nav-link').forEach((l) => {
-      l.addEventListener('click', () => links.classList.remove('mobile-open'));
-    });
-  }
-
-  // ═════════════════════════════════════════════════════════════════════════
-  // 8. LIVE LEETCODE PROFILE SNAPSHOT
-  // ═════════════════════════════════════════════════════════════════════════
-  function initLeetCodeStats() {
-    const status = document.getElementById('lc-sync-status');
-    const fields = {
-      total: document.getElementById('lc-total'),
-      easy: document.getElementById('lc-easy'),
-      medium: document.getElementById('lc-medium'),
-      hard: document.getElementById('lc-hard'),
-      rank: document.getElementById('lc-rank')
-    };
-    if (!status || !fields.total) return;
-    const endpoint = 'https://leetcode-api-pied.vercel.app/user/Aaditya_Cheeks';
-    const format = (value) => Number(value).toLocaleString('en-IN');
-    const animateNumber = (el, value) => {
-      if (!Number.isFinite(value)) { el.textContent = '—'; return; }
-      const start = performance.now();
-      const duration = 850;
-      function tick(now) {
-        const progress = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - progress, 4);
-        el.textContent = format(Math.round(value * eased));
-        if (progress < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    };
-    const render = (payload) => {
-      const accepted = payload && payload.submitStats && payload.submitStats.acSubmissionNum;
-      if (!Array.isArray(accepted)) throw new Error('Unexpected stats response');
-      const find = (label) => accepted.find((entry) => entry.difficulty === label)?.count;
-      const values = { total: find('All'), easy: find('Easy'), medium: find('Medium'), hard: find('Hard'), rank: payload.profile?.ranking };
-      if (![values.total, values.easy, values.medium, values.hard].every(Number.isFinite)) throw new Error('Missing solved counts');
-      Object.entries(fields).forEach(([key, el]) => animateNumber(el, Number(values[key])));
-      const denominator = Math.max(1, values.total);
-      [['easy', values.easy], ['medium', values.medium], ['hard', values.hard]].forEach(([key, count]) => {
-        const bar = document.getElementById(`lc-${key}-bar`);
-        if (bar) bar.style.width = `${Math.max(0, Math.min(100, count / denominator * 100))}%`;
-      });
-      const heroTotal = document.getElementById('hero-lc-total');
-      if (heroTotal && Number.isFinite(values.total)) heroTotal.textContent = format(values.total);
-      status.classList.add('is-live');
-      status.innerHTML = '<span class="lc-sync-dot"></span>LIVE PROFILE · UPDATED JUST NOW';
-    };
-    const load = () => fetch(endpoint, { headers: { Accept: 'application/json' }, cache: 'no-cache' })
-      .then((response) => { if (!response.ok) throw new Error('Stats request failed'); return response.json(); })
-      .then(render)
-      .catch(() => {
-        status.classList.remove('is-live');
-        status.innerHTML = '<span class="lc-sync-dot"></span>LIVE STATS UNAVAILABLE · OPEN PROFILE';
-      });
-    load();
-    window.setInterval(load, 30 * 60 * 1000);
-  }
+  // 7. Mobile menu: handled by assets/js/mobile-nav.js (shared with the other pages).
 
   // ═════════════════════════════════════════════════════════════════════════
   // INITIALIZATION
@@ -383,8 +323,6 @@
     initProjectModal();
     initCommandPalette();
     initEmailCopy();
-    initMobileMenu();
-    initLeetCodeStats();
     initCredentialDisclosure();
   });
 })();

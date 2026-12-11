@@ -3,91 +3,292 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Aaditya Uniyal's Quorum OS case study: a document review workflow combining specialized agents, deterministic arithmetic checks, and source-linked evidence.">
-  <meta name="theme-color" content="#09090d">
-  <title>Quorum OS — Engineering case study by Aaditya Uniyal</title>
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#08090d">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://aadityauniyal.vercel.app/projects/quorum.html">
+  <meta property="og:title" content="Quorum — how it works · Aaditya Uniyal">
+  <meta property="og:description" content="Case study: Quorum checks invoices by re-doing the arithmetic in exact decimals, finding every value on the page, and auto-approving only when every check passes. Architecture walkthrough, algorithms and held-out results.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aadityauniyal.vercel.app/projects/quorum.html">
+  <meta property="og:site_name" content="Aaditya Uniyal">
+  <meta property="og:image" content="https://aadityauniyal.vercel.app/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aaditya Uniyal — Software Engineer, AI and Backend">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://aadityauniyal.vercel.app/assets/images/og-card.png">
+  <title>Quorum — how it works · Aaditya Uniyal</title>
+  <meta name="description" content="Case study: Quorum checks invoices by re-doing the arithmetic in exact decimals, finding every value on the page, and auto-approving only when every check passes. Architecture walkthrough, algorithms and held-out results.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="project-case.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="case.css">
 </head>
-<body class="quorum-case">
-  <div class="reading-progress" aria-hidden="true"></div>
-  <header class="case-nav">
-    <a class="case-wordmark" href="../index.html" aria-label="Aaditya Uniyal — home"><span></span>AADITYA UNIYAL</a>
-    <a href="../index.html#projects">Back to selected work <span aria-hidden="true">↗</span></a>
+<body style="--accent:#8b8cf8">
+  <div class="cs-progress" aria-hidden="true"></div>
+  <header class="cs-nav">
+    <div class="wrap">
+      <a class="cs-home" href="../index.html#projects"><i></i>Aaditya Uniyal</a>
+      <nav aria-label="Case study sections">
+        <a href="#how">How it works</a><a href="#hood">Under the hood</a><a href="#results">Results</a><a href="#decisions">Decisions</a>
+        <a class="keep" href="https://github.com/AadityaUniyal/Quorum-" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section class="case-hero" aria-labelledby="case-title">
-      <div class="case-hero-copy">
-        <p class="case-eyebrow"><span>03 / 05</span><span>AI · Document workflows · Verification</span></p>
-        <p class="case-overline">Make the answer traceable to the page it came from.</p>
-        <h1 id="case-title">Quorum<span> OS</span></h1>
-        <p class="case-deck">I wanted to explore a better handoff between document extraction and human review. Quorum OS combines specialized agent opinions with deterministic arithmetic checks and spatial evidence, so a reviewer has more than a confident sentence to work with.</p>
-        <div class="case-actions">
-          <a class="case-button" href="https://github.com/AadityaUniyal/Quorum-" target="_blank" rel="noreferrer">Explore the source <span aria-hidden="true">↗</span></a>
-          <a class="case-text-link" href="https://quorum-os.vercel.app" target="_blank" rel="noreferrer">Open deployed project <span aria-hidden="true">↗</span></a>
+    <section class="cs-hero">
+      <div class="wrap">
+        <p class="cs-eyebrow"><span>Case study 03 / 05</span><span>Document AI</span><span>Verification</span></p>
+        <h1>Quorum</h1>
+        <p class="cs-deck">An invoice checker that <strong>doesn't take a model's word for it</strong>. It reads the document, re-does the arithmetic in exact decimals, finds every value again on the page, and auto-approves only when every check passes. Everything else goes to a person, with the evidence boxed on the page.</p>
+        <div class="cs-actions">
+          <a class="cs-btn primary" href="https://quorum-os.vercel.app" target="_blank" rel="noopener">Try the live app ↗</a>
+          <a class="cs-btn" href="https://github.com/AadityaUniyal/Quorum-" target="_blank" rel="noopener">Read the code ↗</a>
         </div>
-        <dl class="case-facts">
-          <div><dt>Problem space</dt><dd>Financial & legal documents</dd></div>
-          <div><dt>Design principle</dt><dd>Evidence before confidence</dd></div>
-          <div><dt>Stack</dt><dd>Next.js · FastAPI · Postgres</dd></div>
+        <dl class="cs-facts">
+          <div><dt>Built</dt><dd>2026 · solo, 92 commits</dd></div>
+          <div><dt>Stack</dt><dd>Next.js 16 · FastAPI · Postgres</dd></div>
+          <div><dt>Tested</dt><dd>81 pytest + a11y browser E2E</dd></div>
+          <div><dt>Held-out result</dt><dd>90.9% precise auto-approvals</dd></div>
         </dl>
       </div>
-
-      <div class="case-orbit quorum-orbit" role="img" aria-label="Diagram: extracted document fields flow through specialized agents, exact arithmetic checks, and a spatial evidence record for human review">
-        <div class="orbit-label orbit-label-top">DOCUMENT REVIEW PIPELINE</div>
-        <div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="orbit-ring ring-three"></div>
-        <div class="orbit-node node-browser"><span class="node-icon">▤</span><span>Source<br>document</span></div>
-        <div class="orbit-node node-agent"><span class="node-icon">◈</span><span>Agent<br>review</span></div>
-        <div class="orbit-node node-evidence"><span class="node-icon">⌖</span><span>Evidence<br>record</span></div>
-        <svg class="orbit-route" viewBox="0 0 600 600" aria-hidden="true"><path d="M119 310 C138 162 258 128 330 194 S480 284 427 389 276 479 196 411 111 355 119 310Z" pathLength="1"/></svg>
-        <div class="orbit-center"><span class="center-mark">Q</span><span>Quorum OS</span><small>REVIEWABLE OUTPUT</small></div>
-        <div class="orbit-label orbit-label-bottom">EXTRACT → CHALLENGE → VERIFY</div>
-      </div>
-      <div class="case-scroll-cue" aria-hidden="true"><span></span>Scroll to follow the system</div>
     </section>
 
-    <div class="case-layout">
-      <aside class="case-index" aria-label="Case study sections"><span>ON THIS PAGE</span><a href="#question">The question</a><a href="#system">The system</a><a href="#decisions">Engineering choices</a><a href="#reflection">What I learned</a></aside>
-      <div class="case-content">
-        <section class="case-section reveal" id="question">
-          <p class="section-index">01 — THE QUESTION</p><h2>How do you make extracted information easier to challenge?</h2>
-          <div class="prose-grid"><p class="prose-lead">A useful document workflow needs to show what it found, how it checked it, and where a reviewer can confirm it.</p><div><p>Language models can help interpret inconsistent documents, but they are probabilistic. For financial review, a plausible total is not a verified total. For any extracted field, a reviewer should be able to return to the relevant part of the source.</p><p>Quorum OS is my exploration of that combined problem: organize multiple interpretations, add deterministic checks where the math is known, and preserve a path back to the evidence.</p></div></div>
-        </section>
-
-        <section class="case-section reveal" id="system">
-          <p class="section-index">02 — THE SYSTEM</p><h2>Different kinds of uncertainty get different checks.</h2>
-          <p class="section-intro">The repository separates document intake, agent orchestration, arithmetic verification, and provenance generation. The interface can then present a finding alongside the information used to derive it.</p>
-          <div class="flow-visual" role="img" aria-label="Document review flow diagram">
-            <div class="flow-step"><span>01</span><b>Ingest a document</b><small>Upload and classify</small></div><i aria-hidden="true">→</i>
-            <div class="flow-step"><span>02</span><b>Extract & compare</b><small>Specialized agent outputs</small></div><i aria-hidden="true">→</i>
-            <div class="flow-step"><span>03</span><b>Verify known math</b><small>Decimal and constraint checks</small></div><i aria-hidden="true">→</i>
-            <div class="flow-step"><span>04</span><b>Return to evidence</b><small>Coordinates and token record</small></div>
+    <section class="cs-section" id="problem">
+      <div class="wrap">
+        <p class="cs-label">The problem</p>
+        <h2 class="rv">A wrong total that gets auto-approved costs more than one extra human check.</h2>
+        <div class="cs-two rv">
+          <div>
+            <p>Most document-AI demos return a confident JSON blob. For accounts-payable work that isn't enough: a reviewer needs to know <strong>whether the numbers add up</strong> and <strong>where on the page</strong> each value came from before they sign off.</p>
+            <p>So I designed Quorum around one rule: <strong>accept less, be right</strong>. Deterministic checks decide; language models are optional helpers that critique and summarise, never the final judge of a number.</p>
           </div>
-          <div class="system-notes"><article><span class="note-symbol">◈</span><h3>Specialized agents</h3><p>Extractor, auditor, compliance, critic, reconciler, memory, and summary roles each contribute to the document workflow.</p></article><article><span class="note-symbol">∑</span><h3>Exact arithmetic</h3><p>The SMT verifier parses values as Python Decimal and applies explicit rounding for arithmetic checks.</p></article><article><span class="note-symbol">⌖</span><h3>Spatial provenance</h3><p>The provenance service hashes field values together with bounding boxes and raw token text into a Merkle structure.</p></article></div>
-        </section>
-
-        <section class="case-section reveal" id="decisions">
-          <p class="section-index">03 — ENGINEERING CHOICES</p><h2>Don’t ask one model to be the source of truth.</h2>
-          <div class="decision-list">
-            <article><span>01</span><div><h3>Route work by responsibility</h3><p>The orchestration layer calls separate agents and includes category-aware weighting. That creates room to treat invoices, contracts, and other document types differently.</p></div><a href="https://github.com/AadityaUniyal/Quorum-/blob/main/backend/app/agents/consensus.py" target="_blank" rel="noreferrer" aria-label="View agent orchestration source">↗</a></article>
-            <article><span>02</span><div><h3>Make consensus a replaceable strategy</h3><p>The domain layer defines vote and decision objects alongside pluggable consensus strategies. Agreement and confidence are part of the result, so the system can surface uncertainty instead of hiding it.</p></div><a href="https://github.com/AadityaUniyal/Quorum-/blob/main/backend/app/domain/consensus_engine.py" target="_blank" rel="noreferrer" aria-label="View consensus engine source">↗</a></article>
-            <article><span>03</span><div><h3>Use deterministic math for arithmetic</h3><p>The SMT arithmetic verifier uses Decimal values and explicit constraints for invoice checks. This narrows the role of model output when a calculation can be stated precisely.</p></div><a href="https://github.com/AadityaUniyal/Quorum-/blob/main/backend/app/services/smt_verifier.py" target="_blank" rel="noreferrer" aria-label="View arithmetic verification source">↗</a></article>
-            <article><span>04</span><div><h3>Anchor values to source material</h3><p>The Merkle provenance service computes field hashes with bounding-box and raw-token inputs. That record is designed to make source association inspectable and tamper-evident.</p></div><a href="https://github.com/AadityaUniyal/Quorum-/blob/main/backend/app/services/merkle_provenance.py" target="_blank" rel="noreferrer" aria-label="View provenance service source">↗</a></article>
+          <div class="cs-callout">
+            <h3>Who it's for</h3>
+            <ul>
+              <li>Teams that review invoices and want the easy ones cleared automatically</li>
+              <li>Reviewers who need the evidence, not a confidence score</li>
+              <li>Invoices first; contracts, RFQs, POs and certificates get best-effort extraction</li>
+            </ul>
           </div>
-        </section>
-
-        <section class="case-section reveal" id="reflection">
-          <p class="section-index">04 — WHAT I’M TAKING FORWARD</p><h2>Confidence should come with a way to inspect the work.</h2>
-          <div class="prose-grid"><p class="prose-lead">The product challenge is not only extracting fields. It is helping a person decide what deserves attention next.</p><div><p>Building Quorum OS has pushed me to think in boundaries: language models for interpretation, deterministic routines for arithmetic, and provenance structures for source association. Each contributes a different kind of signal.</p><p>The next design challenge is making disagreement legible. A strong review experience should let someone compare the competing values, jump to their source locations, and understand exactly which checks passed or remain uncertain.</p></div></div>
-          <div class="case-cta"><div><span class="section-index">KEEP EXPLORING</span><h3>Read the implementation. Follow the evidence model.</h3></div><div class="case-actions"><a class="case-button" href="https://github.com/AadityaUniyal/Quorum-" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a><a class="case-text-link" href="https://quorum-os.vercel.app" target="_blank" rel="noreferrer">Live deployment <span aria-hidden="true">↗</span></a></div></div>
-        </section>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section class="cs-section" id="how">
+      <div class="wrap">
+        <p class="cs-label">How it works</p>
+        <h2 class="rv">From upload to a verdict, one stage at a time.</h2>
+        <p class="cs-lead rv">Scroll through the stages; the diagram follows. Dashed boxes are optional AI providers, dashed lines are best-effort or optional paths.</p>
+
+        <div class="cs-flow">
+          <ol class="cs-steps">
+            <li class="cs-step" data-nodes="ui api db" data-edges="ui>api api>db" data-caption="Validated, de-duplicated and committed with an audit entry and an outbox event in one transaction.">
+              <h3>Upload</h3>
+              <p>The API checks the extension <em>and</em> the file's magic bytes, then hashes content + type + size to catch duplicates inside the tenant. The document row, the file bytes, an audit entry and an outbox event are committed together, so an upload can't half-exist.</p>
+              <p>File bytes live in Postgres on purpose: the free host's disk is wiped on every deploy.</p>
+              <div class="cs-files"><code>routes/documents.py</code><code>services/storage.py</code></div>
+            </li>
+            <li class="cs-step" data-nodes="api q w db" data-edges="api>q q>w" data-caption="RabbitMQ when a broker exists; an in-process worker thread when it doesn't. The outbox re-sends anything still pending after 30 s.">
+              <h3>Hand-off</h3>
+              <p>The upload event goes to a durable RabbitMQ queue with a dead-letter queue and up to 3 retries (backoff min(2ⁿ, 60) s). Without a broker, the same <code>process_document</code> function runs in a background thread, which is what the free-tier deployment uses.</p>
+              <p>A transactional outbox relay re-publishes events still pending after 30 s, so a crash between "saved" and "queued" doesn't lose the job.</p>
+              <div class="cs-files"><code>services/queue.py</code><code>services/outbox_relay.py</code><code>worker.py</code></div>
+            </li>
+            <li class="cs-step" data-nodes="w txt" data-edges="w>txt" data-caption="PDFium's text layer is rebuilt in visual reading order; Tesseract OCR is the fallback for scans.">
+              <h3>Read the page</h3>
+              <p>The worker rebuilds the PDF's text layer in <em>visual</em> reading order (columns and table rows stay together), falls back to Tesseract for scans, and then pypdf/pdfplumber. At most 4 documents OCR at once, behind a semaphore.</p>
+              <p>PDFium isn't thread-safe, so every call goes through one global lock.</p>
+              <div class="cs-files"><code>services/layout_text.py</code><code>services/ocr.py</code><code>pdfium_lock.py</code></div>
+            </li>
+            <li class="cs-step" data-nodes="w ag llm" data-edges="w>ag ag>llm" data-caption="A rule-based extractor proposes fields; critic, auditor and compliance score them in parallel; reconciler, memory and summary follow.">
+              <h3>Seven agents</h3>
+              <p>The <b>Extractor</b> is rule-based and layout-aware. Then <b>Critic</b> (is this value plausible and present in the text?), <b>Auditor</b> (does the arithmetic hold?) and <b>Compliance</b> run concurrently with 15 s timeouts. <b>Reconciler</b>, <b>Memory</b> (how does this compare with the vendor's past invoices?) and <b>Summary</b> follow.</p>
+              <p>Each agent has a deterministic version. A model is called only when a provider is configured, through a Gemini → Groq → Ollama chain with per-provider cooldowns.</p>
+              <div class="cs-files"><code>agents/consensus.py</code><code>agents/auditor.py</code><code>services/llm.py</code></div>
+            </li>
+            <li class="cs-step" data-nodes="ag ver" data-edges="ag>ver" data-caption="Exact-decimal constraint checks, calibrated per-field confidence, and a SHA-256 Merkle root over the extracted fields.">
+              <h3>Verify</h3>
+              <p>Arithmetic is checked with Python <code>Decimal</code>, never floats: subtotal + tax + shipping − discount = total, line items sum to subtotal, and qty × unit price holds on every line. When something is off, the blame logic tries to point at the <em>one</em> wrong figure.</p>
+              <p>For the receipt fields, logistic-regression models trained on a labelled dev set give calibrated confidence; a SHA-256 Merkle root over the fields is stored with the audit entry.</p>
+              <div class="cs-files"><code>services/smt_verifier.py</code><code>services/confidence.py</code><code>services/merkle_provenance.py</code></div>
+            </li>
+            <li class="cs-step" data-nodes="w gr db" data-edges="w>gr w>db" data-caption="Every value is found again on the page and stored as a fractional bounding box with the printed line as evidence.">
+              <h3>Locate the evidence</h3>
+              <p>Each extracted value is searched for on the page: amounts by numeric value (preferring the line with the field's own label), dates by calendar value across 19 formats, text by normalised token runs. The match becomes a bounding box in page fractions, plus the printed line as evidence.</p>
+              <p>If nothing matches, no box is drawn rather than a guessed one.</p>
+              <div class="cs-files"><code>services/grounding.py</code></div>
+            </li>
+            <li class="cs-step" data-nodes="w db rv vs" data-edges="w>db db>rv w>vs" data-caption="Score ≥ 0.85, no flagged field and no critical vendor drift: auto-approved. Anything else: review queue.">
+              <h3>The gate</h3>
+              <p>A document is <b>auto-approved</b> only if its weighted score is ≥ 0.85, no field is flagged, and the vendor history shows no critical drift. Otherwise it goes to <b>review</b>. The verdict and its audit entry commit in the same transaction.</p>
+              <p>Search indexing happens after, best-effort: an outage in search can never change a verified result.</p>
+              <div class="cs-files"><code>worker.py</code><code>services/vector_store.py</code></div>
+            </li>
+            <li class="cs-step" data-nodes="rv ui api vs llm" data-edges="rv>ui ui>api api>vs api>llm" data-caption="Reviewers confirm boxed fields under a lock. Search fuses full-text and vector ranks; Ask answers with checked citations.">
+              <h3>Review, search and ask</h3>
+              <p>Reviewers see each field boxed on the page image and confirm or correct it (keyboard: j / k / Enter / e) under a 15-minute lock. Approval then moves through operator → manager → finance stages.</p>
+              <p><b>Search</b> fuses Postgres full-text and ChromaDB vector results with reciprocal rank fusion. <b>Ask</b> sends the selected documents' text to the model and keeps a citation only if the quote really appears in the document.</p>
+              <div class="cs-files"><code>routes/review.py</code><code>routes/search.py</code><code>routes/rag.py</code></div>
+            </li>
+          </ol>
+
+          <div class="cs-stage">
+            <div class="cs-arch-card">
+              <div class="cs-arch-head">
+                <p class="cs-arch-title">Architecture · <b data-step-count>01 / 08</b></p>
+                <div class="cs-arch-ctrl"><button type="button" data-step="prev" aria-label="Previous stage">←</button><button type="button" data-step="next" aria-label="Next stage">→</button></div>
+              </div>
+              <div class="cs-arch" role="img" aria-label="Architecture diagram"></div>
+              <p class="cs-arch-caption"></p>
+              <div class="cs-legend"><span>Service</span><span class="l-store">Data store</span><span class="l-ai">Optional AI</span><span class="l-opt">Optional path</span></div>
+            </div>
+          </div>
+        </div>
+        <script type="application/json" id="arch-spec">
+        {"cols":12,"rows":9,
+         "nodes":[
+          {"id":"ui","label":"Web app","sub":"Next.js 16","x":1.8,"y":1},
+          {"id":"api","label":"API","sub":"FastAPI","x":6,"y":1},
+          {"id":"db","label":"Postgres","sub":"Neon","x":10.2,"y":1,"kind":"store"},
+          {"id":"rv","label":"Review queue","sub":"locks · stages","x":1.8,"y":3.4},
+          {"id":"q","label":"Hand-off","sub":"queue · outbox","x":6,"y":3.4},
+          {"id":"vs","label":"Vector index","sub":"ChromaDB","x":10.2,"y":3.4,"kind":"store"},
+          {"id":"txt","label":"Read text","sub":"PDFium → OCR","x":1.8,"y":5.6},
+          {"id":"w","label":"Worker","sub":"pipeline","x":6,"y":5.6},
+          {"id":"gr","label":"Grounding","sub":"page boxes","x":10.2,"y":5.6},
+          {"id":"llm","label":"LLM chain","sub":"Gemini→Groq","x":1.8,"y":7.9,"kind":"ai"},
+          {"id":"ag","label":"7 agents","sub":"score fields","x":5,"y":7.9},
+          {"id":"ver","label":"Verifiers","sub":"Decimal · conf.","x":8.8,"y":7.9}
+         ],
+         "edges":[
+          {"from":"ui","to":"api"},{"from":"api","to":"db"},{"from":"api","to":"q"},{"from":"q","to":"w"},
+          {"from":"w","to":"txt"},{"from":"w","to":"ag"},{"from":"ag","to":"llm","dashed":true},{"from":"ag","to":"ver"},
+          {"from":"w","to":"gr"},{"from":"w","to":"db"},{"from":"w","to":"vs","dashed":true},
+          {"from":"db","to":"rv"},{"from":"rv","to":"ui"},{"from":"api","to":"vs"},{"from":"api","to":"llm","dashed":true}
+         ]}
+        </script>
+      </div>
+    </section>
+
+    <section class="cs-section" id="hood">
+      <div class="wrap">
+        <p class="cs-label">Under the hood</p>
+        <h2 class="rv">The rules that decide.</h2>
+        <p class="cs-lead rv">The interesting part isn't the model calls; it's how a number earns trust. These are the actual values in the code.</p>
+        <div class="cs-cards">
+          <article class="cs-card rv">
+            <p class="cs-kicker">Auditor · agents/auditor.py</p>
+            <h3>Arithmetic with tolerance bands</h3>
+            <p>Totals are re-derived in <code>Decimal</code> and scored by how far off they are, so a rounding cent isn't treated like a wrong total.</p>
+<div class="cs-formula"><span class="c"># subtotal + tax + shipping − discount = total</span>
+|Δ| ≤ 0.05            → <span class="a">exact</span>
+|Δ| &lt; 0.5% of total   → 0.95
+|Δ| &lt; 5%   of total   → 0.50
+otherwise             → 0.00
+<span class="c"># also: Σ line items = subtotal, qty × price per line</span></div>
+            <p>Tax-inclusive totals are accepted, and a tax equal to two printed taxes (e.g. CGST + SGST) counts as confirmed.</p>
+          </article>
+          <article class="cs-card rv">
+            <p class="cs-kicker">Consensus · agents/consensus.py</p>
+            <h3>Field confidence is weighted per field type</h3>
+            <p>Different agents are trusted for different fields: the auditor dominates money, the critic dominates text.</p>
+            <table class="cs-table">
+              <thead><tr><th>Field</th><th>Critic</th><th>Auditor</th><th>Compliance</th></tr></thead>
+              <tbody>
+                <tr><td>total / subtotal</td><td class="num">0.25</td><td class="num">0.65</td><td class="num">0.10</td></tr>
+                <tr><td>other money</td><td class="num">0.30</td><td class="num">0.55</td><td class="num">0.15</td></tr>
+                <tr><td>compliance keys</td><td class="num">0.25</td><td class="num">0</td><td class="num">0.75</td></tr>
+                <tr><td>text fields</td><td class="num">0.85</td><td class="num">0</td><td class="num">0.15</td></tr>
+              </tbody>
+            </table>
+            <p>A field is flagged below 0.85, or if the auditor scores a money field 0. A failed anchor sum caps the whole document at 0.55.</p>
+          </article>
+          <article class="cs-card rv">
+            <p class="cs-kicker">Memory agent · vendor history</p>
+            <h3>Is this invoice unusual for this vendor?</h3>
+            <p>The memory agent averages the same vendor's previous totals inside the tenant (needs ≥ 2 earlier invoices) and flags drift:</p>
+<div class="cs-formula">deviation ≥ 40%   → <span class="a">WARNING</span>   (−0.07)
+deviation ≥ 100%  → <span class="a">CRITICAL</span>  (−0.15, blocks auto-approval)</div>
+            <p>When the critic and auditor disagree by more than 0.3, the reconciler blends them as 0.4 · critic + 0.6 · auditor, or asks a model if one is configured.</p>
+          </article>
+          <article class="cs-card rv">
+            <p class="cs-kicker">Search · routes/search.py</p>
+            <h3>Hybrid search with rank fusion</h3>
+            <p>Documents are chunked by sentence (600 words, 150 overlap). A query is expanded with synonyms, then three rankers run: Postgres <code>ts_rank_cd</code> full-text, crawled pages, and ChromaDB vectors (n = 20).</p>
+<div class="cs-formula">RRF(d) = Σ 1 / (<span class="a">60</span> + rank_i(d))
+vector-only hits need similarity ≥ 0.6</div>
+            <p>Ask keeps a citation only if the quote appears in the document verbatim or ≥ 60% of its 3-grams do.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="results">
+      <div class="wrap">
+        <p class="cs-label">Results</p>
+        <h2 class="rv">Measured on receipts it had never seen.</h2>
+        <p class="cs-lead rv">ICDAR-2019 SROIE (626 scanned receipts). The split was fixed by file id before any result was seen: 300 for development, 326 for a test set that was run once, after the code was frozen.</p>
+        <div class="cs-stats">
+          <div class="cs-stat rv"><strong>90.9%</strong><span>precision of auto-approvals</span><small>10 of 11 auto-approved receipts had all three fields right. Everything else went to a person.</small></div>
+          <div class="cs-stat rv"><strong>14.1 → 42.6%</strong><span>all three fields correct</span><small>Before vs after the extraction fixes (date order, total ranking, vendor markers), on the same test set.</small></div>
+          <div class="cs-stat rv"><strong>32.5 → 92.3%</strong><span>dates correct</span><small>Day/month order is inferred from the document's own dates or currency locale.</small></div>
+          <div class="cs-stat rv"><strong>45.3%</strong><span>of field checks removed</span><small>Calibrated confidence auto-accepts dates and totals at ≥ 98.6% precision; company names never clear the bar, so they always go to a human.</small></div>
+        </div>
+        <p class="cs-source">Source: <code>docs/EVALUATION.md</code> in the repo, with the commands to reproduce. The gate is deliberately conservative: it auto-approves only 3.4% of receipts, because a wrong approval is the expensive error.</p>
+      </div>
+    </section>
+
+    <section class="cs-section" id="decisions">
+      <div class="wrap">
+        <p class="cs-label">Decisions</p>
+        <h2 class="rv">Trade-offs I chose on purpose.</h2>
+        <div class="cs-decisions rv">
+          <div class="cs-decision"><h3>Deterministic first, LLMs optional</h3><p><b>Why</b>Extraction, arithmetic and grounding all work with no API key, so the demo survives quota limits and results are reproducible.</p><p><b>Cost</b>The rule-based extractor only knows the layouts it was written for; anything else lands in review.</p></div>
+          <div class="cs-decision"><h3>Exact decimals, never floats</h3><p><b>Why</b>No false alarms from binary rounding, and the auditor can blame a specific cent.</p><p><b>Cost</b>Every amount has to be parsed into <code>Decimal</code> carefully, including locale formats.</p></div>
+          <div class="cs-decision"><h3>Queue with an in-process fallback</h3><p><b>Why</b>The free host has no broker. The same pipeline runs in a thread, and the outbox prevents lost or doubled hand-offs.</p><p><b>Cost</b>In fallback mode only one backend instance is safe to run.</p></div>
+          <div class="cs-decision"><h3>Verdict and audit in one transaction</h3><p><b>Why</b>A verified result always has its audit trail; search indexing can fail without touching it.</p><p><b>Cost</b>Search can briefly lag behind what's been processed.</p></div>
+          <div class="cs-decision"><h3>Thresholds chosen for ≥ 98% precision</h3><p><b>Why</b>For verification, a wrong auto-approval costs far more than a manual check.</p><p><b>Cost</b>Low coverage: most documents still get a human look.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="limits">
+      <div class="wrap">
+        <p class="cs-label">Honest limits</p>
+        <h2 class="rv">What it doesn't do yet.</h2>
+        <div class="cs-limits">
+          <div class="cs-limit rv"><h3>Ask isn't retrieval-based yet</h3><p>Ask sends the first 3,000 characters of each selected document to the model. Vector retrieval powers search, but not Ask.</p><span class="next">retrieve top-k chunks per question and cite chunk ids</span></div>
+          <div class="cs-limit rv"><h3>The deployment runs on fallbacks</h3><p>Production has no RabbitMQ or Redis, so the queue, cache and locks use their in-process versions; the Chroma index doesn't survive restarts.</p><span class="next">managed broker + persistent vector store</span></div>
+          <div class="cs-limit rv"><h3>The provenance seal isn't checked</h3><p>A Merkle root is computed and stored, but it's built before grounding and nothing compares it with a later recomputation.</p><span class="next">seal after grounding; verify on every export</span></div>
+          <div class="cs-limit rv"><h3>Streaming is cosmetic</h3><p>The SSE endpoint re-sends a finished answer word by word, and the UI uses the non-streaming route.</p><span class="next">stream tokens from the provider</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="quality">
+      <div class="wrap">
+        <p class="cs-label">Quality</p>
+        <h2 class="rv">How it's kept honest.</h2>
+        <div class="cs-quality">
+          <div class="cs-callout rv"><h3>81 backend tests</h3><ul><li>Security and tenant isolation (17), product flow (15), invoice pipeline (12)</li><li>LLM model selection and fallback (10), guest mode (7), grounding (5), confidence (4)</li><li>Providers are mocked, so tests are deterministic</li></ul></div>
+          <div class="cs-callout rv"><h3>CI on every push</h3><ul><li>ruff, plus an Alembic check that models and migrations haven't drifted</li><li>pytest on SQLite and again on Postgres 16 with migrations applied</li><li>A browser E2E run that requires zero axe WCAG 2.2 AA violations and a 375 px fit</li><li>Docker builds; a daily smoke test against the live app</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-next">
+      <div class="wrap cs-next-grid">
+        <a href="fitness-smarty.html"><small>← Previous</small><strong>Fitness_Smarty</strong><span>Rules decide, the model narrates</span></a>
+        <a href="darkstori.html"><small>Next →</small><strong>DarkStori</strong><span>Nightly markdown pricing for perishables</span></a>
+      </div>
+    </section>
   </main>
-  <footer class="case-footer"><a href="../index.html">← Aaditya Uniyal</a><span>Built around questions worth testing.</span><a href="../index.html#projects">More projects ↗</a></footer>
-  <script src="project-case.js"></script>
+  <footer class="cs-foot"><div class="wrap">Every figure on this page comes from the repository: code, tests or its committed evaluation report. <a href="../index.html#projects">Back to all projects</a></div></footer>
+  <script src="case.js"></script>
 </body>
 </html>

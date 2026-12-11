@@ -85,7 +85,9 @@
           reveal.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    // threshold 0 + a bottom margin: a fixed ratio (e.g. 0.12) can never be reached by a
+    // section taller than ~8 screens, which is what the projects grid becomes on phones.
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.section, .project-card, .experience-card, .edu-card, .contact-card').forEach((el) => {
       el.classList.add('story-reveal');
       reveal.observe(el);
@@ -121,7 +123,9 @@
     const chapterObserver = new IntersectionObserver((entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       if (visible) activate(visible.target);
-    }, { rootMargin: '-42% 0px -42% 0px', threshold: [0, 0.2, 0.5, 0.8] });
+    // On phones the stage is sticky across the top ~40% of the screen, so a chapter
+    // becomes active in the lower band where its text is actually visible.
+    }, { rootMargin: matchMedia('(max-width: 720px)').matches ? '-58% 0px -26% 0px' : '-42% 0px -42% 0px', threshold: [0, 0.2, 0.5, 0.8] });
     chapters.forEach((chapter) => chapterObserver.observe(chapter));
   }
 
@@ -139,6 +143,8 @@
     link.href = `projects/${id}.html`;
     link.textContent = 'Read case study ↗';
     actions.prepend(link);
+    // The plain text link in the markup is the no-JS fallback; one call to action per card is enough.
+    card.querySelector('.project-case-link')?.remove();
   });
 
   const progress = document.querySelector('.reading-progress');

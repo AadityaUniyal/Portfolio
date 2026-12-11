@@ -3,91 +3,304 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Aaditya Uniyal's DarkStori case study: connecting demand, store design, fulfillment, dispatch, and perishable inventory in a quick-commerce operations platform.">
-  <meta name="theme-color" content="#0d0a08">
-  <title>DarkStori — Engineering case study by Aaditya Uniyal</title>
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#08090d">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://aadityauniyal.vercel.app/projects/darkstori.html">
+  <meta property="og:title" content="DarkStori — how it works · Aaditya Uniyal">
+  <meta property="og:description" content="Case study: DarkStori decides each night which near-expiry perishables a dark store should mark down, to what price and why, using a stockout-aware demand estimate, a dynamic-programming pricing plan and logged exploration.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aadityauniyal.vercel.app/projects/darkstori.html">
+  <meta property="og:site_name" content="Aaditya Uniyal">
+  <meta property="og:image" content="https://aadityauniyal.vercel.app/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aaditya Uniyal — Software Engineer, AI and Backend">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://aadityauniyal.vercel.app/assets/images/og-card.png">
+  <title>DarkStori — how it works · Aaditya Uniyal</title>
+  <meta name="description" content="Case study: DarkStori decides each night which near-expiry perishables a dark store should mark down, to what price and why, using a stockout-aware demand estimate, a dynamic-programming pricing plan and logged exploration.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="project-case.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="case.css">
 </head>
-<body class="darkstori-case">
-  <div class="reading-progress" aria-hidden="true"></div>
-  <header class="case-nav">
-    <a class="case-wordmark" href="../index.html" aria-label="Aaditya Uniyal — home"><span></span>AADITYA UNIYAL</a>
-    <a href="../index.html#projects">Back to selected work <span aria-hidden="true">↗</span></a>
+<body style="--accent:#fb923c">
+  <div class="cs-progress" aria-hidden="true"></div>
+  <header class="cs-nav">
+    <div class="wrap">
+      <a class="cs-home" href="../index.html#projects"><i></i>Aaditya Uniyal</a>
+      <nav aria-label="Case study sections">
+        <a href="#how">How it works</a><a href="#hood">Under the hood</a><a href="#results">Results</a><a href="#evolved">How it evolved</a>
+        <a class="keep" href="https://github.com/AadityaUniyal/Darkstori" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section class="case-hero" aria-labelledby="case-title">
-      <div class="case-hero-copy">
-        <p class="case-eyebrow"><span>04 / 05</span><span>Data · Operations · Optimization</span></p>
-        <p class="case-overline">One operational decision changes the next.</p>
-        <h1 id="case-title">Dark<span>Stori</span></h1>
-        <p class="case-deck">Quick commerce is a chain of connected decisions: where to place a store, what demand to expect, how to lay out a small warehouse, which orders to batch, and what stock may expire. DarkStori is my attempt to connect those decisions in one operations product.</p>
-        <div class="case-actions">
-          <a class="case-button" href="https://github.com/AadityaUniyal/Darkstori" target="_blank" rel="noreferrer">Explore the source <span aria-hidden="true">↗</span></a>
-          <a class="case-text-link" href="https://darkstori.vercel.app" target="_blank" rel="noreferrer">Open deployed project <span aria-hidden="true">↗</span></a>
+    <section class="cs-hero">
+      <div class="wrap">
+        <p class="cs-eyebrow"><span>Case study 04 / 05</span><span>Pricing</span><span>Decision systems</span></p>
+        <h1>DarkStori</h1>
+        <p class="cs-deck">Every night it tells a dark-store manager <strong>which near-expiry perishables to mark down, to what price, and why</strong>. It pushes the approved price to the storefront exactly once, then records what sold so tomorrow's price is better informed.</p>
+        <div class="cs-actions">
+          <a class="cs-btn primary" href="https://darkstori.vercel.app" target="_blank" rel="noopener">Open the sandbox ↗</a>
+          <a class="cs-btn" href="https://github.com/AadityaUniyal/Darkstori" target="_blank" rel="noopener">Read the code ↗</a>
         </div>
-        <dl class="case-facts">
-          <div><dt>Problem space</dt><dd>Quick-commerce operations</dd></div>
-          <div><dt>System shape</dt><dd>Forecasting + optimization</dd></div>
-          <div><dt>Stack</dt><dd>FastAPI · React · Postgres</dd></div>
+        <dl class="cs-facts">
+          <div><dt>Built</dt><dd>2026 · solo, 187 commits</dd></div>
+          <div><dt>Stack</dt><dd>FastAPI · Postgres · React</dd></div>
+          <div><dt>Tested</dt><dd>166 backend + 20 UI tests · CodeQL</dd></div>
+          <div><dt>Evaluated on</dt><dd>FreshRetailNet-50K (real data)</dd></div>
         </dl>
       </div>
-
-      <div class="case-orbit" role="img" aria-label="Diagram: DarkStori connects demand and location planning to warehouse fulfillment, rider dispatch, and inventory decisions">
-        <div class="orbit-label orbit-label-top">CONNECTED OPERATIONS</div>
-        <div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="orbit-ring ring-three"></div>
-        <div class="orbit-node node-browser"><span class="node-icon">⌖</span><span>Network<br>planning</span></div>
-        <div class="orbit-node node-agent"><span class="node-icon">▥</span><span>Forecast<br>& fulfill</span></div>
-        <div class="orbit-node node-evidence"><span class="node-icon">↗</span><span>Route<br>& restock</span></div>
-        <svg class="orbit-route" viewBox="0 0 600 600" aria-hidden="true"><path d="M119 310 C138 162 258 128 330 194 S480 284 427 389 276 479 196 411 111 355 119 310Z" pathLength="1"/></svg>
-        <div class="orbit-center"><span class="center-mark">D</span><span>DarkStori</span><small>OPERATIONS LOOP</small></div>
-        <div class="orbit-label orbit-label-bottom">SENSE → PLAN → ACT</div>
-      </div>
-      <div class="case-scroll-cue" aria-hidden="true"><span></span>Scroll to follow the system</div>
     </section>
 
-    <div class="case-layout">
-      <aside class="case-index" aria-label="Case study sections"><span>ON THIS PAGE</span><a href="#question">The question</a><a href="#system">The system</a><a href="#decisions">Engineering choices</a><a href="#reflection">What I learned</a></aside>
-      <div class="case-content">
-        <section class="case-section reveal" id="question">
-          <p class="section-index">01 — THE QUESTION</p><h2>What if the operations tools could reason across the whole store?</h2>
-          <div class="prose-grid"><p class="prose-lead">A forecast matters more when it can influence a decision someone has to make today.</p><div><p>Dark stores operate within tight constraints: short delivery windows, small footprints, changing demand, limited picking capacity, and perishable inventory. Planning each piece in a separate tool makes it hard to see how one decision affects another.</p><p>I shaped DarkStori as an operations surface that connects network planning with what happens inside and around a store after orders arrive.</p></div></div>
-        </section>
-
-        <section class="case-section reveal" id="system">
-          <p class="section-index">02 — THE SYSTEM</p><h2>Move from a neighborhood signal to an operator action.</h2>
-          <p class="section-intro">The product brings together location scoring, demand prediction, store slotting, dispatch batching, and inventory decisions. Different stages use different inputs and algorithms, while the API gives the interface a shared place to work from.</p>
-          <div class="flow-visual" role="img" aria-label="DarkStori operations flow diagram">
-            <div class="flow-step"><span>01</span><b>Choose a location</b><small>Demand, access, competition</small></div><i aria-hidden="true">→</i>
-            <div class="flow-step"><span>02</span><b>Prepare the store</b><small>Forecast and shelf placement</small></div><i aria-hidden="true">→</i>
-            <div class="flow-step"><span>03</span><b>Fulfill orders</b><small>Pick routes and rider batches</small></div><i aria-hidden="true">→</i>
-            <div class="flow-step"><span>04</span><b>Protect inventory</b><small>Expiry-aware actions</small></div>
+    <section class="cs-section" id="problem">
+      <div class="wrap">
+        <p class="cs-label">The problem</p>
+        <h2 class="rv">Discount too early and you give away margin. Too late and it goes in the bin.</h2>
+        <div class="cs-two rv">
+          <div>
+            <p>Quick-commerce dark stores carry milk, bread, fruit and meat with expiry measured in hours. The common fix is a blanket rule like "30% off on the last day", which ignores <strong>how much stock is left</strong> and <strong>how fast it's actually selling</strong>.</p>
+            <p>The hard part is that sales data lies: when a shelf sells out at 7 pm, the data says "12 sold", not "demand was 20". An estimator that ignores that will under-price every evening.</p>
           </div>
-          <div class="system-notes"><article><span class="note-symbol">⌖</span><h3>Network design</h3><p>Candidate ranking combines demand, competitor gap, demographics, and road-distance signals using explicit configurable weights.</p></article><article><span class="note-symbol">⌁</span><h3>Store fulfillment</h3><p>A slotting engine works with shelf coordinates and product affinity; dispatch optimization groups and sequences nearby orders.</p></article><article><span class="note-symbol">↻</span><h3>Operational feedback</h3><p>Recommendations and outcome endpoints support an action loop where operators can apply, defer, or record what happened.</p></article></div>
-        </section>
-
-        <section class="case-section reveal" id="decisions">
-          <p class="section-index">03 — ENGINEERING CHOICES</p><h2>Match the algorithm to the decision being made.</h2>
-          <div class="decision-list">
-            <article><span>01</span><div><h3>Keep location scores explainable</h3><p>Candidate ranking exposes weighted factors for predicted demand, competitor gap, demographics, and road distance. A score can be decomposed instead of surfaced as a mystery number.</p></div><a href="https://github.com/AadityaUniyal/Darkstori/blob/main/backend/services/candidate_ranking.py" target="_blank" rel="noreferrer" aria-label="View candidate ranking source">↗</a></article>
-            <article><span>02</span><div><h3>Use forecast context beyond the calendar</h3><p>The prediction service looks up historical lagged orders and incorporates date, holiday, and weather services when preparing demand estimates.</p></div><a href="https://github.com/AadityaUniyal/Darkstori/blob/main/backend/ml/prediction_service.py" target="_blank" rel="noreferrer" aria-label="View prediction service source">↗</a></article>
-            <article><span>03</span><div><h3>Optimize dispatch as a route problem</h3><p>The batch optimizer estimates travel distance, builds rider batches with a Clarke–Wright savings heuristic, and applies 2-Opt tour improvement. Those are modeled route estimates, not a guarantee of live delivery times.</p></div><a href="https://github.com/AadityaUniyal/Darkstori/blob/main/backend/utils/vrp_optimizer.py" target="_blank" rel="noreferrer" aria-label="View dispatch optimizer source">↗</a></article>
-            <article><span>04</span><div><h3>Put fast-moving items near the work</h3><p>The slotting engine models shelf coordinates relative to the staging bay and uses product affinity and velocity to propose store layouts.</p></div><a href="https://github.com/AadityaUniyal/Darkstori/blob/main/backend/ml/thermodynamic_slotting.py" target="_blank" rel="noreferrer" aria-label="View slotting engine source">↗</a></article>
+          <div class="cs-callout">
+            <h3>Scope, honestly</h3>
+            <ul>
+              <li>Built for store managers and admins of Blinkit / Zepto-style dark stores</li>
+              <li>No real store runs it: the live app is a sandbox with simulated stores</li>
+              <li>The models are evaluated offline on a real public fresh-retail dataset</li>
+            </ul>
           </div>
-        </section>
-
-        <section class="case-section reveal" id="reflection">
-          <p class="section-index">04 — WHAT I’M TAKING FORWARD</p><h2>Optimization needs an operator on the other side.</h2>
-          <div class="prose-grid"><p class="prose-lead">A strong recommendation is only useful if a person can understand it, act on it, and correct it.</p><div><p>DarkStori has helped me think about software as a chain of operational decisions instead of a collection of dashboards. The hard product work is connecting the numbers to a choice without hiding the assumptions behind them.</p><p>The next design step is stronger decision provenance: show which inputs drove a recommendation, collect the operator’s outcome, and use that feedback to improve the next forecast or plan.</p></div></div>
-          <div class="case-cta"><div><span class="section-index">KEEP EXPLORING</span><h3>Follow a decision from data to dispatch.</h3></div><div class="case-actions"><a class="case-button" href="https://github.com/AadityaUniyal/Darkstori" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a><a class="case-text-link" href="https://darkstori.vercel.app" target="_blank" rel="noreferrer">Live deployment <span aria-hidden="true">↗</span></a></div></div>
-        </section>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section class="cs-section" id="how">
+      <div class="wrap">
+        <p class="cs-label">How it works</p>
+        <h2 class="rv">One nightly loop, from stock count to price to outcome.</h2>
+        <p class="cs-lead rv">Scroll through the loop; the diagram follows. Dashed boxes are external systems.</p>
+
+        <div class="cs-flow">
+          <ol class="cs-steps">
+            <li class="cs-step" data-nodes="ingest idem ledger" data-edges="ingest>idem ingest>ledger" data-caption="A warehouse or POS snapshot arrives with an idempotency key and becomes an append-only ledger movement.">
+              <h3>Stock comes in</h3>
+              <p>A warehouse system, POS or CSV posts a stock snapshot with an <code>Idempotency-Key</code>. A retry with the same payload replays the stored response; the same key with a different payload is refused.</p>
+              <p>The snapshot is diffed against the batch's current quantity and written as a <b>ledger movement</b> (received / sold / written off / adjusted) in the same transaction. Snapshots older than the last one applied are ignored.</p>
+              <div class="cs-files"><code>api/routes/ingestion.py</code><code>services/stock_ledger.py</code><code>core/idempotency.py</code></div>
+            </li>
+            <li class="cs-step" data-nodes="ledger demand" data-edges="ledger>demand" data-caption="14 days of ledger history become sell-out-aware sale intervals, pooled with the same SKU at other stores.">
+              <h3>Estimate demand</h3>
+              <p>The last 14 days of movements become sale intervals, each weighted by how many hours the item was actually in stock and by an hour-of-day profile. An interval that <b>ended sold out</b> counts as "demand was at least this much", not "demand was this much".</p>
+              <p>A new store borrows strength from the same SKU at the organisation's other stores through a prior worth 24 hours of data.</p>
+              <div class="cs-files"><code>services/demand.py</code></div>
+            </li>
+            <li class="cs-step" data-nodes="demand policy" data-edges="demand>policy" data-caption="The store's policy picks a discount: a freshness rule, or a dynamic program over hours × units. The other runs as a shadow.">
+              <h3>Plan a price</h3>
+              <p>Each store chooses its policy. The default is a <b>freshness rule</b> (a sigmoid of remaining freshness). Stores can opt into a <b>dynamic program</b> that plans hour by hour over the remaining shelf life and stock, picking the discount that maximises expected revenue minus disposal cost.</p>
+              <p>Whichever isn't active is still computed as a <b>shadow</b>, so every price comes with "what the other policy would have done".</p>
+              <div class="cs-files"><code>services/markdown_rule.py</code><code>services/markdown_dp.py</code><code>services/markdown_policy.py</code></div>
+            </li>
+            <li class="cs-step" data-nodes="policy explore" data-edges="policy>explore" data-caption="With probability ε ≤ 0.3, a deeper, guarded discount is tried, and the probability of that choice is logged.">
+              <h3>Explore, carefully</h3>
+              <p>If a store enables it, a small share of decisions (ε ≤ 0.3) try a <b>deeper</b> discount than recommended, capped at 70%. Never a shallower one, so exploration can't increase waste.</p>
+              <p>The choice is a deterministic hash of the recommendation id, and its probability is stored with the decision. That logged probability is what makes later policy comparison possible.</p>
+              <div class="cs-files"><code>services/exploration.py</code></div>
+            </li>
+            <li class="cs-step" data-nodes="ui queue idem tx" data-edges="explore>queue ui>queue queue>idem queue>tx" data-caption="The manager sees tonight's queue with a price receipt. Apply commits the price, the decision and an outbox event together.">
+              <h3>Manager approves</h3>
+              <p>The <b>Tonight</b> screen lists batches in the action window, each with a receipt: recommended discount, the shadow policy's answer, and the model's assumptions. The manager can apply, dismiss or defer.</p>
+              <p><b>Apply</b> re-checks the plan against the batch's version (optimistic locking) and commits the price change, ledger adjustment, decision, audit entry and outbox event in <em>one</em> transaction.</p>
+              <div class="cs-files"><code>api/routes/decision_loop.py</code><code>features/decisions/</code></div>
+            </li>
+            <li class="cs-step" data-nodes="tx worker catalog" data-edges="tx>worker worker>catalog" data-caption="An outbox worker delivers a signed, timestamped price webhook at least once, retrying with backoff.">
+              <h3>Deliver the price</h3>
+              <p>An outbox worker claims due events (<code>FOR UPDATE SKIP LOCKED</code> on Postgres) and sends an HMAC-SHA256-signed, timestamped webhook to the storefront catalog: up to 8 attempts, backoff from 30 s doubling to an hour.</p>
+              <p>In the sandbox, the receiver is the API's own catalog endpoint, so the full path is exercised.</p>
+              <div class="cs-files"><code>services/outbox.py</code><code>services/catalog_webhook.py</code></div>
+            </li>
+            <li class="cs-step" data-nodes="ui queue ledger" data-edges="ui>queue queue>ledger" data-caption="Units sold and wasted go back into the ledger and feed tomorrow's estimate.">
+              <h3>Record what happened</h3>
+              <p>The next day, the manager records units sold and wasted. These go back into the ledger as movements, the same source the demand estimate reads, so the loop closes.</p>
+              <div class="cs-files"><code>decision_loop.py · _outcome_movements</code></div>
+            </li>
+            <li class="cs-step" data-nodes="tx ope evidence" data-edges="tx>ope" data-caption="Logged decisions estimate how another policy would have done (DM / IPS / SNIPS / DR) before anyone switches to it.">
+              <h3>Judge policies from logs</h3>
+              <p>Once a store has ≥ 30 completed decisions with logged probabilities, the system estimates how the <em>other</em> policy would have performed using four off-policy estimators, with 95% intervals and effective sample size.</p>
+              <p>The offline evaluation reports (shown on the Evidence screen) are generated by the same pricing modules the API ships.</p>
+              <div class="cs-files"><code>services/ope.py</code><code>ml/forecast_eval.py</code></div>
+            </li>
+          </ol>
+
+          <div class="cs-stage">
+            <div class="cs-arch-card">
+              <div class="cs-arch-head">
+                <p class="cs-arch-title">Architecture · <b data-step-count>01 / 08</b></p>
+                <div class="cs-arch-ctrl"><button type="button" data-step="prev" aria-label="Previous stage">←</button><button type="button" data-step="next" aria-label="Next stage">→</button></div>
+              </div>
+              <div class="cs-arch" role="img" aria-label="Architecture diagram"></div>
+              <p class="cs-arch-caption"></p>
+              <div class="cs-legend"><span>Service</span><span class="l-store">Data store</span><span class="l-ai">External</span></div>
+            </div>
+          </div>
+        </div>
+        <script type="application/json" id="arch-spec">
+        {"cols":12,"rows":9,
+         "nodes":[
+          {"id":"ingest","label":"Ingestion","sub":"snapshots · orders","x":1.8,"y":1},
+          {"id":"idem","label":"Idempotency","sub":"key · replay","x":6,"y":1},
+          {"id":"ui","label":"Tonight queue","sub":"React","x":10.2,"y":1},
+          {"id":"ledger","label":"Stock ledger","sub":"Postgres","x":1.8,"y":3.4,"kind":"store"},
+          {"id":"queue","label":"Decision API","sub":"apply · outcome","x":6,"y":3.4},
+          {"id":"catalog","label":"Storefront","sub":"catalog webhook","x":10.2,"y":3.4,"kind":"ai"},
+          {"id":"demand","label":"Demand estimate","sub":"censored Poisson","x":1.8,"y":5.6},
+          {"id":"tx","label":"Decisions","sub":"+ outbox","x":7.2,"y":5.6,"kind":"store"},
+          {"id":"worker","label":"Outbox worker","sub":"signed · retries","x":10.2,"y":5.6},
+          {"id":"policy","label":"Pricing policy","sub":"rule · DP","x":1.8,"y":7.9},
+          {"id":"explore","label":"Exploration","sub":"ε ≤ 0.3","x":4.4,"y":7.9},
+          {"id":"ope","label":"Policy eval","sub":"DM · IPS · DR","x":7.2,"y":7.9},
+          {"id":"evidence","label":"Offline evals","sub":"real data","x":10.2,"y":7.9}
+         ],
+         "edges":[
+          {"from":"ingest","to":"idem"},{"from":"ingest","to":"ledger"},{"from":"ledger","to":"demand"},{"from":"demand","to":"policy"},
+          {"from":"policy","to":"explore"},{"from":"explore","to":"queue"},{"from":"ui","to":"queue"},{"from":"queue","to":"idem"},
+          {"from":"queue","to":"tx"},{"from":"tx","to":"worker"},{"from":"worker","to":"catalog"},{"from":"queue","to":"ledger"},
+          {"from":"tx","to":"ope"},{"from":"evidence","to":"ope","dashed":true}
+         ]}
+        </script>
+      </div>
+    </section>
+
+    <section class="cs-section" id="hood">
+      <div class="wrap">
+        <p class="cs-label">Under the hood</p>
+        <h2 class="rv">The maths, with the real parameters.</h2>
+        <div class="cs-cards">
+          <article class="cs-card rv">
+            <p class="cs-kicker">services/demand.py</p>
+            <h3>Demand that knows about sell-outs</h3>
+            <p>Units sold in interval <i>i</i> are modelled as Poisson with rate <i>r · wᵢ</i>, where <i>wᵢ</i> is in-stock hours weighted by time of day. A sold-out interval enters the likelihood as a tail probability instead of a point.</p>
+<div class="cs-formula">uncensored:  P(D = sᵢ)     D ~ Poisson(r·wᵢ)
+sold out:    P(D ≥ sᵢ)     <span class="c"># "at least", not "exactly"</span>
+prior:       Gamma centred on pooled rate, κ = <span class="a">24</span> h
+solve:       closed form, or 60-step bisection on log r</div>
+          </article>
+          <article class="cs-card rv">
+            <p class="cs-kicker">services/markdown_dp.py</p>
+            <h3>A dynamic program over hours × units</h3>
+            <p>For each hour left (≤ 72) and units left (≤ 500), pick the discount that maximises expected revenue now plus the value of whatever stock remains.</p>
+<div class="cs-formula">V[t,x] = max_d  E[ p_d·min(D,x) + V[t+1, x − min(D,x)] ]
+D ~ Poisson(base[t] · (1−d)^−<span class="a">1.5</span>)     <span class="c"># elasticity</span>
+d ∈ {0, .1, .2, .3, .4, .5, .6, .7, .85}
+disposal cost = 5% of price per wasted unit</div>
+            <p>The elasticity of 1.5 matches the offline fit on real data (≈ 1.54, CI 1.52–1.56).</p>
+          </article>
+          <article class="cs-card rv">
+            <p class="cs-kicker">services/markdown_rule.py</p>
+            <h3>The default rule, and why it isn't the end</h3>
+<div class="cs-formula">discount(f) = 1 / (1 + e^(<span class="a">7.5</span>·(f − 0.52)))
+            = 0 when freshness f ≥ 0.90, capped at 0.85</div>
+            <p>It's simple and safe on waste, but it ignores stock and demand. The simulation below shows exactly how much that costs, which is why the DP exists and why the switch waits for recorded outcomes.</p>
+          </article>
+          <article class="cs-card rv">
+            <p class="cs-kicker">services/ope.py</p>
+            <h3>Off-policy evaluation</h3>
+            <p>Each logged decision is one bandit round; the reward is net revenue as a share of batch value.</p>
+<div class="cs-formula">w     = 1[a = π(x)] / μ(a|x)
+IPS   = mean(w · r)
+SNIPS = Σ w·r / Σ w
+DR    = mean( q̂(π) + w·(r − q̂(a)) )
+ESS   = (Σw)² / Σw²</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="results">
+      <div class="wrap">
+        <p class="cs-label">Results</p>
+        <h2 class="rv">What the evaluations show, and what kind of evidence each is.</h2>
+        <div class="cs-stats">
+          <div class="cs-stat rv"><strong>−21.9%</strong><span>Poisson deviance vs naive rate</span><small>Real data (FreshRetailNet-50K). The stockout-aware estimator against "units sold ÷ hours elapsed"; 95% CI 21.7–22.1%.</small></div>
+          <div class="cs-stat rv"><strong>33.0% vs 36.1%</strong><span>forecast WAPE vs best baseline</span><small>Real data. A global LightGBM (Tweedie) against a 7-day moving average; holds across 5 rolling origins (8.4% reduction, CI 8.2–8.6%). Offline only.</small></div>
+          <div class="cs-stat rv"><strong>1.4% vs 16.8%</strong><span>median regret: DP vs default rule</span><small>Simulation with assumed demand, 2,000 paired replicates per cell. The DP used a deliberately wrong prior.</small></div>
+          <div class="cs-stat rv"><strong>1 row per key</strong><span>under 960 duplicate requests</span><small>Load test against Postgres on Neon: duplicate retries never created a second write.</small></div>
+        </div>
+        <p class="cs-source">Sources: <code>docs/evaluation/*.md</code> in the repo, each with the command that generated it. Simulations are labelled as simulations; none of this is a measurement from a real store.</p>
+      </div>
+    </section>
+
+    <section class="cs-section" id="decisions">
+      <div class="wrap">
+        <p class="cs-label">Decisions</p>
+        <h2 class="rv">Trade-offs I chose on purpose.</h2>
+        <div class="cs-decisions rv">
+          <div class="cs-decision"><h3>Outbox instead of calling the storefront directly</h3><p><b>Why</b>Calling first could leave the catalog showing a price the database never committed.</p><p><b>Cost</b>Delivery is at-least-once, so receivers de-duplicate on <code>event_id</code>.</p></div>
+          <div class="cs-decision"><h3>A ledger of movements, not overwritten quantities</h3><p><b>Why</b>On-hand stock can always be recomputed, and late or stale snapshots can't corrupt it.</p><p><b>Cost</b>More rows and a projection to keep in sync.</p></div>
+          <div class="cs-decision"><h3>The same code for simulation and production</h3><p><b>Why</b>The rule and the DP are the same modules in the API and the simulator, so the policy that was evaluated is the policy that ships.</p><p><b>Cost</b>Simulation is limited to what the production code can express.</p></div>
+          <div class="cs-decision"><h3>Keep the simple rule as default</h3><p><b>Why</b>The DP looks better in simulation, but switching the default should wait for recorded outcomes, not assumptions.</p><p><b>Cost</b>Stores on the default leave margin on the table until then.</p></div>
+          <div class="cs-decision"><h3>One worker, database constraints as the backstop</h3><p><b>Why</b>The free tier has no Redis; unique constraints still guarantee no duplicate writes.</p><p><b>Cost</b>Throughput is bounded by one instance.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="evolved">
+      <div class="wrap">
+        <p class="cs-label">How it evolved</p>
+        <h2 class="rv">From a broad dashboard to one loop I could measure.</h2>
+        <div class="cs-two rv">
+          <div>
+            <p>Until November 2026, DarkStori was a wide "quick-commerce OS": ranking candidate store sites, batching riders with Clarke–Wright savings, slotting shelves with simulated annealing, and demand benchmarks. Most of it ran on <strong>generated data</strong>, so its numbers said more about the generator than about stores.</p>
+            <p>In December I removed those features and rebuilt the project around the one decision loop above, with real-data evaluation, recorded outcomes and a way to compare policies honestly. The earlier code is still in the git history.</p>
+          </div>
+          <div class="cs-callout">
+            <h3>What I took from it</h3>
+            <ul>
+              <li>A metric on synthetic data is a property of the synthetic data</li>
+              <li>Fewer features, each with evidence, beats many with none</li>
+              <li>Design the logging (propensities) before you need to evaluate</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="limits">
+      <div class="wrap">
+        <p class="cs-label">Honest limits</p>
+        <h2 class="rv">What it doesn't do yet.</h2>
+        <div class="cs-limits">
+          <div class="cs-limit rv"><h3>No real store</h3><p>The sandbox stores, their history and the logged decisions are simulated. There are no field results yet.</p><span class="next">a pilot with recorded outcomes</span></div>
+          <div class="cs-limit rv"><h3>One elasticity for every SKU</h3><p>The DP uses a single elasticity of 1.5, and the fit is associational rather than causal.</p><span class="next">per-category elasticity from exploration data</span></div>
+          <div class="cs-limit rv"><h3>The forecaster is offline only</h3><p>LightGBM beats the baselines on real data, but the live plan uses the lighter demand estimator.</p><span class="next">serve the forecast as the DP's base rate</span></div>
+          <div class="cs-limit rv"><h3>Latency under load</h3><p>At 64 concurrent clients, 2.6% of ingestion requests timed out; the load test points at sequential database round trips.</p><span class="next">batch the ingestion writes</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="quality">
+      <div class="wrap">
+        <p class="cs-label">Quality</p>
+        <h2 class="rv">How it's kept honest.</h2>
+        <div class="cs-quality">
+          <div class="cs-callout rv"><h3>Tests</h3><ul><li>166 backend tests: API contracts, auth, tenant isolation, idempotency, ledger, webhooks</li><li>Estimators tested directly: demand, rule, DP, OPE, forecast leakage</li><li>A two-instance idempotency test against real Redis</li><li>20 frontend tests (Vitest)</li></ul></div>
+          <div class="cs-callout rv"><h3>CI</h3><ul><li>Migrations up → down → up on SQLite, and on Postgres 17</li><li>pytest with a Redis service container</li><li>ESLint, Vitest and a production Vite build</li><li>Docker image build and CodeQL analysis</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-next">
+      <div class="wrap cs-next-grid">
+        <a href="quorum.html"><small>← Previous</small><strong>Quorum</strong><span>Invoices checked, not trusted</span></a>
+        <a href="mini-aws.html"><small>Next →</small><strong>MiniCloud</strong><span>Core AWS workflows on a laptop</span></a>
+      </div>
+    </section>
   </main>
-  <footer class="case-footer"><a href="../index.html">← Aaditya Uniyal</a><span>Built around questions worth testing.</span><a href="../index.html#projects">More projects ↗</a></footer>
-  <script src="project-case.js"></script>
+  <footer class="cs-foot"><div class="wrap">Every figure on this page comes from the repository: code, tests or its committed evaluation reports. <a href="../index.html#projects">Back to all projects</a></div></footer>
+  <script src="case.js"></script>
 </body>
 </html>

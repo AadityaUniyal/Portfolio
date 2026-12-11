@@ -376,12 +376,18 @@
   padding: 1.5rem;
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--transition-smooth);
+  /* While closed, take the layer out of rendering entirely. An invisible,
+     full-screen backdrop-filter stays composited above the page and can leave
+     Chromium painting a stale, blurred frame. visibility flips after the fade. */
+  visibility: hidden;
+  transition: opacity var(--transition-smooth), visibility 0s linear .4s;
 }
 
 .modal-backdrop.open {
   opacity: 1;
   pointer-events: auto;
+  visibility: visible;
+  transition: opacity var(--transition-smooth), visibility 0s;
 }
 
 .modal-dialog {
