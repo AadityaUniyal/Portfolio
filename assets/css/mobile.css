@@ -136,3 +136,29 @@ html.modal-open { overflow: hidden; }
   .nav-links.mobile-open { animation: none; }
   .mobile-toggle svg line { transition: none; }
 }
+
+/* Experience page: decorative and fact labels were 7.7–10.4px on phones. */
+@media (max-width: 760px) {
+  html body .chapter-facts small, html body .answer-card small, html body .answer-card span,
+  html body .art-core small, html body .chapter-art span, html body .chapter-art .art-label,
+  html body .chapter-art .cloud-caption, html body .chapter-index span, html body .experience-scroll,
+  html body .experience-cover .cover-coordinate, html body .rank-signal span {
+    font-size: 10.5px;
+  }
+  html body .chapter-tags span { font-size: 11px; }
+}
+
+/* Homepage: card labels, credential details and diagram captions under 10.5px on phones. */
+@media (max-width: 760px) {
+  html body .community-world-top small, html body .community-world .community-world-cta,
+  html body .credential-card .credential-kind, html body .issuer-count small,
+  html body .oracle-copy small, html body .oracle-facts span, html body .oracle-facts b,
+  html body .oracle-mini-card small, html body .oracle-mini-card span, html body .oracle-credential .oracle-vertical,
+  html body .hero-stack .hero-stack-label, html body .scroll-chapter .chapter-connector,
+  html body .lc-ring-label small, html body .lc-card-head .lc-sync {
+    font-size: 10.5px;
+  }
+  html body .stage-core p { font-size: 10.5px; }
+  .scroll-stage .stage-system { bottom: 3%; }
+  html body .stage-core .stage-core-label, html body .stage-topline span, html body .stage-footline span { font-size: 9.5px; }
+}
