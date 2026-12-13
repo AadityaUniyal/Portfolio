@@ -33,7 +33,7 @@
     <div class="wrap">
       <a class="cs-home" href="../index.html#projects"><i></i>Aaditya Uniyal</a>
       <nav aria-label="Case study sections">
-        <a href="#journey">Journey</a><a href="#how">How it works</a><a href="#hood">Under the hood</a><a href="#results">Results</a><a href="#decisions">Decisions</a>
+        <a href="#screens">Screens</a><a href="#journey">Journey</a><a href="#how">How it works</a><a href="#hood">Under the hood</a><a href="#results">Results</a><a href="#decisions">Decisions</a>
         <a class="keep" href="https://github.com/AadityaUniyal/Quorum-" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
@@ -56,6 +56,44 @@
           <div><dt>Tested</dt><dd>81 pytest + a11y browser E2E</dd></div>
           <div><dt>Held-out result</dt><dd>90.9% precise auto-approvals</dd></div>
         </dl>
+      </div>
+    </section>
+
+    <section class="cs-section cs-gallery" id="screens">
+      <div class="wrap">
+        <p class="cs-label">See it running</p>
+        <h2 class="rv">The same invoice, honest and tampered.</h2>
+        <p class="cs-lead rv">Screens from the app. The first two show one invoice before and after its total was changed by $45.</p>
+        <div class="cs-shots">
+          <figure class="cs-shot-fig is-feature rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/quorum/review-tampered-1600.webp" aria-label="Enlarge: Quorum review screen flagging a tampered invoice total">
+              <img src="../assets/images/cases/quorum/review-tampered-800.webp" srcset="../assets/images/cases/quorum/review-tampered-800.webp 800w, ../assets/images/cases/quorum/review-tampered-1600.webp 1600w" sizes="(max-width: 1240px) 94vw, 1180px" width="800" height="500" alt="Quorum review screen flagging a tampered invoice total" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Review screen</span>A tampered invoice. Subtotal and tax are each confirmed on the page, so the total is the figure that’s wrong: Quorum computes $1,116.72 against the printed $1,161.72 and holds the document for a person, with the failing value boxed.</figcaption>
+          </figure>
+          <figure class="cs-shot-fig rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/quorum/document-verified-1600.webp" aria-label="Enlarge: Quorum document view showing a verified invoice">
+              <img src="../assets/images/cases/quorum/document-verified-800.webp" srcset="../assets/images/cases/quorum/document-verified-800.webp 800w, ../assets/images/cases/quorum/document-verified-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 560px" width="800" height="500" alt="Quorum document view showing a verified invoice" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Document view</span>The original invoice. Subtotal $1,034.00 plus tax $82.72 equals the printed $1,116.72 to the cent, so the arithmetic holds and it’s verified.</figcaption>
+          </figure>
+          <figure class="cs-shot-fig rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/quorum/overview-1600.webp" aria-label="Enlarge: Quorum overview dashboard after three uploads">
+              <img src="../assets/images/cases/quorum/overview-800.webp" srcset="../assets/images/cases/quorum/overview-800.webp 800w, ../assets/images/cases/quorum/overview-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 560px" width="800" height="500" alt="Quorum overview dashboard after three uploads" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Overview</span>The overview after three uploads: two accepted by the checks alone, one waiting in the review queue, with an activity log of every check.</figcaption>
+          </figure>
+          <figure class="cs-shot-fig rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/quorum/landing-1600.webp" aria-label="Enlarge: Quorum public landing page">
+              <img src="../assets/images/cases/quorum/landing-800.webp" srcset="../assets/images/cases/quorum/landing-800.webp 800w, ../assets/images/cases/quorum/landing-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 560px" width="800" height="421" alt="Quorum public landing page" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Live · quorum-os.vercel.app</span>The live landing page. “Try it now” runs the real pipeline in a one-click guest workspace.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -240,6 +278,22 @@ vector-only hits need similarity ≥ 0.6</div>
           <div class="cs-stat rv"><strong>32.5 → 92.3%</strong><span>dates correct</span><small>Day/month order is inferred from the document's own dates or currency locale.</small></div>
           <div class="cs-stat rv"><strong>45.3%</strong><span>of field checks removed</span><small>Calibrated confidence auto-accepts dates and totals at ≥ 98.6% precision; company names never clear the bar, so they always go to a human.</small></div>
         </div>
+        <div class="cs-charts">
+          <figure class="cs-shot-fig cs-chart rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/quorum/risk-coverage-1600.webp" aria-label="Enlarge: Bar chart of precision for three approval policies on the SROIE test set">
+              <img src="../assets/images/cases/quorum/risk-coverage-800.webp" srcset="../assets/images/cases/quorum/risk-coverage-800.webp 800w, ../assets/images/cases/quorum/risk-coverage-1600.webp 960w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 560px" width="800" height="500" alt="Bar chart of precision for three approval policies on the SROIE test set" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Evaluation chart</span>What each approval policy lets through on the 326 held-out receipts. Approving everything is fully right 42.6% of the time; the strict gate approves only 11 receipts (3.4%), and 10 of those 11 are fully right.</figcaption>
+          </figure>
+          <figure class="cs-shot-fig cs-chart rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/quorum/confidence-1600.webp" aria-label="Enlarge: Risk-coverage curve and per-field calibration plot">
+              <img src="../assets/images/cases/quorum/confidence-800.webp" srcset="../assets/images/cases/quorum/confidence-800.webp 800w, ../assets/images/cases/quorum/confidence-1600.webp 1500w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 560px" width="800" height="320" alt="Risk-coverage curve and per-field calibration plot" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Evaluation chart</span>Left: precision as the learned confidence score approves more receipts. Right: calibration by field. Dates are almost perfectly calibrated (ECE 0.004); totals are the least (0.118).</figcaption>
+          </figure>
+        </div>
         <p class="cs-source">Source: <code>docs/EVALUATION.md</code> in the repo, with the commands to reproduce. The gate is deliberately conservative: it auto-approves only 3.4% of receipts, because a wrong approval is the expensive error.</p>
       </div>
     </section>
@@ -306,6 +360,13 @@ vector-only hits need similarity ≥ 0.6</div>
       </div>
     </section>
   </main>
+  <dialog class="cs-lightbox" aria-label="Enlarged screenshot">
+    <button class="cs-lb-close" type="button" aria-label="Close">×</button>
+    <button class="cs-lb-nav prev" type="button" aria-label="Previous image">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="cs-lb-nav next" type="button" aria-label="Next image">›</button>
+  </dialog>
+
   <footer class="cs-foot"><div class="wrap">Every figure on this page comes from the repository: code, tests or its committed evaluation report. <a href="../index.html#projects">Back to all projects</a></div></footer>
   <script src="case.js"></script>
 </body>

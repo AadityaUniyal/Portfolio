@@ -26,6 +26,44 @@
   }), { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.rv').forEach((el) => rvObs.observe(el));
 
+  // ── Screenshot lightbox ─────────────────────────────────────────────────
+  const lb = document.querySelector('.cs-lightbox');
+  const shots = [...document.querySelectorAll('.cs-shot')];
+  if (lb && shots.length && typeof lb.showModal === 'function') {
+    const lbImg = lb.querySelector('img');
+    const lbCap = lb.querySelector('figcaption');
+    let index = 0;
+    let opener = null;
+    const show = (i) => {
+      index = (i + shots.length) % shots.length;
+      const shot = shots[index];
+      const img = shot.querySelector('img');
+      lbImg.src = shot.dataset.full;
+      lbImg.alt = img.alt;
+      lbCap.innerHTML = shot.closest('figure').querySelector('figcaption').innerHTML; // our own markup: keeps the tag styled
+    };
+    shots.forEach((shot, i) => shot.addEventListener('click', () => {
+      opener = shot; show(i); lb.showModal(); document.documentElement.classList.add('cs-lb-open');
+    }));
+    lb.addEventListener('close', () => { document.documentElement.classList.remove('cs-lb-open'); opener?.focus(); });
+    lb.querySelector('.cs-lb-close').addEventListener('click', () => lb.close());
+    lb.querySelector('.prev').addEventListener('click', () => show(index - 1));
+    lb.querySelector('.next').addEventListener('click', () => show(index + 1));
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+    lb.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(index + 1);
+      if (e.key === 'ArrowLeft') show(index - 1);
+    });
+    let startX = null;
+    lb.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+  }
+
   // ── Architecture walkthrough ─────────────────────────────────────────────
   const specEl = document.getElementById('arch-spec');
   const arch = document.querySelector('.cs-arch');
