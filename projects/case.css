@@ -211,3 +211,28 @@ code, .mono { font-family: var(--font-mono); font-size: .86em; }
   .cs-edge.is-on { animation: none; stroke-dasharray: none; }
   .cs-packet { display: none; }
 }
+
+/* Build journey: dated timeline drawn from each project's commit history */
+.cs-jintro { max-width: 760px; margin: 0 0 1.75rem; color: var(--muted); font-size: 1.05rem; }
+.cs-jstats { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0 0 2.5rem; }
+.cs-jstats div { padding: .7rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.cs-jstats dt { color: var(--faint); font: 500 .66rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+.cs-jstats dd { margin: .2rem 0 0; font: 600 1.05rem var(--font-display); }
+.cs-jlist { position: relative; list-style: none; margin: 0; padding: 0; max-width: 900px; }
+.cs-jlist::before { content: ""; position: absolute; left: 9.5rem; top: .4rem; bottom: .4rem; width: 1px; background: linear-gradient(var(--accent-line), var(--line) 85%, transparent); }
+.cs-jentry { position: relative; display: grid; grid-template-columns: 8.25rem minmax(0, 1fr); gap: 2.5rem; padding: 0 0 2.4rem; }
+.cs-jentry:last-child { padding-bottom: 0; }
+.cs-jentry::before { content: ""; position: absolute; left: calc(9.5rem - 5px); top: .35rem; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.cs-jentry time { padding-top: .15rem; color: var(--accent); font: 500 .76rem/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; text-align: right; }
+.cs-jentry h3 { margin: 0 0 .5rem; font: 600 1.2rem/1.3 var(--font-display); }
+.cs-jentry p { margin: 0; color: var(--muted); font-size: .97rem; line-height: 1.65; }
+.cs-jentry p b { color: var(--text); }
+.cs-jentry .cs-jlesson { margin-top: .9rem; padding: .8rem 1rem; border-left: 2px solid var(--accent); border-radius: 0 10px 10px 0; background: var(--accent-soft); color: var(--text); font-size: .93rem; }
+.cs-jlesson b { display: block; margin-bottom: .25rem; color: var(--accent); font: 500 .64rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+.cs-jsource { margin: 2.25rem 0 0; color: var(--faint); font: .75rem var(--font-mono); }
+@media (max-width: 720px) {
+  .cs-jlist::before { left: 5px; }
+  .cs-jentry { grid-template-columns: minmax(0, 1fr); gap: .4rem; padding-left: 1.75rem; }
+  .cs-jentry::before { left: 0; }
+  .cs-jentry time { text-align: left; }
+}

@@ -98,7 +98,7 @@ picture { display: contents; }
 
   /* Project actions: stack cleanly instead of wrapping mid-row. */
   .project-actions { flex-wrap: wrap; gap: .6rem; }
-  .project-actions .case-study-link { flex: 1 1 100%; justify-content: center; margin-right: 0; }
+  .project-actions .case-study-link { flex: 1 1 calc(50% - .3rem); justify-content: center; margin-right: 0; padding-inline: .6rem; white-space: nowrap; }
   .project-inspect-btn { padding-inline: 0; }
 
   /* Long code-like strings (architecture flows, IDs) wrap rather than overflow. */

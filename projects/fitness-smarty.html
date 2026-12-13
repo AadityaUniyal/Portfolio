@@ -33,7 +33,7 @@
     <div class="wrap">
       <a class="cs-home" href="../index.html#projects"><i></i>Aaditya Uniyal</a>
       <nav aria-label="Case study sections">
-        <a href="#how">How it works</a><a href="#hood">Under the hood</a><a href="#decisions">Decisions</a><a href="#limits">Limits</a>
+        <a href="#journey">Journey</a><a href="#how">How it works</a><a href="#hood">Under the hood</a><a href="#decisions">Decisions</a><a href="#limits">Limits</a>
         <a class="keep" href="https://github.com/AadityaUniyal/Fitness_Smarty" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
@@ -47,6 +47,7 @@
         <p class="cs-deck">A training and nutrition app that turns workout, meal, sleep and body logs into <strong>one daily plan</strong>: what to train, what to eat next, and what to do now. Every number comes from deterministic rules; a language model is only allowed to <strong>narrate</strong> them.</p>
         <div class="cs-actions">
           <a class="cs-btn primary" href="https://github.com/AadityaUniyal/Fitness_Smarty" target="_blank" rel="noopener">Read the code ↗</a>
+          <a class="cs-btn" href="#journey">Read the build journey ↓</a>
         </div>
         <dl class="cs-facts">
           <div><dt>Built</dt><dd>Feb – Sep 2026 · solo</dd></div>
@@ -249,6 +250,22 @@ volume ≤ +1% for 3 sessions → plateau → weight −10%</div>
           <div class="cs-callout rv"><h3>216 automated tests</h3><ul><li>182 backend tests across 39 files: FastAPI TestClient on in-memory SQLite with dependency overrides</li><li>34 frontend tests across 14 files (Vitest + Testing Library)</li></ul></div>
           <div class="cs-callout rv"><h3>CI pipeline</h3><ul><li>pytest on Python 3.10 and 3.11 with a coverage floor, then a Vite build and Docker builds</li><li>Lint, type-check and frontend tests run but don't yet block a merge, which is the next thing to tighten</li></ul></div>
         </div>
+      </div>
+    </section>
+
+    <section class="cs-section cs-journey" id="journey">
+      <div class="wrap">
+        <p class="cs-label">Build journey</p>
+        <h2 class="rv">How it got here.</h2>
+        <p class="cs-jintro rv">Fitness_Smarty is the earliest project on this site. It's where I learned that the hard part of an ML feature is what happens when the model or its library isn't there.</p>
+        <dl class="cs-jstats rv"><div><dt>Commits</dt><dd>51</dd></div><div><dt>Timeline</dt><dd>Feb – Sep 2026</dd></div><div><dt>Duration</dt><dd>7 months</dd></div></dl>
+        <ol class="cs-jlist">
+          <li class="cs-jentry rv"><time>Feb 2026</time><div><h3>From broken imports to deployable</h3><p>The first commits fixed database imports and schema relationships. By the end of the month it had Docker with health checks, environment-based config, and a multi-page app with a food scanner and a progress tracker.</p></div></li>
+          <li class="cs-jentry rv"><time>Mar 2026</time><div><h3>Rules for training and nutrition</h3><p>Goal-based exercise and nutrition endpoints, a six-day workout planner, macro calculations, and schemas for women's training and the menstrual cycle. I also removed the separate AI chat route.</p></div></li>
+          <li class="cs-jentry rv"><time>Jul – Aug 2026</time><div><h3>Getting CI to trust it</h3><p>I cleaned up the repo, made the tests run in CI, and fixed PEP 8 issues. Then came a run of CI fixes: dependency paths, the right Python interpreter, and mocks so tests didn't need a training database.</p><p class="cs-jlesson"><b>What I took from it</b>Tests that only pass on my machine don't count.</p></div></li>
+          <li class="cs-jentry rv"><time>Sep 2026</time><div><h3>Making forecasting fail gracefully</h3><p>A 3D UI redesign and a seeded Neon Postgres database. Then six commits over two days made the Prophet trend forecast survive anything: a failed import, missing pandas, flat data with zero variance, and different Pydantic versions.</p><p class="cs-jlesson"><b>What I took from it</b>If the ML part is optional, the product has to work without it. That's why rules decide here and the model only narrates.</p></div></li>
+        </ol>
+        <p class="cs-jsource rv">Dates and milestones come from the project's commit history on GitHub.</p>
       </div>
     </section>
 

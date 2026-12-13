@@ -33,7 +33,7 @@
     <div class="wrap">
       <a class="cs-home" href="../index.html#projects"><i></i>Aaditya Uniyal</a>
       <nav aria-label="Case study sections">
-        <a href="#how">How it works</a><a href="#hood">Under the hood</a><a href="#verified">Verified</a><a href="#decisions">Decisions</a>
+        <a href="#journey">Journey</a><a href="#how">How it works</a><a href="#hood">Under the hood</a><a href="#verified">Verified</a><a href="#decisions">Decisions</a>
         <a class="keep" href="https://github.com/AadityaUniyal/BarrierLens" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
@@ -47,6 +47,7 @@
         <p class="cs-deck">It opens a website in headless Chromium and <strong>uses it with only the keyboard</strong>, the way many disabled people do. It records where focus goes and what changes on screen, then flags keyboard traps, focus order that doesn't match the layout, and changes a screen reader would never announce.</p>
         <div class="cs-actions">
           <a class="cs-btn primary" href="https://github.com/AadityaUniyal/BarrierLens" target="_blank" rel="noopener">Read the code ↗</a>
+          <a class="cs-btn" href="#journey">Read the build journey ↓</a>
         </div>
         <dl class="cs-facts">
           <div><dt>Built</dt><dd>Oct – Nov 2026 · 140 commits</dd></div>
@@ -260,6 +261,23 @@ else → Nova Micro → Groq → Gemini → rules</div>
           <div class="cs-limit rv"><h3>No real assistive technology</h3><p>Announcements are inferred from ARIA; the screen-reader and cognitive personas behave like the keyboard one.</p><span class="next">capture real screen-reader output for comparison</span></div>
           <div class="cs-limit rv"><h3>The latest dashboard is a redesign mock</h3><p>The most recent commit swapped the live dashboard for a static redesign; the previous commit is wired to the audit APIs.</p><span class="next">reconnect the redesign to the APIs</span></div>
         </div>
+      </div>
+    </section>
+
+    <section class="cs-section cs-journey" id="journey">
+      <div class="wrap">
+        <p class="cs-label">Build journey</p>
+        <h2 class="rv">How it got here.</h2>
+        <p class="cs-jintro rv">BarrierLens was built fast: 140 commits in a month. The interesting part of its history isn't the speed. It's the week I found out parts of the demo were passing because of shortcuts, and took them out.</p>
+        <dl class="cs-jstats rv"><div><dt>Commits</dt><dd>140</dd></div><div><dt>Timeline</dt><dd>Oct – Nov 2026</dd></div><div><dt>Duration</dt><dd>one month</dd></div></dl>
+        <ol class="cs-jlist">
+          <li class="cs-jentry rv"><time>29 – 30 Oct</time><div><h3>An agent that drives a real browser</h3><p>The first commit was an accessibility auditor that controls Chrome through Playwright and the DevTools protocol, storing results in Neon Postgres. The next day added temporal-logic checks, a nine-screen UI, pgvector and a job queue.</p></div></li>
+          <li class="cs-jentry rv"><time>2 – 5 Nov</time><div><h3>Benchmarks in phases</h3><p>I built the benchmark suites in five phases, from deterministic perception up to the agent core and repair. Then came sign-in, a landing page, and a Python backend using AWS Strands and Bedrock.</p></div></li>
+          <li class="cs-jentry rv"><time>5 – 6 Nov</time><div><h3>Taking the shortcuts out</h3><p>Some results came from fallbacks and fixtures, not from the real run. Over two days I removed the fake fallbacks, made replay verification refuse to use demo data, and took fixture answers out of the replay engine.</p><p class="cs-jlesson"><b>What I took from it</b>A demo that passes because of fixtures proves nothing. It's better to see a real failure.</p></div></li>
+          <li class="cs-jentry rv"><time>15 – 19 Nov</time><div><h3>Reaching the hard parts of real pages</h3><p>The agent learned to reach inside shadow DOM and iframes, crawl a site to find its key user journeys, and fill in forms. Mock infrastructure was replaced with live AWS services, and the app moved to AWS hosting.</p></div></li>
+          <li class="cs-jentry rv"><time>22 – 29 Nov</time><div><h3>Reliability, then too many redesigns</h3><p>Fixes for an axe-core crash, malformed IDs reaching Postgres, and the focus graph collapsing. 23 screens were folded into 5, and the database moved from Neon to Supabase. The interface was also redesigned several times that week.</p><p class="cs-jlesson"><b>What I took from it</b>The look kept changing more often than the engine did. I'd fix the design earlier next time and spend that time on the checks.</p></div></li>
+        </ol>
+        <p class="cs-jsource rv">Dates and milestones come from the project's commit history on GitHub.</p>
       </div>
     </section>
 

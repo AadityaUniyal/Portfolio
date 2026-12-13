@@ -33,7 +33,7 @@
     <div class="wrap">
       <a class="cs-home" href="../index.html#projects"><i></i>Aaditya Uniyal</a>
       <nav aria-label="Case study sections">
-        <a href="#services">Services</a><a href="#how">How it works</a><a href="#hood">Under the hood</a><a href="#real">Real vs simulated</a><a href="#decisions">Decisions</a>
+        <a href="#journey">Journey</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#hood">Under the hood</a><a href="#real">Real vs simulated</a><a href="#decisions">Decisions</a>
         <a class="keep" href="https://github.com/AadityaUniyal/Mini-AWS" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
@@ -47,6 +47,7 @@
         <p class="cs-deck">Fifteen AWS-style services (<strong>IAM, EC2, S3, Lambda, RDS, VPC, Route 53, CloudWatch, SQS, SNS</strong>, billing, chaos and more) imitated inside one Spring Boot application. You can launch an instance, upload to a bucket and watch a function fire on that upload, all on a laptop with no account and no bill.</p>
         <div class="cs-actions">
           <a class="cs-btn primary" href="https://github.com/AadityaUniyal/Mini-AWS" target="_blank" rel="noopener">Read the code ↗</a>
+          <a class="cs-btn" href="#journey">Read the build journey ↓</a>
         </div>
         <dl class="cs-facts">
           <div><dt>Built</dt><dd>Apr – Oct 2026 · solo, 24 commits</dd></div>
@@ -422,6 +423,22 @@ minicloud billing recommendations</div>
           <div class="cs-callout rv"><h3>GitHub Actions</h3><ul><li>JDK 17 build with Maven cache; <code>mvnw clean package</code> runs every test</li><li>JaCoCo coverage report</li><li>Multi-stage Docker image build (non-root user) with Buildx cache</li><li>The jar is uploaded as a build artifact</li></ul></div>
           <div class="cs-callout rv"><h3>Python side</h3><ul><li>12 CLI command tests</li><li>64 end-to-end tests in four tiers, which run against a live server if one answers, otherwise against a bundled mock backend</li><li>These aren't in CI yet</li></ul></div>
         </div>
+      </div>
+    </section>
+
+    <section class="cs-section cs-journey" id="journey">
+      <div class="wrap">
+        <p class="cs-label">Build journey</p>
+        <h2 class="rv">How it got here.</h2>
+        <p class="cs-jintro rv">MiniCloud grew in a few large steps, not many small ones. Each step added a layer of AWS that I wanted to understand from the inside.</p>
+        <dl class="cs-jstats rv"><div><dt>Commits</dt><dd>24</dd></div><div><dt>Timeline</dt><dd>Apr – Oct 2026</dd></div><div><dt>Duration</dt><dd>6 months</dd></div></dl>
+        <ol class="cs-jlist">
+          <li class="cs-jentry rv"><time>Apr 2026</time><div><h3>A cloud you can click</h3><p>An initial cloud-services platform, then MySQL persistence, and on 29 April a move to a Java Swing desktop app with full create, read, update and delete.</p></div></li>
+          <li class="cs-jentry rv"><time>Jun 2026</time><div><h3>Networking and isolation</h3><p>Docker sandboxing for compute, VPC subnets with network ACL firewalls, boot diagnostics, and IAM policy conditions. I also set up CI and a Dockerfile for the API.</p></div></li>
+          <li class="cs-jentry rv"><time>Aug 2026</time><div><h3>The big build-out</h3><p>S3-triggered functions, a rightsizing advisor, a chaos engine, a Python CLI, multi-tenancy, and runtimes for compute and Lambda, all in one push.</p><p class="cs-jlesson"><b>What I took from it</b>Shipping that much in a handful of commits made the history hard to review. Smaller commits would have shown the reasoning.</p></div></li>
+          <li class="cs-jentry rv"><time>Oct 2026</time><div><h3>Speaking the real protocol</h3><p>An S3-compatible wire protocol so standard tools can talk to it, a lock-free ring buffer for telemetry, and four architecture decision records explaining the main choices.</p><p class="cs-jlesson"><b>What I took from it</b>Writing ADRs made me check what the code does against what I meant it to do. This case study lists both.</p></div></li>
+        </ol>
+        <p class="cs-jsource rv">Dates and milestones come from the project's commit history on GitHub.</p>
       </div>
     </section>
 

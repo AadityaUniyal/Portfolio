@@ -33,7 +33,7 @@
     <div class="wrap">
       <a class="cs-home" href="../index.html#projects"><i></i>Aaditya Uniyal</a>
       <nav aria-label="Case study sections">
-        <a href="#how">How it works</a><a href="#hood">Under the hood</a><a href="#results">Results</a><a href="#decisions">Decisions</a>
+        <a href="#journey">Journey</a><a href="#how">How it works</a><a href="#hood">Under the hood</a><a href="#results">Results</a><a href="#decisions">Decisions</a>
         <a class="keep" href="https://github.com/AadityaUniyal/Quorum-" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
@@ -48,6 +48,7 @@
         <div class="cs-actions">
           <a class="cs-btn primary" href="https://quorum-os.vercel.app" target="_blank" rel="noopener">Try the live app ↗</a>
           <a class="cs-btn" href="https://github.com/AadityaUniyal/Quorum-" target="_blank" rel="noopener">Read the code ↗</a>
+          <a class="cs-btn" href="#journey">Read the build journey ↓</a>
         </div>
         <dl class="cs-facts">
           <div><dt>Built</dt><dd>2026 · solo, 92 commits</dd></div>
@@ -278,6 +279,23 @@ vector-only hits need similarity ≥ 0.6</div>
           <div class="cs-callout rv"><h3>81 backend tests</h3><ul><li>Security and tenant isolation (17), product flow (15), invoice pipeline (12)</li><li>LLM model selection and fallback (10), guest mode (7), grounding (5), confidence (4)</li><li>Providers are mocked, so tests are deterministic</li></ul></div>
           <div class="cs-callout rv"><h3>CI on every push</h3><ul><li>ruff, plus an Alembic check that models and migrations haven't drifted</li><li>pytest on SQLite and again on Postgres 16 with migrations applied</li><li>A browser E2E run that requires zero axe WCAG 2.2 AA violations and a 375 px fit</li><li>Docker builds; a daily smoke test against the live app</li></ul></div>
         </div>
+      </div>
+    </section>
+
+    <section class="cs-section cs-journey" id="journey">
+      <div class="wrap">
+        <p class="cs-label">Build journey</p>
+        <h2 class="rv">How it got here.</h2>
+        <p class="cs-jintro rv">Quorum didn't start as an invoice checker. It started as a general "AI document platform" and took five months to narrow down to one question it could answer well.</p>
+        <dl class="cs-jstats rv"><div><dt>Commits</dt><dd>92</dd></div><div><dt>Timeline</dt><dd>Jun – Dec 2026</dd></div><div><dt>Duration</dt><dd>6 months</dd></div></dl>
+        <ol class="cs-jlist">
+          <li class="cs-jentry rv"><time>Jun 2026</time><div><h3>Started far too wide</h3><p>The first commit was a "distributed AI document intelligence platform". On the same day I added a web crawler with PageRank, hybrid search and autocomplete, and two days later set up a workflow to publish the crawler as its own package.</p><p class="cs-jlesson"><b>What I took from it</b>A long feature list on day one doesn't tell you what the product is for.</p></div></li>
+          <li class="cs-jentry rv"><time>Aug 2026</time><div><h3>Making it actually start</h3><p>Two weeks of fixes: startup fallbacks, consensus tracing, offline fallbacks for local runs, auth session routing, and getting tests and lint green in CI.</p></div></li>
+          <li class="cs-jentry rv"><time>Sep 2026</time><div><h3>More features, then a name</h3><p>A two-stage neural reranker, NLI checks on citations, token metering and tenant isolation. On 24 September the project became <b>Quorum</b>, with spend analytics on Neon Postgres.</p></div></li>
+          <li class="cs-jentry rv"><time>Oct – Nov 2026</time><div><h3>Redesigns and a fight with the free tier</h3><p>Several UI redesigns, and a big clean-out: old Kubernetes manifests, legacy packages and duplicate components were deleted. Getting the backend to boot on Render's free tier took ten commits in two days: one worker to fit in 512 MB, the right port, SSL for Postgres, and support for both psycopg drivers.</p><p class="cs-jlesson"><b>What I took from it</b>I also deleted the test suite in that clean-out to "tidy" the repo. It came back later, bigger and running on Postgres in CI. Tests aren't clutter.</p></div></li>
+          <li class="cs-jentry rv"><time>Dec 2026</time><div><h3>Narrowing to one job, and measuring it</h3><p>The version on this page. Every extracted value has to be found again on the page, arithmetic is redone in exact decimals, confidence is calibrated per field, and the whole thing is evaluated on 326 held-out receipts from ICDAR-2019 SROIE. The workspace was rebuilt around one review flow, with a one-click guest demo and an accessibility check in CI.</p><p class="cs-jlesson"><b>What I took from it</b>The project got good when I stopped adding features and started measuring one.</p></div></li>
+        </ol>
+        <p class="cs-jsource rv">Dates and milestones come from the project's commit history on GitHub.</p>
       </div>
     </section>
 

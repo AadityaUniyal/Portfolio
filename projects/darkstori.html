@@ -33,7 +33,7 @@
     <div class="wrap">
       <a class="cs-home" href="../index.html#projects"><i></i>Aaditya Uniyal</a>
       <nav aria-label="Case study sections">
-        <a href="#how">How it works</a><a href="#hood">Under the hood</a><a href="#results">Results</a><a href="#evolved">How it evolved</a>
+        <a href="#journey">Journey</a><a href="#how">How it works</a><a href="#hood">Under the hood</a><a href="#results">Results</a><a href="#evolved">How it evolved</a>
         <a class="keep" href="https://github.com/AadityaUniyal/Darkstori" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
@@ -48,6 +48,7 @@
         <div class="cs-actions">
           <a class="cs-btn primary" href="https://darkstori.vercel.app" target="_blank" rel="noopener">Open the sandbox ↗</a>
           <a class="cs-btn" href="https://github.com/AadityaUniyal/Darkstori" target="_blank" rel="noopener">Read the code ↗</a>
+          <a class="cs-btn" href="#journey">Read the build journey ↓</a>
         </div>
         <dl class="cs-facts">
           <div><dt>Built</dt><dd>2026 · solo, 187 commits</dd></div>
@@ -290,6 +291,23 @@ ESS   = (Σw)² / Σw²</div>
           <div class="cs-callout rv"><h3>Tests</h3><ul><li>166 backend tests: API contracts, auth, tenant isolation, idempotency, ledger, webhooks</li><li>Estimators tested directly: demand, rule, DP, OPE, forecast leakage</li><li>A two-instance idempotency test against real Redis</li><li>20 frontend tests (Vitest)</li></ul></div>
           <div class="cs-callout rv"><h3>CI</h3><ul><li>Migrations up → down → up on SQLite, and on Postgres 17</li><li>pytest with a Redis service container</li><li>ESLint, Vitest and a production Vite build</li><li>Docker image build and CodeQL analysis</li></ul></div>
         </div>
+      </div>
+    </section>
+
+    <section class="cs-section cs-journey" id="journey">
+      <div class="wrap">
+        <p class="cs-label">Build journey</p>
+        <h2 class="rv">How it got here.</h2>
+        <p class="cs-jintro rv">DarkStori is the longest-running project here, and it changed direction the most. It began as a quick-commerce analytics backend, grew into an "operating system" with dozens of modules, and ended up as one loop: nightly markdown pricing for perishables.</p>
+        <dl class="cs-jstats rv"><div><dt>Commits</dt><dd>187</dd></div><div><dt>Timeline</dt><dd>May – Dec 2026</dd></div><div><dt>Duration</dt><dd>7 months</dd></div></dl>
+        <ol class="cs-jlist">
+          <li class="cs-jentry rv"><time>May 2026</time><div><h3>An analytics backend with all the tooling</h3><p>The first version had ML predictions, a live delivery feed, JWT and API-key auth, and MLflow. On 11 May alone there were 36 commits tuning CI, Dependabot, CodeQL and pre-commit hooks, and fixing what they flagged.</p></div></li>
+          <li class="cs-jentry rv"><time>Jun – Jul 2026</time><div><h3>Planning features, and an honesty pass</h3><p>A store layout optimiser, drive-time isochrones, scheduled model retraining and a decision ledger. On 1 July I rewrote the README to separate what really ran from what was simulated.</p><p class="cs-jlesson"><b>What I took from it</b>Writing down which parts were simulated was the first step towards fixing them.</p></div></li>
+          <li class="cs-jentry rv"><time>Aug – Oct 2026</time><div><h3>Redesigns and the serverless squeeze</h3><p>Real-time WebSockets, a live map and several redesigns. Deploying the Python API to Vercel meant working around a read-only filesystem and dropping pandas and numpy to stay under the function size limit. Then a burst of ambitious modules: conformal prediction for SLAs, a digital twin, pre-picking.</p></div></li>
+          <li class="cs-jentry rv"><time>Nov 2026</time><div><h3>Pruning and replacing mocks</h3><p>I removed 48 legacy files (about 13,300 lines), replaced mock simulations with real implementations, and moved state that lived in the browser's localStorage into the database.</p><p class="cs-jlesson"><b>What I took from it</b>Deleting code was some of the most useful work on this project.</p></div></li>
+          <li class="cs-jentry rv"><time>Dec 2026</time><div><h3>One product</h3><p>Everything was cut down to a nightly markdown loop: a stock ledger, a decision queue with explanations, a rolling forecast backtest, stockout-aware demand, logged exploration with off-policy evaluation, and idempotent price delivery. Generated test tiers were replaced with focused API contract and idempotency tests, and unused models were moved out of the way.</p><p class="cs-jlesson"><b>What I took from it</b>One loop that works end to end is a better portfolio piece than twenty modules that each half-work.</p></div></li>
+        </ol>
+        <p class="cs-jsource rv">Dates and milestones come from the project's commit history on GitHub.</p>
       </div>
     </section>
 
