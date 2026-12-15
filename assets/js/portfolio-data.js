@@ -45,11 +45,11 @@ window.PORTFOLIO_DATA = {
       description: "A React PWA with offline logging and a FastAPI backend. A deterministic parser and a trigram BM25 index match typed meals to 1,050 foods; an adaptive coach estimates each user's real energy burn.",
       problem: "Calorie apps don't know Indian home food, and their targets come from a formula that can be off by hundreds of calories for one person.",
       solution: "A rule-based parser reads Hindi and English amounts and household units; a trigram index picks 30 candidates for a hand-tuned scorer. Each Monday the coach blends a Mifflin-St Jeor prior with a 28-day regression of weigh-ins against logged intake, then applies safety caps. Meals go through an IndexedDB outbox with client ids, so they arrive exactly once.",
-      impact: "94% of foods matched on held-out meals; 6.4x faster matching with identical answers; in simulation the adaptive target cut the miss vs goal from 0.444 to 0.205 kg/week. A learned ranker and a Kalman filter were not shipped because they lost on held-out data.",
+      impact: "94% of foods matched on test meals (76% from the alias table alone); 6.4x faster matching with identical answers; in simulation the adaptive target cut the miss vs goal from 0.444 to 0.205 kg/week, though a weight-only controller did better (0.157). A learned ranker and a Kalman filter were not shipped because they lost on test data.",
       architecture: "React PWA (service worker, IndexedDB outbox) → FastAPI (JWT, rate limits) → parser · trigram index · food catalog | burn estimate → weekly target → SQLAlchemy on SQLite or Postgres",
       tech: ["Python", "FastAPI", "React", "TypeScript", "IndexedDB", "SQLAlchemy", "Statistics"],
       category: ["ai", "ml"], color: "#10b981", colorDark: "#064e3b", colorLight: "#d1fae5",
-      github: "https://github.com/AadityaUniyal/Fitness_Smarty", demo: null,
+      github: "https://github.com/AadityaUniyal/Fitness_Smarty", demo: "https://smarty-fawn-ten.vercel.app",
       diagramNodes: [{ label: "Typed Meal", type: "input" }, { label: "Parser + Index", type: "process", pulse: true }, { label: "Adaptive Coach", type: "ai" }, { label: "Weekly Target", type: "output" }]
     },
     {

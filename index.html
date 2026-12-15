@@ -96,7 +96,7 @@
         <div class="ci-terminal" aria-label="Loading profile">
           <div class="ci-terminal-bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="ci-line"><span>~$</span><span>whoami --verbose</span></div>
-          <div class="ci-line"><span>›</span><span>loading projects</span><b>5 built · 2 live</b></div>
+          <div class="ci-line"><span>›</span><span>loading projects</span><b>5 built · 3 live</b></div>
           <div class="ci-line"><span>›</span><span>loading experience</span><b>2 AI internships</b></div>
           <div class="ci-line"><span>›</span><span>verifying credentials</span><b>Oracle · Google · Microsoft · AWS</b></div>
           <div class="ci-line"><span>›</span><span>leetcode.solved</span><b>600+</b></div>
@@ -120,7 +120,7 @@
         <p class="ci-kicker">The record so far</p>
         <div class="ci-stats">
           <div class="ci-stat" style="--i:0;--c:#7ee0c3"><strong data-count="600" data-suffix="+">0</strong><span>Problems solved</span><small>LeetCode · data structures &amp; algorithms</small></div>
-          <div class="ci-stat" style="--i:1;--c:#8fb8ff"><strong data-count="5" data-pad="2">00</strong><span>End-to-end products</span><small>2 with live demos</small></div>
+          <div class="ci-stat" style="--i:1;--c:#8fb8ff"><strong data-count="5" data-pad="2">00</strong><span>End-to-end products</span><small>3 with live demos</small></div>
           <div class="ci-stat" style="--i:2;--c:#ffc46b"><strong data-count="2" data-pad="2">00</strong><span>AI internships</span><small>FlyRank AI · ANSWRS by Cenlub</small></div>
           <div class="ci-stat" style="--i:3;--c:#f49ad8"><strong data-count="40" data-suffix="+">0</strong><span>Certifications &amp; badges</span><small>Oracle · Google Cloud · Microsoft · AWS</small></div>
         </div>
@@ -255,7 +255,7 @@
             <ul class="hero-proof" aria-label="Highlights">
               <li><a href="#leetcode"><strong id="hero-lc-total">600+</strong><span>LeetCode problems solved</span></a></li>
               <li><a href="#experience"><strong>02</strong><span>AI internships completed</span></a></li>
-              <li><a href="#projects"><strong>05</strong><span>Products built · 2 live</span></a></li>
+              <li><a href="#projects"><strong>05</strong><span>Products built · 3 live</span></a></li>
               <li><a href="#education"><strong>40+</strong><span>Certifications &amp; badges</span></a></li>
             </ul>
 
@@ -500,14 +500,14 @@
               <h3 class="project-title">Smarty <small style="font-weight:500;opacity:.6;font-size:.6em">Fitness_Smarty</small></h3>
               <div class="project-tagline">An Indian food log you type like you talk, with a calorie target learned from your own data</div>
               <p class="project-description">
-                Type “2 roti, ek katori dal aur thoda chawal” and Smarty finds each dish in the Indian Nutrient Databank. Every Monday it resets your calorie target from what your weigh-ins and logs show you actually burn. On held-out meals it matched 94% of foods; in simulation the adaptive target halved the miss of a fixed formula.
+                Type “2 roti, ek katori dal aur thoda chawal” and Smarty finds each dish in the Indian Nutrient Databank. Every Monday it resets your calorie target from what your weigh-ins and logs show you actually burn. It matched 94% of foods on test meals (76% from the alias table alone); in simulation the coach halved a fixed formula's miss, and the case study shows the simpler baseline that beats it.
               </p>
 
               <div class="project-proof-line">Flow: typed meal → parser → trigram index → review → offline outbox → weekly burn estimate → target</div>
               <p class="project-audience"><span>BUILT TO HELP</span> People who eat Indian home food log it quickly and get a target that fits their own body.</p>
 
-              <div class="project-facts"><span>94% foods matched (held-out)</span><span>6.4× faster search</span><span>181 tests</span></div>
-              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li>A deterministic <strong>Hinglish meal parser</strong> and a <strong>character-trigram BM25 index</strong> over 1,050 foods, evaluated on held-out meals.</li><li>An <strong>adaptive calorie coach</strong> that blends a formula prior with a 28-day regression by inverse variance, tested on 500 simulated users.</li><li><strong>Offline-first logging</strong>: an IndexedDB outbox with client ids, so every meal arrives exactly once. Two models that lost on held-out data were not shipped.</li></ul></div>
+              <div class="project-facts"><span>94% foods matched (76% alias-only)</span><span>6.4× faster search</span><span>182 tests</span></div>
+              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li>A deterministic <strong>Hinglish meal parser</strong> and a <strong>character-trigram BM25 index</strong> over 1,050 foods, scored against an alias-only baseline.</li><li>An <strong>adaptive calorie coach</strong> that blends a formula prior with a 28-day regression by inverse variance, tested on 500 simulated users.</li><li><strong>Offline-first logging</strong>: an IndexedDB outbox with client ids, so every meal arrives exactly once. Two models that lost on test data were not shipped.</li></ul></div>
 
               <div class="project-tags">
                 <span class="tech-tag">Python</span>
@@ -527,6 +527,7 @@
                   <a href="https://github.com/AadityaUniyal/Fitness_Smarty" target="_blank" rel="noopener noreferrer" class="icon-btn" title="View Source on GitHub">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                   </a>
+                  <a href="https://smarty-fawn-ten.vercel.app" target="_blank" rel="noopener noreferrer" class="project-live-link">Live demo ↗</a>
                 </div>
               </div>
               <a class="project-case-link" href="projects/fitness-smarty.html">Read the engineering case study <span aria-hidden="true">↗</span></a>

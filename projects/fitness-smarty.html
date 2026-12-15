@@ -10,7 +10,7 @@
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://aadityauniyal.vercel.app/projects/fitness-smarty.html">
   <meta property="og:title" content="Smarty — how it works · Aaditya Uniyal">
-  <meta property="og:description" content="Case study: Smarty logs Indian meals typed the way people say them and sets a calorie target from what the user's own weigh-ins show they burn. Deterministic parser, offline-first logging, and an adaptive coach evaluated on held-out data.">
+  <meta property="og:description" content="Case study: Smarty logs Indian meals typed the way people say them and sets a calorie target from what the user's own weigh-ins show they burn. Deterministic parser, offline-first logging, and an adaptive coach evaluated in simulation against honest baselines.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aadityauniyal.vercel.app/projects/fitness-smarty.html">
   <meta property="og:site_name" content="Aaditya Uniyal">
@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://aadityauniyal.vercel.app/assets/images/og-card.png">
   <title>Smarty — how it works · Aaditya Uniyal</title>
-  <meta name="description" content="Case study: Smarty logs Indian meals typed the way people say them and sets a calorie target from what the user's own weigh-ins show they burn. Deterministic parser, offline-first logging, and an adaptive coach evaluated on held-out data.">
+  <meta name="description" content="Case study: Smarty logs Indian meals typed the way people say them and sets a calorie target from what the user's own weigh-ins show they burn. Deterministic parser, offline-first logging, and an adaptive coach evaluated in simulation against honest baselines.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -48,13 +48,14 @@
         <p class="cs-deck">An Indian food log and calorie coach. You type a meal <strong>the way you'd say it</strong> (“2 roti, ek katori dal aur thoda chawal”) and it finds each dish in the Indian Nutrient Databank. Every Monday it resets your calorie target from <strong>what your own weigh-ins show you burn</strong>, not from a formula alone.</p>
         <div class="cs-actions">
           <a class="cs-btn primary" href="https://github.com/AadityaUniyal/Fitness_Smarty" target="_blank" rel="noopener">Read the code ↗</a>
+          <a class="cs-btn" href="https://smarty-fawn-ten.vercel.app" target="_blank" rel="noopener">Try the live demo ↗</a>
           <a class="cs-btn" href="#results">See the results ↓</a>
         </div>
         <dl class="cs-facts">
           <div><dt>Built</dt><dd>Feb – Dec 2026 · solo, rebuilt in Dec</dd></div>
           <div><dt>Stack</dt><dd>React 18 · TypeScript · FastAPI · SQLAlchemy</dd></div>
-          <div><dt>Tested</dt><dd>129 backend + 52 frontend tests</dd></div>
-          <div><dt>Held-out result</dt><dd>94% foods matched · coach miss halved</dd></div>
+          <div><dt>Tested</dt><dd>130 backend + 52 frontend tests</dd></div>
+          <div><dt>Results</dt><dd>94% foods matched (76% from aliases alone) · coach tested in simulation</dd></div>
         </dl>
       </div>
     </section>
@@ -63,7 +64,7 @@
       <div class="wrap">
         <p class="cs-label">See it running</p>
         <h2 class="rv">A demo account with eight weeks of history.</h2>
-        <p class="cs-lead rv">Captured from a local run. “Try the demo” creates a throwaway account with simulated weigh-ins and meals built from real catalog foods, and a banner says so on every screen.</p>
+        <p class="cs-lead rv">Captured from a local run; the same app is live at <a href="https://smarty-fawn-ten.vercel.app" target="_blank" rel="noopener">smarty-fawn-ten.vercel.app</a> (its free API can take a minute to wake). “Try the demo” creates a throwaway account with simulated weigh-ins and meals built from real catalog foods, and a banner says so on every screen.</p>
         <div class="cs-shots">
           <figure class="cs-shot-fig is-feature rv">
             <button class="cs-shot" type="button" data-full="../assets/images/cases/smarty/today-1600.webp" aria-label="Enlarge: Smarty Today screen with calorie ring, weekly check-in and weight trend">
@@ -267,21 +268,21 @@ user changed   → abort the flush</div>
     <section class="cs-section" id="results">
       <div class="wrap">
         <p class="cs-label">Results</p>
-        <h2 class="rv">Measured on data it wasn't tuned on.</h2>
-        <p class="cs-lead rv">Three evaluations, each with its split fixed before tuning. The parser numbers come from human-written meals; the coach numbers come from simulation, and are labelled that way.</p>
+        <h2 class="rv">Measured against baselines, including one it loses to.</h2>
+        <p class="cs-lead rv">Every headline number sits next to the simplest baseline that could explain it. The parser was scored on meals I wrote; the coach on simulated users. Neither is evidence from real people yet, and each is labelled that way.</p>
         <div class="cs-stats">
-          <div class="cs-stat rv"><strong>94%</strong><span>foods matched on held-out meals</span><small>46 of 49 items in 40 test meals (95% CI 83–98%). 98% of items split correctly; all 3 foods missing from the database were reported as not found.</small></div>
+          <div class="cs-stat rv"><strong>94% vs 76%</strong><span>foods matched: parser vs alias table alone</span><small>46 of 49 test items (95% CI 83–98%) against 37 of 49 for a plain alias lookup, so the fuzzy matcher adds 9. Not a clean held-out result: the meals, aliases and parser were written by me and committed together.</small></div>
           <div class="cs-stat rv"><strong>6.4×</strong><span>faster meal matching (p50)</span><small>40.7 → 6.4 ms with the trigram index. The right food is among the 30 candidates for 46/46 dev items and 164/164 synthetic queries.</small></div>
-          <div class="cs-stat rv"><strong>0.444 → 0.205</strong><span>kg/week miss vs goal (simulation)</span><small>Static formula vs the adaptive coach on 500 fresh simulated users over 12 weeks; the coach was closer for 86.6% of them (difference 95% CI −0.259 to −0.218).</small></div>
-          <div class="cs-stat rv"><strong>2 not shipped</strong><span>models that lost on held-out data</span><small>A learned ranker (95.4% vs 83.5% on synthetic queries, but worse on human meals) and a Kalman-filter coach that failed its pre-registered ship rule.</small></div>
+          <div class="cs-stat rv"><strong>0.444 → 0.205</strong><span>kg/week miss vs goal (simulation)</span><small>Static formula vs the adaptive coach on 500 fresh simulated users over 12 weeks; the coach was closer for 86.6% of them (difference 95% CI −0.259 to −0.218). A formula that never adjusts is a low bar.</small></div>
+          <div class="cs-stat rv"><strong>0.157 &lt; 0.205</strong><span>a weight-only controller beats the coach</span><small>Same simulation: a rule that never reads the food log and just steers by weigh-ins misses the goal by 0.048 kg/week less (95% CI 0.040–0.056). With the coach's stricter safety floor it does worse (0.262).</small></div>
         </div>
         <div class="cs-charts is-even">
           <figure class="cs-shot-fig cs-chart rv">
-            <button class="cs-shot" type="button" data-full="../assets/images/cases/smarty/coach-eval-1600.webp" aria-label="Enlarge: Bar chart of coach policies' average miss versus goal rate">
-              <img src="../assets/images/cases/smarty/coach-eval-800.webp" srcset="../assets/images/cases/smarty/coach-eval-800.webp 800w, ../assets/images/cases/smarty/coach-eval-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 560px" width="800" height="500" alt="Bar chart of coach policies' average miss versus goal rate" loading="lazy" decoding="async">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/smarty/coach-eval-1600.webp" aria-label="Enlarge: Bar chart of coach policies and baselines, average miss versus goal rate">
+              <img src="../assets/images/cases/smarty/coach-eval-800.webp" srcset="../assets/images/cases/smarty/coach-eval-800.webp 800w, ../assets/images/cases/smarty/coach-eval-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 560px" width="800" height="500" alt="Bar chart of coach policies and baselines, average miss versus goal rate" loading="lazy" decoding="async">
               <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
             </button>
-            <figcaption><span class="cs-shot-tag">Evaluation chart · simulation</span>Recomputing the formula weekly doesn't help (0.473); learning burn from the user's data more than halves the miss. The 42-day window did better here but wasn't adopted: switching on held-out results would be tuning on the test set.</figcaption>
+            <figcaption><span class="cs-shot-tag">Evaluation chart · simulation</span>Learning burn from the user's data more than halves the formula's miss, but a controller that steers by weigh-ins alone does better still. The coach's real advantage is an estimate it can explain (“you burn about 2,800 ± 180 kcal”), not tighter tracking. The simulator also favours any feedback loop by design.</figcaption>
           </figure>
           <figure class="cs-shot-fig cs-chart rv">
             <button class="cs-shot" type="button" data-full="../assets/images/cases/smarty/search-bench-1600.webp" aria-label="Enlarge: Bar chart of search latency before and after the trigram index">
@@ -301,7 +302,7 @@ user changed   → abort the flush</div>
         <h2 class="rv">Trade-offs I chose on purpose.</h2>
         <div class="cs-decisions rv">
           <div class="cs-decision"><h3>No language model in the request path</h3><p><b>Why</b>A rule-based parser is fast, free and reproducible, and every number it gives can be traced to a rule and a food row.</p><p><b>Cost</b>Phrasing it has no rule for falls through to “not found”; it doesn't improvise.</p></div>
-          <div class="cs-decision"><h3>An upgrade ships only if it wins on held-out data</h3><p><b>Why</b>The learned ranker and the Kalman filter both looked better in development. Neither beat the shipped version on data it hadn't seen, so neither shipped.</p><p><b>Cost</b>Some promising work sits unused until there's better data to judge it on.</p></div>
+          <div class="cs-decision"><h3>An upgrade ships only if it wins on data kept for testing</h3><p><b>Why</b>The learned ranker (95.4% vs 83.5% on synthetic queries) and a Kalman-filter coach both looked better in development. Neither beat the shipped version on the test data or its pre-written ship rule, so neither shipped.</p><p><b>Cost</b>Some promising work sits unused until there's better data to judge it on.</p></div>
           <div class="cs-decision"><h3>The client owns the idempotency key</h3><p><b>Why</b>A meal logged on a train has to arrive once, however many times the request is retried.</p><p><b>Cost</b>An IndexedDB queue, a backoff scheduler and per-user flush rules on the client.</p></div>
           <div class="cs-decision"><h3>Weekly targets, smoothed</h3><p><b>Why</b>Daily weight is mostly water. Recomputing once a week and limiting each change to ±150 kcal keeps the target from chasing noise.</p><p><b>Cost</b>It reacts slowly when someone's burn really changes.</p></div>
         </div>
@@ -314,7 +315,8 @@ user changed   → abort the flush</div>
         <h2 class="rv">What it doesn't do yet.</h2>
         <div class="cs-limits">
           <div class="cs-limit rv"><h3>The coach is only tested in simulation</h3><p>The simulator's assumptions were chosen by me, not fitted to real users. Real people tend to skip logging on high-intake days, which biases any log-based estimate low.</p><span class="next">a small real-user study with weigh-in data</span></div>
-          <div class="cs-limit rv"><h3>The parser test set is one person's writing</h3><p>80 meals, written by me, with 49 test items: too few to show any matcher is better (it can only detect a gain of about 17 points). A protocol for collecting blind-labelled meals from other writers, split by author, is written and the labelling page is built.</p><span class="next">collect ≥ 400 test items from other writers</span></div>
+          <div class="cs-limit rv"><h3>The parser test set is one person's writing</h3><p>80 meals, written by me and committed with the parser, so the dev/test split can't be shown to predate tuning. 49 test items is also too few to show any matcher is better (it can only detect a gain of about 17 points). A protocol for collecting blind-labelled meals from other writers, split by author, is written and the labelling page is built.</p><span class="next">collect ≥ 400 test items from other writers</span></div>
+          <div class="cs-limit rv"><h3>A simpler controller tracks goals better</h3><p>In simulation, steering by weigh-ins alone beats the coach on goal tracking. The simulator also models under-reporting as constant and missed days as random, which any feedback loop corrects, so it flatters every closed-loop policy.</p><span class="next">test whether the burn estimate helps real users; try a weight-feedback hybrid</span></div>
           <div class="cs-limit rv"><h3>Error bars are slightly over-confident</h3><p>About 63% of true burn values fall within ±1 sd of the estimate (ideal 68%) and 92% within ±2 sd (ideal 95%).</p><span class="next">recalibrate the variance model</span></div>
           <div class="cs-limit rv"><h3>Source data and portions</h3><p>INDB over-counts frying oil and has gaps (biryani, momos), and a katori can hold 100–250 ml. The calorie floor also binds for about half of simulated users, so fast-loss goals progress slower than asked, by design.</p><span class="next">custom foods and per-user portion sizes</span></div>
         </div>
@@ -326,7 +328,7 @@ user changed   → abort the flush</div>
         <p class="cs-label">Quality</p>
         <h2 class="rv">How it's kept honest.</h2>
         <div class="cs-quality">
-          <div class="cs-callout rv"><h3>181 automated tests</h3><ul><li>129 backend test functions across 13 files: parser, search index, coach maths, simulator, API, migrations</li><li>52 frontend Vitest cases across 10 files: outbox retry rules, meal drafts, typeahead, recents, dates</li><li>A test fails if the models drift from the Alembic migrations</li></ul></div>
+          <div class="cs-callout rv"><h3>182 automated tests</h3><ul><li>130 backend test functions across 13 files: parser, search index, coach maths, simulator, API, migrations</li><li>52 frontend Vitest cases across 10 files: outbox retry rules, meal drafts, typeahead, recents, dates</li><li>A test fails if the models drift from the Alembic migrations</li></ul></div>
           <div class="cs-callout rv"><h3>CI where everything blocks</h3><ul><li>Python 3.12: <code>ruff check</code>, <code>ruff format --check</code>, pytest</li><li>Node 22: Vitest, then a type-checked production build</li><li>Every evaluation is a script that regenerates its own report, seeded wherever it's random</li></ul></div>
         </div>
       </div>
@@ -337,12 +339,13 @@ user changed   → abort the flush</div>
         <p class="cs-label">Build journey</p>
         <h2 class="rv">How it got here.</h2>
         <p class="cs-jintro rv">This is the earliest project on the site, and the only one I threw away and rebuilt. Version 1 tried to be a whole fitness platform. Version 2 does two things, and measures both.</p>
-        <dl class="cs-jstats rv"><div><dt>Commits</dt><dd>57</dd></div><div><dt>Timeline</dt><dd>Feb – Dec 2026</dd></div><div><dt>Rebuild</dt><dd>−95,897 lines</dd></div></dl>
+        <dl class="cs-jstats rv"><div><dt>Commits</dt><dd>59</dd></div><div><dt>Timeline</dt><dd>Feb – Dec 2026</dd></div><div><dt>Rebuild</dt><dd>−95,897 lines</dd></div></dl>
         <ol class="cs-jlist">
           <li class="cs-jentry rv"><time>Feb – Mar 2026</time><div><h3>Version 1: a platform</h3><p>Workouts, meals, sleep, hydration, a women's health mode, meal-photo scanning with Gemini and YOLOv8, a six-day training planner and an LLM that narrated the plan. By the end it had 56 tables and about 300 endpoints.</p></div></li>
           <li class="cs-jentry rv"><time>Jul – Sep 2026</time><div><h3>Getting it to run anywhere</h3><p>CI fixes, mocks so tests didn't need a training database, then six commits over two days making a forecasting library fail gracefully when it, pandas or the data wasn't there.</p><p class="cs-jlesson"><b>What I took from it</b>If the ML part is optional, the product has to work without it.</p></div></li>
           <li class="cs-jentry rv"><time>14 Dec 2026</time><div><h3>Starting over, narrower</h3><p>Version 1 was archived on its own branch and replaced: 476 files changed, about 96,000 lines removed. The new scope is Indian meals typed in Hinglish, and a target learned from the user's own data. Each part came with an evaluation set fixed before tuning.</p></div></li>
           <li class="cs-jentry rv"><time>15 Dec 2026</time><div><h3>Offline logging, faster search, real data next</h3><p>The trigram index (6.4× faster, same answers), the offline outbox and service worker, a learned ranker that was evaluated and not shipped, and a written protocol plus labelling page for collecting meals from other people.</p><p class="cs-jlesson"><b>What I took from it</b>The features I'm proudest of here are the two I didn't ship, because I could show why.</p></div></li>
+          <li class="cs-jentry rv"><time>15 Dec 2026, later</time><div><h3>An audit, and a live demo</h3><p>An audit added the baselines the headline numbers should have had from the start: a plain alias lookup for the parser and a weight-only controller for the coach. The controller beats the coach, and the README now says so. The same day the app went live on Vercel, Render and Neon.</p><p class="cs-jlesson"><b>What I took from it</b>A result without its simplest baseline isn't a result yet.</p></div></li>
         </ol>
         <p class="cs-jsource rv">Dates and milestones come from the project's commit history. Version 1 is kept on the <code>archive/v1</code> branch.</p>
       </div>
