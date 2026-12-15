@@ -43,6 +43,38 @@
   <script>try{if(sessionStorage.getItem('au-intro-seen')==='1'&&!/[?&]intro=1/.test(location.search))document.documentElement.classList.add('intro-skipped')}catch(e){}</script>
   <noscript><style>.cine-intro{display:none}</style></noscript>
   <meta name="theme-color" content="#101210">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://aadityauniyal.vercel.app/#person",
+        "name": "Aaditya Uniyal",
+        "url": "https://aadityauniyal.vercel.app/",
+        "image": "https://aadityauniyal.vercel.app/assets/images/aaditya.jpg",
+        "jobTitle": "Software Engineer — AI & Backend",
+        "description": "B.Tech Computer Science student at Graphic Era Deemed to be University and Lead of GDG on Campus Graphic Era.",
+        "address": { "@type": "PostalAddress", "addressLocality": "Dehradun", "addressCountry": "IN" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Graphic Era Deemed to be University" },
+        "memberOf": { "@type": "OrganizationRole", "roleName": "Lead", "memberOf": { "@type": "Organization", "name": "GDG on Campus Graphic Era" } },
+        "sameAs": [
+          "https://github.com/AadityaUniyal",
+          "https://www.linkedin.com/in/aaditya-uniyal-48ab7b342/",
+          "https://leetcode.com/u/Aaditya_Cheeks/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://aadityauniyal.vercel.app/#website",
+        "url": "https://aadityauniyal.vercel.app/",
+        "name": "Aaditya Uniyal",
+        "author": { "@id": "https://aadityauniyal.vercel.app/#person" }
+      }
+    ]
+  }
+  </script>
+  <script src="assets/js/analytics.js" defer></script>
 </head>
 <body>
   <div class="cine-intro" id="cine-intro" role="dialog" aria-modal="true" aria-label="Introduction to Aaditya Uniyal">
@@ -101,7 +133,7 @@
           <div class="ci-project" style="--i:0"><b>BarrierLens</b><small>Keyboard-only accessibility agent</small></div>
           <div class="ci-project" style="--i:1"><b>Quorum OS</b><small>Invoices checked, not trusted</small></div>
           <div class="ci-project" style="--i:2"><b>DarkStori</b><small>Markdown pricing for perishables</small></div>
-          <div class="ci-project" style="--i:3"><b>Fitness_Smarty</b><small>Rules decide, the model narrates</small></div>
+          <div class="ci-project" style="--i:3"><b>Smarty</b><small>Hinglish food log, adaptive coach</small></div>
           <div class="ci-project" style="--i:4"><b>MiniCloud</b><small>Local AWS in Spring Boot</small></div>
         </div>
         <div class="ci-marquee" aria-hidden="true"><div class="ci-track">
@@ -445,8 +477,8 @@
           <!-- PROJECT 02: FITNESS_SMARTY -->
           <article class="project-card" data-project-id="fitness-smarty" data-category="ai">
             <div class="project-badge-top">
-              <span class="project-index">02 / FITNESS PLATFORM</span>
-              <span class="project-status"><span class="status-dot"></span>Applied AI</span>
+              <span class="project-index">02 / NUTRITION · ADAPTIVE COACH</span>
+              <span class="project-status"><span class="status-dot"></span>Applied ML</span>
             </div>
 
             <div class="project-visual">
@@ -454,33 +486,33 @@
               <div class="vision-reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
               <div class="project-diagram-preview">
                 <div class="diagram-node-flow">
-                  <div class="diagram-node">Daily Logs</div>
+                  <div class="diagram-node">“2 roti, ek katori dal”</div>
                   <span class="diagram-arrow">→</span>
-                  <div class="diagram-node active-pulse" style="border-color: #10b981; color: #10b981;">Rules + Ranker</div>
+                  <div class="diagram-node active-pulse" style="border-color: #10b981; color: #10b981;">Parser + Index</div>
                   <span class="diagram-arrow">→</span>
-                  <div class="diagram-node">LLM Summary</div>
+                  <div class="diagram-node">Weekly target</div>
                 </div>
-                <div class="diagram-caption" style="color: #10b981;">Nutrition maths · Recovery · Daily plan</div>
+                <div class="diagram-caption" style="color: #10b981;">Hinglish parsing · Offline logging · Adaptive coach</div>
               </div>
             </div>
 
             <div class="project-content">
-              <h3 class="project-title">Fitness_Smarty</h3>
-              <div class="project-tagline">A daily training and nutrition plan where rules decide and a model narrates</div>
+              <h3 class="project-title">Smarty <small style="font-weight:500;opacity:.6;font-size:.6em">Fitness_Smarty</small></h3>
+              <div class="project-tagline">An Indian food log you type like you talk, with a calorie target learned from your own data</div>
               <p class="project-description">
-                Fitness_Smarty turns workout, meal, sleep and body logs into one daily plan: what to train, what to eat next, and what to do now. Formulas and a weighted ranker make every decision; a language model only writes a two-sentence summary and is told not to add numbers.
+                Type “2 roti, ek katori dal aur thoda chawal” and Smarty finds each dish in the Indian Nutrient Databank. Every Monday it resets your calorie target from what your weigh-ins and logs show you actually burn. On held-out meals it matched 94% of foods; in simulation the adaptive target halved the miss of a fixed formula.
               </p>
 
-              <div class="project-proof-line">Flow: log → targets (Mifflin-St Jeor) → recovery score → ranked session and foods → two-sentence summary</div>
-              <p class="project-audience"><span>BUILT TO HELP</span> People connect meal logging, training, and progress in one wellness routine.</p>
+              <div class="project-proof-line">Flow: typed meal → parser → trigram index → review → offline outbox → weekly burn estimate → target</div>
+              <p class="project-audience"><span>BUILT TO HELP</span> People who eat Indian home food log it quickly and get a target that fits their own body.</p>
 
-              <div class="project-facts"><span>30 dashboard views</span><span>~300 endpoints</span><span>216 tests</span></div>
-              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li>A <strong>recovery engine</strong> with exponential fatigue decay gates which muscles a <strong>weighted ranker</strong> may pick, plus progressive-overload and plateau rules.</li><li>Meal photos go to <strong>Gemini with a fixed JSON schema</strong>; every AI call has a deterministic fallback, so the app runs with no keys.</li><li>A <strong>FastAPI + SQLAlchemy</strong> backend with JWT auth and encrypted cycle data, and a <strong>React + TypeScript</strong> client in English and Hindi.</li></ul></div>
+              <div class="project-facts"><span>94% foods matched (held-out)</span><span>6.4× faster search</span><span>181 tests</span></div>
+              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li>A deterministic <strong>Hinglish meal parser</strong> and a <strong>character-trigram BM25 index</strong> over 1,050 foods, evaluated on held-out meals.</li><li>An <strong>adaptive calorie coach</strong> that blends a formula prior with a 28-day regression by inverse variance, tested on 500 simulated users.</li><li><strong>Offline-first logging</strong>: an IndexedDB outbox with client ids, so every meal arrives exactly once. Two models that lost on held-out data were not shipped.</li></ul></div>
 
               <div class="project-tags">
                 <span class="tech-tag">Python</span>
-                <span class="tech-tag">YOLOv8</span>
-                <span class="tech-tag">Gemini</span>
+                <span class="tech-tag">IndexedDB · PWA</span>
+                <span class="tech-tag">Statistics</span>
                 <span class="tech-tag">FastAPI</span>
                 <span class="tech-tag">React · TypeScript</span>
                 <span class="tech-tag">PostgreSQL</span>
@@ -653,7 +685,7 @@
               <h3 class="project-title">Mini-AWS (MiniCloud)</h3>
               <div class="project-tagline">A local cloud platform built as a modular monolith</div>
               <p class="project-description">
-                MiniCloud imitates core AWS services inside one Spring Boot application. You can launch an instance as a Docker container, upload to a bucket and watch a function fire on that upload, all on a laptop with no account and no bill, through a desktop UI, REST API or CLI.
+                MiniCloud imitates core AWS services inside one Spring Boot application: IAM-checked compute, S3-style storage whose uploads fire functions, messaging, billing and chaos, all on a laptop with no account and no bill, through a desktop UI, REST API or CLI.
               </p>
 
               <div class="project-proof-line">Flow: sign in → IAM policy check → launch / upload → S3 event → Lambda with retry + circuit breaker → live progress over WebSocket</div>
@@ -955,7 +987,7 @@
           </aside>
           <div class="scroll-chapters">
             <article class="scroll-chapter is-active" data-step="0" data-label="START WITH THE JOURNEY" data-project="BarrierLens" data-description="Does this interaction work for a real person?">
-              <span class="chapter-index">01 — PEOPLE FIRST</span><h3>Start with the journey.</h3><p>A product is more than its screen. BarrierLens explores what happens as someone moves through an interface; Fitness_Smarty brings scattered health routines into one product.</p><span class="chapter-connector">USER NEED <b>→</b> PRODUCT CHOICE</span>
+              <span class="chapter-index">01 — PEOPLE FIRST</span><h3>Start with the journey.</h3><p>A product is more than its screen. BarrierLens explores what happens as someone moves through an interface; Smarty lets people log Indian meals the way they say them.</p><span class="chapter-connector">USER NEED <b>→</b> PRODUCT CHOICE</span>
             </article>
             <article class="scroll-chapter" data-step="1" data-label="FOLLOW THE WHOLE SYSTEM" data-project="DarkStori + MiniCloud" data-description="How do the parts work together?">
               <span class="chapter-index">02 — SYSTEMS THINKING</span><h3>Follow the connections.</h3><p>DarkStori connects planning to store operations and dispatch. MiniCloud models how identity, storage, compute, and events depend on one another.</p><span class="chapter-connector">INTERFACE <b>→</b> SERVICES <b>→</b> INFRASTRUCTURE</span>

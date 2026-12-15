@@ -26,6 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="case.css">
+  <script src="../assets/js/analytics.js" defer></script>
 </head>
 <body style="--accent:#f5b041">
   <div class="cs-progress" aria-hidden="true"></div>
@@ -90,7 +91,7 @@
           <ol class="cs-steps">
             <li class="cs-step" data-nodes="ui api guard" data-edges="ui>api api>guard" data-caption="A URL and a goal are posted to the audit route, which applies target rules, quotas and a step budget.">
               <h3>Submit a target</h3>
-              <p>A URL and a goal ("sign up for the newsletter") go to an audit route that streams results as Server-Sent Events. Before anything runs, guardrails refuse private and cloud-metadata addresses, cap the goal at 500 characters, clamp the step budget to 4–12 (default 8), and apply per-IP quotas and a concurrency cap.</p>
+              <p>A URL and a goal ("sign up for the newsletter") go to an audit route that streams results as Server-Sent Events. Before anything runs, guardrails refuse private and cloud-metadata addresses in production (with one gap, listed under limits), cap the goal at 500 characters, clamp the step budget to 4–12 (default 8), and apply per-IP quotas and a concurrency cap.</p>
               <div class="cs-files"><code>app/api/audit/stream/route.ts</code><code>security/target-policy.ts</code></div>
             </li>
             <li class="cs-step" data-nodes="guard browser observer" data-edges="guard>browser browser>observer" data-caption="Chromium loads the page with an injected observer for focus, DOM mutations and live regions, and reads the accessibility tree.">
@@ -106,7 +107,7 @@
             <li class="cs-step" data-nodes="policy browser observer" data-edges="observer>policy policy>browser" data-caption="Each step, a ranker (or, when unsure, an LLM cascade) picks one key; the observer records what it did.">
               <h3>Keyboard step loop</h3>
               <p>Each step chooses <b>one key</b>: Tab, Shift+Tab, Enter, Space, Escape, or typing. The agent can't click. A heuristic ranker scores the options; if its confidence is below 0.78 the decision falls through a cascade: an optional local model → AWS Bedrock Nova Micro → Groq Llama 3.3 70B → Gemini 2.0 Flash → fixed rules.</p>
-              <p>After each key it waits 400 ms, then reads exactly what that key caused: focus moves, mutations, announcements. If nothing changed, the next decision is forced to the LLM path.</p>
+              <p>After each key it waits 400 ms, then reads exactly what that key caused: focus moves, mutations, announcements. Once a Tab, Enter or Space press changes nothing, later decisions skip the ranker and go to the model cascade.</p>
               <div class="cs-files"><code>agent/llm-router.ts</code><code>ml/action-ranker.ts</code><code>agent/reflexion-engine.ts</code></div>
             </li>
             <li class="cs-step" data-nodes="focus gap observer" data-edges="observer>gap browser>focus" data-caption="Tarjan's algorithm finds focus sinks; an Escape probe tests open dialogs; the gap detector matches visible changes to announcements.">
@@ -122,13 +123,13 @@
             </li>
             <li class="cs-step" data-nodes="db repair" data-edges="db>repair" data-caption="A finding becomes a suggested patch, optionally replayed in the browser, then proposed as a GitHub pull request.">
               <h3>Suggest a fix</h3>
-              <p>A finding can be turned into a suggested patch, replayed in the browser with the fix injected, and opened as a branch + pull request through the GitHub REST API.</p>
+              <p>A finding can be turned into a suggested patch, replayed in the browser with the fix injected, and opened as a branch + pull request through the GitHub REST API. The pull-request text claims more checking than actually runs (see limits).</p>
               <span class="cs-note">This part is early: patches are templates per finding type rather than edits located in the real source, and the replay check is weak. It's the area I'd rebuild first.</span>
               <div class="cs-files"><code>repair/git-patch-generator.ts</code><code>repair/verified-replay.ts</code></div>
             </li>
             <li class="cs-step" data-nodes="db report" data-edges="db>report" data-caption="Findings are mapped onto 12 WCAG criteria and exported as a VPAT-style HTML / JSON / Markdown report.">
               <h3>Conformance report</h3>
-              <p>Findings are mapped onto 12 WCAG / Section 508 criteria and exported as a VPAT 2.5-style report in HTML, JSON or Markdown, with a SHA-256 over its contents.</p>
+              <p>Findings are mapped onto 12 WCAG / Section 508 criteria and exported as a VPAT 2.5-style report in HTML, JSON or Markdown, with a SHA-256 fingerprint of the report id, target, date and failure counts, and a Merkle root over the findings.</p>
               <div class="cs-files"><code>compliance/vpat-generator.ts</code><code>app/api/audit/[id]/export/route.ts</code></div>
             </li>
           </ol>
@@ -205,12 +206,12 @@ none → <span class="a">silent_state_change</span>  (error / toast / spinner)</
           <article class="cs-card rv">
             <p class="cs-kicker">Action policy · agent/llm-router.ts</p>
             <h3>Cheap first, models last</h3>
-            <p>Most steps never call a model. The ranker scores each candidate key:</p>
+            <p>A heuristic ranker scores each candidate key and only acts when it is confident:</p>
 <div class="cs-formula">score = 0.5·goal-word overlap + 0.3·role priority
       + 0.2·forward focus distance
 score ≥ <span class="a">0.78</span> → act
 else → Nova Micro → Groq → Gemini → rules</div>
-            <p>Models get JSON-only prompts, temperature 0.1, and the last 5 steps of history.</p>
+            <p>Models get JSON-only prompts, temperature 0.1, and the last 5 steps of history. In practice the threshold is rarely met without a strong goal-word match: in the one saved live run, all 6 steps went to the model tier, so the ranker's weights still need tuning on real trajectories.</p>
           </article>
         </div>
       </div>
@@ -220,7 +221,7 @@ else → Nova Micro → Groq → Gemini → rules</div>
       <div class="wrap">
         <p class="cs-label">Verified</p>
         <h2 class="rv">Each detector is tested on a page built to break it.</h2>
-        <p class="cs-lead rv">The repository ships seeded HTML fixtures, each containing one known barrier. Verification scripts drive the real engine against them, and the accessibility workflow runs them on every push, passing at the latest commit.</p>
+        <p class="cs-lead rv">The repository ships seeded HTML fixtures, each containing one known barrier. Verification scripts run the detector engines directly against them, including negative controls that must produce no finding, and the accessibility workflow runs them on every push.</p>
         <div class="cs-card rv" style="margin-top:2rem">
           <table class="cs-table">
             <thead><tr><th>Fixture</th><th>Barrier planted</th><th>Detector expected to catch it</th></tr></thead>
@@ -259,6 +260,9 @@ else → Nova Micro → Groq → Gemini → rules</div>
           <div class="cs-limit rv"><h3>The report is generous by default</h3><p>The VPAT covers 12 criteria, and a criterion with no finding is marked "Supports" even if it wasn't tested.</p><span class="next">add "Not evaluated" and only claim what ran</span></div>
           <div class="cs-limit rv"><h3>Order checks are static</h3><p>Kendall τ uses the tree order at load rather than the Tab sequence the agent actually recorded, and the dialog check is one Escape press, so a dialog that closes only via a button is flagged.</p><span class="next">score the recorded Tab path; try the close button before calling it a trap</span></div>
           <div class="cs-limit rv"><h3>No real assistive technology</h3><p>Announcements are inferred from ARIA; the screen-reader and cognitive personas behave like the keyboard one.</p><span class="next">capture real screen-reader output for comparison</span></div>
+          <div class="cs-limit rv"><h3>Some stored numbers aren't measured</h3><p>The effort ratio divides the step count by a "baseline" computed as the step count ÷ 3.8, so it comes out near 3.8 for every run. The token counts logged per run are estimates from fixed per-call figures, not provider usage.</p><span class="next">record a real mouse-path baseline; log usage from the API responses</span></div>
+          <div class="cs-limit rv"><h3>The pull-request text overclaims</h3><p>Every generated pull request says the patch was replayed in a sandbox with 0 regressions and the trap escape verified. Those lines are fixed text: the PR route doesn't run the replay.</p><span class="next">run the replay before opening the PR and write its real result</span></div>
+          <div class="cs-limit rv"><h3>One way past the URL guardrail</h3><p>Inputs starting with <code>/</code> are treated as the app's own test pages and skip the address checks, so a protocol-relative target like <code>//127.0.0.1/</code> reaches a loopback address in production.</p><span class="next">reject <code>//</code> inputs and re-check the resolved host for every target</span></div>
           <div class="cs-limit rv"><h3>The latest dashboard is a redesign mock</h3><p>The most recent commit swapped the live dashboard for a static redesign; the previous commit is wired to the audit APIs.</p><span class="next">reconnect the redesign to the APIs</span></div>
         </div>
       </div>
@@ -271,7 +275,7 @@ else → Nova Micro → Groq → Gemini → rules</div>
         <p class="cs-jintro rv">BarrierLens was built fast: 140 commits in a month. The interesting part of its history isn't the speed. It's the week I found out parts of the demo were passing because of shortcuts, and took them out.</p>
         <dl class="cs-jstats rv"><div><dt>Commits</dt><dd>140</dd></div><div><dt>Timeline</dt><dd>Oct – Nov 2026</dd></div><div><dt>Duration</dt><dd>one month</dd></div></dl>
         <ol class="cs-jlist">
-          <li class="cs-jentry rv"><time>29 – 30 Oct</time><div><h3>An agent that drives a real browser</h3><p>The first commit was an accessibility auditor that controls Chrome through Playwright and the DevTools protocol, storing results in Neon Postgres. The next day added temporal-logic checks, a nine-screen UI, pgvector and a job queue.</p></div></li>
+          <li class="cs-jentry rv"><time>29 – 30 Oct</time><div><h3>An agent that drives a real browser</h3><p>The first commit was an accessibility auditor that controls Chrome through Playwright and the DevTools protocol, storing results in Neon Postgres. Temporal-logic checks followed within the hour; the next day added a nine-screen UI, pgvector and a job queue.</p></div></li>
           <li class="cs-jentry rv"><time>2 – 5 Nov</time><div><h3>Benchmarks in phases</h3><p>I built the benchmark suites in five phases, from deterministic perception up to the agent core and repair. Then came sign-in, a landing page, and a Python backend using AWS Strands and Bedrock.</p></div></li>
           <li class="cs-jentry rv"><time>5 – 6 Nov</time><div><h3>Taking the shortcuts out</h3><p>Some results came from fallbacks and fixtures, not from the real run. Over two days I removed the fake fallbacks, made replay verification refuse to use demo data, and took fixture answers out of the replay engine.</p><p class="cs-jlesson"><b>What I took from it</b>A demo that passes because of fixtures proves nothing. It's better to see a real failure.</p></div></li>
           <li class="cs-jentry rv"><time>15 – 19 Nov</time><div><h3>Reaching the hard parts of real pages</h3><p>The agent learned to reach inside shadow DOM and iframes, crawl a site to find its key user journeys, and fill in forms. Mock infrastructure was replaced with live AWS services, and the app moved to AWS hosting.</p></div></li>

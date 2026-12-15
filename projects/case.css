@@ -250,6 +250,7 @@ code, .mono { font-family: var(--font-mono); font-size: .86em; }
 .cs-shot-fig figcaption { margin-top: .8rem; color: var(--muted); font-size: .9rem; line-height: 1.55; }
 .cs-shot-tag { display: inline-block; margin-right: .55rem; padding: .12rem .45rem; border: 1px solid var(--accent-line); border-radius: 6px; color: var(--accent); font: 500 .64rem/1.5 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: .1em; }
 .cs-charts { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.5rem; margin: 2.25rem 0 1.5rem; align-items: start; }
+.cs-charts.is-even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cs-chart .cs-shot { padding: .75rem; background: #fff; }
 .cs-lightbox { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: clamp(.75rem, 3vw, 2.5rem); border: 0; background: #05070b; color: var(--text); }
 .cs-lightbox[open] { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; animation: csLbIn .25s ease; }
@@ -263,7 +264,7 @@ code, .mono { font-family: var(--font-mono); font-size: .86em; }
 @keyframes csLbIn { from { opacity: 0; } to { opacity: 1; } }
 html.cs-lb-open { overflow: hidden; }
 @media (max-width: 720px) {
-  .cs-shots, .cs-charts { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .cs-shots, .cs-charts, .cs-charts.is-even { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .cs-lightbox[open] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; padding: 3.75rem .5rem 1rem; }
   .cs-lightbox figure { grid-column: 1; grid-row: 1; }
   .cs-lb-nav { display: none; }

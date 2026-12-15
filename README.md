@@ -1,51 +1,66 @@
 # Aaditya Uniyal — Portfolio
 
-A static portfolio for Aaditya Uniyal, a Computer Science student at Graphic Era Deemed to be University. It presents selected project case studies, his approach to product building, community involvement, education, certifications, skills, and links to GitHub, LinkedIn, and LeetCode.
+A static portfolio for Aaditya Uniyal, a Computer Science student at Graphic Era Deemed to be University and Lead of GDG on Campus Graphic Era. Live at **https://aadityauniyal.vercel.app**.
 
-The landing page uses a sticky, scroll-led story scene with three selectable themes: Studio, Hero, and Voxel. The About page explains the builder behind the projects and captures additional projects listed on LinkedIn. Each featured GitHub project has its own case-study page under `projects/`. Credential cards link to the LinkedIn certifications section. The visual themes are original interpretations, with no franchise artwork or assets.
+It has no framework and no build step: plain HTML, CSS and vanilla JavaScript, deployed on Vercel.
+
+## Pages
+
+| Page | What it shows |
+| --- | --- |
+| `index.html` | A skippable cinematic intro, then experience, projects, skills, a LeetCode section, leadership, approach, certifications and contact. |
+| `experience.html` | Where the work was shipped — internships, community leadership and project chapters, in detail. |
+| `about.html` | The person behind the projects, smaller projects from LinkedIn, and a Studio / Hero / Voxel theme picker. |
+| `projects/*.html` | One case study per featured project, with an architecture walkthrough and build journey. |
+| `404.html` | Served by Vercel for any missing path. It uses root-absolute asset paths so it renders at any depth. |
 
 ## Featured projects
 
+- **Quorum OS** — document intelligence with agent consensus, deterministic arithmetic and evidence provenance.
+- **DarkStori** — an operations platform for quick-commerce networks.
 - **BarrierLens** — agentic web accessibility testing and code remediation.
-- **Fitness_Smarty** — AI-assisted fitness, nutrition, and wellness platform.
-- **Quorum OS** — document intelligence with agent consensus, deterministic arithmetic, and evidence provenance.
-- **DarkStori** — operations platform for quick-commerce networks.
+- **Smarty (Fitness_Smarty)** — an Indian food log with a Hinglish meal parser and an adaptive calorie coach.
 - **MiniCloud** — a local simulation of core AWS workflows.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve the folder over HTTP:
-
 ```bash
-python -m http.server 3000
+python serve.py
 ```
 
-Then visit `http://localhost:3000`.
+This serves the folder with caching turned off on the first free port of 3000, 3001 or 8080. On Windows you can also double-click `start-server.bat`.
 
 ## Project structure
 
 ```text
 Portfolio/
-├── index.html
-├── about.html
-├── projects/                  # Individual project case studies
+├── index.html, about.html, experience.html, 404.html
+├── robots.txt, sitemap.xml          # Search engine basics; update sitemap lastmod when pages change
+├── projects/
+│   ├── <project>.html               # Case studies
+│   ├── case.css, case.js            # Case-study layout and architecture walkthrough
 ├── assets/
-│   ├── css/
-│   │   ├── style.css
-│   │   ├── components.css
-│   │   ├── animations.css
-│   │   ├── portfolio-polish.css
-│   │   └── experience.css
+│   ├── css/                         # style, components, animations, polish, intro, recruiter,
+│   │                                # experience, experience-page, about, leetcode, mobile
 │   ├── js/
-│   │   ├── main.js
-│   │   ├── portfolio-data.js
-│   │   ├── experience.js
-│   │   └── project-page.js
-│   └── images/
-│       └── aaditya.jpg
-└── README.md
+│   │   ├── main.js                  # Home page behaviour
+│   │   ├── portfolio-data.js        # Project and profile content
+│   │   ├── intro.js                 # Cinematic intro
+│   │   ├── experience.js            # Story motion and theme switching
+│   │   ├── experience-page.js       # Experience page reading progress
+│   │   ├── leetcode.js              # LeetCode section (live stats, snapshot fallback)
+│   │   ├── mobile-nav.js            # Shared phone navigation
+│   │   └── analytics.js             # Vercel Web Analytics loader (skipped on localhost)
+│   ├── data/leetcode.json           # LeetCode snapshot fallback
+│   ├── images/
+│   └── resume.pdf
+├── tools/update_leetcode.py         # Refreshes assets/data/leetcode.json
+└── serve.py, start-server.bat       # Local dev server
 ```
 
-## Deployment
+## Maintenance
 
-The site has no build step. It can be served from GitHub Pages, Netlify, or Vercel as a static site. Update the project and profile links in `index.html` and `assets/js/portfolio-data.js` when those destinations change.
+- **LeetCode stats:** the section fetches live numbers in the browser and falls back to `assets/data/leetcode.json`. Refresh the fallback with `python tools/update_leetcode.py`.
+- **Analytics:** `assets/js/analytics.js` loads Vercel Web Analytics on every page. It only records data once Analytics is enabled for the project in the Vercel dashboard.
+- **Search:** the home page carries JSON-LD `Person` data. When you add or rename a page, add it to `sitemap.xml`.
+- **Links:** update profile and project links in `index.html` and `assets/js/portfolio-data.js` when they change.

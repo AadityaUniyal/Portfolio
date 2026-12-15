@@ -26,6 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="case.css">
+  <script src="../assets/js/analytics.js" defer></script>
 </head>
 <body style="--accent:#fb923c">
   <div class="cs-progress" aria-hidden="true"></div>
@@ -44,16 +45,16 @@
       <div class="wrap">
         <p class="cs-eyebrow"><span>Case study 04 / 05</span><span>Pricing</span><span>Decision systems</span></p>
         <h1>DarkStori</h1>
-        <p class="cs-deck">Every night it tells a dark-store manager <strong>which near-expiry perishables to mark down, to what price, and why</strong>. It pushes the approved price to the storefront exactly once, then records what sold so tomorrow's price is better informed.</p>
+        <p class="cs-deck">Every night it tells a dark-store manager <strong>which near-expiry perishables to mark down, to what price, and why</strong>. It pushes the approved price to the storefront through a signed, de-duplicated webhook, then records what sold so tomorrow's price is better informed.</p>
         <div class="cs-actions">
           <a class="cs-btn primary" href="https://darkstori.vercel.app" target="_blank" rel="noopener">Open the sandbox ↗</a>
           <a class="cs-btn" href="https://github.com/AadityaUniyal/Darkstori" target="_blank" rel="noopener">Read the code ↗</a>
           <a class="cs-btn" href="#journey">Read the build journey ↓</a>
         </div>
         <dl class="cs-facts">
-          <div><dt>Built</dt><dd>2026 · solo, 187 commits</dd></div>
+          <div><dt>Built</dt><dd>2026 · solo, 191 commits</dd></div>
           <div><dt>Stack</dt><dd>FastAPI · Postgres · React</dd></div>
-          <div><dt>Tested</dt><dd>166 backend + 20 UI tests · CodeQL</dd></div>
+          <div><dt>Tested</dt><dd>169 backend + 21 UI test cases · CodeQL</dd></div>
           <div><dt>Evaluated on</dt><dd>FreshRetailNet-50K (real data)</dd></div>
         </dl>
       </div>
@@ -80,6 +81,20 @@
             <figcaption><span class="cs-shot-tag">Live sandbox · sample data</span>“Why this price?” opens a pricing receipt: the policy used, what the other policy would have suggested, the estimated outcome of each option after disposal cost, and a note when the price was a logged exploration draw.</figcaption>
           </figure>
           <figure class="cs-shot-fig rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/darkstori/stores-1600.webp" aria-label="Enlarge: DarkStori panels for markdown policy by store and reported outcomes">
+              <img src="../assets/images/cases/darkstori/stores-800.webp" srcset="../assets/images/cases/darkstori/stores-800.webp 800w, ../assets/images/cases/darkstori/stores-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 560px" width="800" height="421" alt="DarkStori panels for markdown policy by store and reported outcomes" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Live sandbox · sample data</span>Each store runs one policy, and an admin can switch it. Both sandbox stores explore on 20% of markdowns so the other policy can be evaluated later. Reported outcomes are labelled “observed, not a causal comparison”.</figcaption>
+          </figure>
+          <figure class="cs-shot-fig is-feature rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/darkstori/policy-1600.webp" aria-label="Enlarge: DarkStori policy simulation table and off-policy evaluation panel">
+              <img src="../assets/images/cases/darkstori/policy-800.webp" srcset="../assets/images/cases/darkstori/policy-800.webp 800w, ../assets/images/cases/darkstori/policy-1600.webp 1600w" sizes="(max-width: 1240px) 94vw, 1180px" width="800" height="421" alt="DarkStori policy simulation table and off-policy evaluation panel" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Live sandbox · sample data</span>Left: the policies replayed on generated batches under the elasticity and demand you pick, labelled as a simulation (400 paired runs). Right: what each policy would have earned on the logged decisions. With 103 decisions the inventory-aware plan’s doubly robust interval runs from 0.2 to 49.9, and the panel shows that width instead of a single number.</figcaption>
+          </figure>
+          <figure class="cs-shot-fig rv">
             <button class="cs-shot" type="button" data-full="../assets/images/cases/darkstori/evidence-1600.webp" aria-label="Enlarge: DarkStori evidence page with forecast results">
               <img src="../assets/images/cases/darkstori/evidence-800.webp" srcset="../assets/images/cases/darkstori/evidence-800.webp 800w, ../assets/images/cases/darkstori/evidence-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 560px" width="800" height="421" alt="DarkStori evidence page with forecast results" loading="lazy" decoding="async">
               <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
@@ -98,7 +113,7 @@
               <img src="../assets/images/cases/darkstori/rule-800.webp" srcset="../assets/images/cases/darkstori/rule-800.webp 800w, ../assets/images/cases/darkstori/rule-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 560px" width="800" height="421" alt="Interactive freshness rule on the DarkStori landing page" loading="lazy" decoding="async">
               <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
             </button>
-            <figcaption><span class="cs-shot-tag">Live · darkstori.vercel.app</span>The landing page runs the freshness rule in the browser: move freshness and price to see the discount the queue would suggest.</figcaption>
+            <figcaption><span class="cs-shot-tag">Live · darkstori.vercel.app</span>The landing page runs the freshness rule in the browser: move freshness and price to see the discount the default rule would suggest. Stores on the DP policy can price differently.</figcaption>
           </figure>
           <figure class="cs-shot-fig rv">
             <button class="cs-shot" type="button" data-full="../assets/images/cases/darkstori/landing-1600.webp" aria-label="Enlarge: DarkStori public landing page">
@@ -142,7 +157,7 @@
           <ol class="cs-steps">
             <li class="cs-step" data-nodes="ingest idem ledger" data-edges="ingest>idem ingest>ledger" data-caption="A warehouse or POS snapshot arrives with an idempotency key and becomes an append-only ledger movement.">
               <h3>Stock comes in</h3>
-              <p>A warehouse system, POS or CSV posts a stock snapshot with an <code>Idempotency-Key</code>. A retry with the same payload replays the stored response; the same key with a different payload is refused.</p>
+              <p>A warehouse system or POS posts a stock snapshot carrying an <code>event_id</code>, stored as a durable receipt; a CSV upload sends the file's SHA-256 as its <code>Idempotency-Key</code>. A retry with the same payload replays the stored result; the same key with a different payload is refused with 409. Snapshots older than the batch's last update are ignored.</p>
               <p>The snapshot is diffed against the batch's current quantity and written as a <b>ledger movement</b> (received / sold / written off / adjusted) in the same transaction. Snapshots older than the last one applied are ignored.</p>
               <div class="cs-files"><code>api/routes/ingestion.py</code><code>services/stock_ledger.py</code><code>core/idempotency.py</code></div>
             </li>
@@ -158,21 +173,21 @@
               <p>Whichever isn't active is still computed as a <b>shadow</b>, so every price comes with "what the other policy would have done".</p>
               <div class="cs-files"><code>services/markdown_rule.py</code><code>services/markdown_dp.py</code><code>services/markdown_policy.py</code></div>
             </li>
-            <li class="cs-step" data-nodes="policy explore" data-edges="policy>explore" data-caption="With probability ε ≤ 0.3, a deeper, guarded discount is tried, and the probability of that choice is logged.">
+            <li class="cs-step" data-nodes="policy explore" data-edges="policy>explore" data-caption="With probability ε ≤ 0.3, the discount is drawn from a guarded set, and the probability of that choice is logged.">
               <h3>Explore, carefully</h3>
-              <p>If a store enables it, a small share of decisions (ε ≤ 0.3) try a <b>deeper</b> discount than recommended, capped at 70%. Never a shallower one, so exploration can't increase waste.</p>
+              <p>If a store enables it, a share ε ≤ 0.3 of decisions draw the discount uniformly from a guarded set: every grid price below the batch's <b>current</b> price, capped at 70% off, plus the policy's own answer. Exploration never marks down a batch the policy would hold, and the manager still approves each price. The draw can land shallower than the recommendation; that is what lets the logs say whether the default discounts too deeply.</p>
               <p>The choice is a deterministic hash of the recommendation id, and its probability is stored with the decision. That logged probability is what makes later policy comparison possible.</p>
               <div class="cs-files"><code>services/exploration.py</code></div>
             </li>
             <li class="cs-step" data-nodes="ui queue idem tx" data-edges="explore>queue ui>queue queue>idem queue>tx" data-caption="The manager sees tonight's queue with a price receipt. Apply commits the price, the decision and an outbox event together.">
               <h3>Manager approves</h3>
-              <p>The <b>Tonight</b> screen lists batches in the action window, each with a receipt: recommended discount, the shadow policy's answer, and the model's assumptions. The manager can apply, dismiss or defer.</p>
+              <p>The <b>Tonight</b> screen lists batches in the action window, each with a receipt: recommended discount, the shadow policy's answer, and the model's assumptions. The manager can apply or dismiss it (the API also supports defer), and later enters what sold, what was wasted and what remains.</p>
               <p><b>Apply</b> re-checks the plan against the batch's version (optimistic locking) and commits the price change, ledger adjustment, decision, audit entry and outbox event in <em>one</em> transaction.</p>
               <div class="cs-files"><code>api/routes/decision_loop.py</code><code>features/decisions/</code></div>
             </li>
             <li class="cs-step" data-nodes="tx worker catalog" data-edges="tx>worker worker>catalog" data-caption="An outbox worker delivers a signed, timestamped price webhook at least once, retrying with backoff.">
               <h3>Deliver the price</h3>
-              <p>An outbox worker claims due events (<code>FOR UPDATE SKIP LOCKED</code> on Postgres) and sends an HMAC-SHA256-signed, timestamped webhook to the storefront catalog: up to 8 attempts, backoff from 30 s doubling to an hour.</p>
+              <p>An outbox worker claims due events (<code>FOR UPDATE SKIP LOCKED</code> on Postgres) and sends an HMAC-SHA256-signed, timestamped webhook to the storefront catalog: backoff from 30 s, doubling per failure. After 8 failed attempts, or any non-retryable 4xx, the event is marked <b>dead</b> and stays visible for an admin to re-queue. The worker is an asyncio task inside the API process, polling every 5 s; receivers de-duplicate on the event id, since delivery is at-least-once.</p>
               <p>In the sandbox, the receiver is the API's own catalog endpoint, so the full path is exercised.</p>
               <div class="cs-files"><code>services/outbox.py</code><code>services/catalog_webhook.py</code></div>
             </li>
@@ -181,11 +196,11 @@
               <p>The next day, the manager records units sold and wasted. These go back into the ledger as movements, the same source the demand estimate reads, so the loop closes.</p>
               <div class="cs-files"><code>decision_loop.py · _outcome_movements</code></div>
             </li>
-            <li class="cs-step" data-nodes="tx ope evidence" data-edges="tx>ope" data-caption="Logged decisions estimate how another policy would have done (DM / IPS / SNIPS / DR) before anyone switches to it.">
+            <li class="cs-step" data-nodes="tx ope evidence" data-edges="tx>ope" data-caption="Logged decisions estimate how each policy would have done (DM / IPS / SNIPS / DR) before anyone switches.">
               <h3>Judge policies from logs</h3>
-              <p>Once a store has ≥ 30 completed decisions with logged probabilities, the system estimates how the <em>other</em> policy would have performed using four off-policy estimators, with 95% intervals and effective sample size.</p>
+              <p>From the workspace's completed decisions and their logged probabilities, the system estimates how <em>each</em> policy would have performed, using four off-policy estimators with 95% intervals and effective sample size. Below 30 decisions the numbers are still shown, flagged as early.</p>
               <p>The offline evaluation reports (shown on the Evidence screen) are generated by the same pricing modules the API ships.</p>
-              <div class="cs-files"><code>services/ope.py</code><code>ml/forecast_eval.py</code></div>
+              <div class="cs-files"><code>services/ope.py</code><code>ml/ope_sim.py</code></div>
             </li>
           </ol>
 
@@ -204,7 +219,7 @@
         <script type="application/json" id="arch-spec">
         {"cols":12,"rows":9,
          "nodes":[
-          {"id":"ingest","label":"Ingestion","sub":"snapshots · orders","x":1.8,"y":1},
+          {"id":"ingest","label":"Ingestion","sub":"stock snapshots","x":1.8,"y":1},
           {"id":"idem","label":"Idempotency","sub":"key · replay","x":6,"y":1},
           {"id":"ui","label":"Tonight queue","sub":"React","x":10.2,"y":1},
           {"id":"ledger","label":"Stock ledger","sub":"Postgres","x":1.8,"y":3.4,"kind":"store"},
@@ -280,8 +295,24 @@ ESS   = (Σw)² / Σw²</div>
         <div class="cs-stats">
           <div class="cs-stat rv"><strong>−21.9%</strong><span>Poisson deviance vs naive rate</span><small>Real data (FreshRetailNet-50K). The stockout-aware estimator against "units sold ÷ hours elapsed"; 95% CI 21.7–22.1%.</small></div>
           <div class="cs-stat rv"><strong>33.0% vs 36.1%</strong><span>forecast WAPE vs best baseline</span><small>Real data. A global LightGBM (Tweedie) against a 7-day moving average; holds across 5 rolling origins (8.4% reduction, CI 8.2–8.6%). Offline only.</small></div>
-          <div class="cs-stat rv"><strong>1.4% vs 16.8%</strong><span>median regret: DP vs default rule</span><small>Simulation with assumed demand, 2,000 paired replicates per cell. The DP used a deliberately wrong prior.</small></div>
+          <div class="cs-stat rv"><strong>1.4% vs 16.8%</strong><span>median regret: DP vs default rule</span><small>Simulation with assumed demand: median over 20 elasticity × load cells, 1,000 paired replicates each. The DP used a deliberately wrong prior.</small></div>
           <div class="cs-stat rv"><strong>1 row per key</strong><span>under 960 duplicate requests</span><small>Load test against Postgres on Neon: duplicate retries never created a second write.</small></div>
+        </div>
+        <div class="cs-charts is-even">
+          <figure class="cs-shot-fig cs-chart rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/darkstori/policy-regret-1600.webp" aria-label="Enlarge: Dot plot of regret for five markdown policies across 20 simulated demand scenarios">
+              <img src="../assets/images/cases/darkstori/policy-regret-800.webp" srcset="../assets/images/cases/darkstori/policy-regret-800.webp 800w, ../assets/images/cases/darkstori/policy-regret-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 560px" width="800" height="500" alt="Dot plot of regret for five markdown policies across 20 simulated demand scenarios" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Evaluation chart · simulation</span>The inventory-aware DP, solved once with a deliberately wrong prior, has the lowest median regret (1.4%). It is not better everywhere: it earns less than no markdown in 8 of 20 cells, all where demand barely responds to price (elasticity 0.5) or already exceeds stock. The age-only freshness rule loses to no markdown in 14 of 20.</figcaption>
+          </figure>
+          <figure class="cs-shot-fig cs-chart rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/darkstori/ope-eval-1600.webp" aria-label="Enlarge: Line chart of how often each off-policy estimator’s 95% interval contains the true value as logged decisions grow">
+              <img src="../assets/images/cases/darkstori/ope-eval-800.webp" srcset="../assets/images/cases/darkstori/ope-eval-800.webp 800w, ../assets/images/cases/darkstori/ope-eval-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 560px" width="800" height="500" alt="Line chart of how often each off-policy estimator’s 95% interval contains the true value as logged decisions grow" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Evaluation chart · simulation</span>With the pricing model deliberately wrong, the model-only estimate grows more confident as data grows: at 2,000 decisions its 95% interval holds the truth in 1% of runs. Doubly robust stays at 88–95% throughout, which is why the app reports it next to SNIPS.</figcaption>
+          </figure>
         </div>
         <p class="cs-source">Sources: <code>docs/evaluation/*.md</code> in the repo, each with the command that generated it. Simulations are labelled as simulations; none of this is a measurement from a real store.</p>
       </div>
@@ -330,7 +361,7 @@ ESS   = (Σw)² / Σw²</div>
           <div class="cs-limit rv"><h3>No real store</h3><p>The sandbox stores, their history and the logged decisions are simulated. There are no field results yet.</p><span class="next">a pilot with recorded outcomes</span></div>
           <div class="cs-limit rv"><h3>One elasticity for every SKU</h3><p>The DP uses a single elasticity of 1.5, and the fit is associational rather than causal.</p><span class="next">per-category elasticity from exploration data</span></div>
           <div class="cs-limit rv"><h3>The forecaster is offline only</h3><p>LightGBM beats the baselines on real data, but the live plan uses the lighter demand estimator.</p><span class="next">serve the forecast as the DP's base rate</span></div>
-          <div class="cs-limit rv"><h3>Latency under load</h3><p>At 64 concurrent clients, 2.6% of ingestion requests timed out; the load test points at sequential database round trips.</p><span class="next">batch the ingestion writes</span></div>
+          <div class="cs-limit rv"><h3>Latency under load</h3><p>Against Postgres 245 ms away, 11 of 427 new-order requests (2.6%) at 64 concurrent clients exceeded the client's 60 s timeout. Latency is explained by about ten sequential round trips; the timeouts are not, and the connection pool doesn't account for them.</p><span class="next">diagnose the timeouts, then co-locate with the database</span></div>
         </div>
       </div>
     </section>
@@ -340,8 +371,8 @@ ESS   = (Σw)² / Σw²</div>
         <p class="cs-label">Quality</p>
         <h2 class="rv">How it's kept honest.</h2>
         <div class="cs-quality">
-          <div class="cs-callout rv"><h3>Tests</h3><ul><li>166 backend tests: API contracts, auth, tenant isolation, idempotency, ledger, webhooks</li><li>Estimators tested directly: demand, rule, DP, OPE, forecast leakage</li><li>A two-instance idempotency test against real Redis</li><li>20 frontend tests (Vitest)</li></ul></div>
-          <div class="cs-callout rv"><h3>CI</h3><ul><li>Migrations up → down → up on SQLite, and on Postgres 17</li><li>pytest with a Redis service container</li><li>ESLint, Vitest and a production Vite build</li><li>Docker image build and CodeQL analysis</li></ul></div>
+          <div class="cs-callout rv"><h3>Tests</h3><ul><li>169 backend test functions (about 214 cases once parametrised): API contracts, auth, tenant isolation, idempotency, ledger, webhooks</li><li>Estimators tested directly: demand, rule, DP, OPE, forecast leakage</li><li>A two-instance idempotency test against real Redis</li><li>21 frontend Vitest blocks, including a rule-parity table shared with the backend</li></ul></div>
+          <div class="cs-callout rv"><h3>CI</h3><ul><li>Migrations upgraded, rolled back to revision 007 and upgraded again, on SQLite and on Postgres 17</li><li>pytest with a Redis service container</li><li>ESLint, Vitest and a production Vite build</li><li>Docker image build and CodeQL analysis</li></ul></div>
         </div>
       </div>
     </section>

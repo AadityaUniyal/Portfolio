@@ -1,3 +1,8 @@
 .vercel
 .env.local
 .env.*.local
+
+# Local-only: tailored résumé sources (contain a phone number) and old one-off scripts
+resume/
+.archive/
+__pycache__/

@@ -39,18 +39,18 @@ window.PORTFOLIO_DATA = {
       diagramNodes: [{ label: "Target App", type: "input" }, { label: "Keyboard Agent", type: "process", pulse: true }, { label: "Detectors", type: "ai" }, { label: "Findings", type: "output" }]
     },
     {
-      id: "fitness-smarty", index: "02", featured: true, title: "Fitness_Smarty",
-      tagline: "A daily training and nutrition plan where rules decide and a model narrates",
-      shortDesc: "Turns workout, meal, sleep and body logs into one daily plan using formulas and a weighted ranker; an LLM only writes the summary.",
-      description: "Fitness_Smarty pairs a React and TypeScript client with a FastAPI backend: 30 dashboard views and about 300 endpoints over a SQLAlchemy model.",
-      problem: "Logging apps leave the maths to the user, while chat-style coaches answer fluently but can invent numbers that don't add up.",
-      solution: "Mifflin-St Jeor targets, an exponential fatigue-decay recovery score, a weighted exercise and food ranker, and progressive-overload rules decide the plan. A Groq → Gemini → OpenRouter chain writes two sentences about it and is told not to add numbers. Meal photos go to Gemini with a fixed JSON schema.",
-      impact: "Every recommendation can be explained from named factors, and the app still works with no AI keys at all.",
-      architecture: "React client → FastAPI (CORS, rate limits, JWT) → nutrition maths · recovery engine · ranker → LLM summary → SQLAlchemy on SQLite or Postgres",
-      tech: ["Python", "FastAPI", "React", "TypeScript", "Gemini", "SQLAlchemy", "PostgreSQL"],
+      id: "fitness-smarty", index: "02", featured: true, title: "Smarty (Fitness_Smarty)",
+      tagline: "An Indian food log you type like you talk, with a calorie target learned from your own data",
+      shortDesc: "Parses Hinglish meal descriptions against the Indian Nutrient Databank and resets the calorie target weekly from the user's own weigh-ins and logs.",
+      description: "A React PWA with offline logging and a FastAPI backend. A deterministic parser and a trigram BM25 index match typed meals to 1,050 foods; an adaptive coach estimates each user's real energy burn.",
+      problem: "Calorie apps don't know Indian home food, and their targets come from a formula that can be off by hundreds of calories for one person.",
+      solution: "A rule-based parser reads Hindi and English amounts and household units; a trigram index picks 30 candidates for a hand-tuned scorer. Each Monday the coach blends a Mifflin-St Jeor prior with a 28-day regression of weigh-ins against logged intake, then applies safety caps. Meals go through an IndexedDB outbox with client ids, so they arrive exactly once.",
+      impact: "94% of foods matched on held-out meals; 6.4x faster matching with identical answers; in simulation the adaptive target cut the miss vs goal from 0.444 to 0.205 kg/week. A learned ranker and a Kalman filter were not shipped because they lost on held-out data.",
+      architecture: "React PWA (service worker, IndexedDB outbox) → FastAPI (JWT, rate limits) → parser · trigram index · food catalog | burn estimate → weekly target → SQLAlchemy on SQLite or Postgres",
+      tech: ["Python", "FastAPI", "React", "TypeScript", "IndexedDB", "SQLAlchemy", "Statistics"],
       category: ["ai", "ml"], color: "#10b981", colorDark: "#064e3b", colorLight: "#d1fae5",
       github: "https://github.com/AadityaUniyal/Fitness_Smarty", demo: null,
-      diagramNodes: [{ label: "Daily Logs", type: "input" }, { label: "FastAPI", type: "process" }, { label: "Rules + Ranker", type: "ai", pulse: true }, { label: "Daily Plan", type: "output" }]
+      diagramNodes: [{ label: "Typed Meal", type: "input" }, { label: "Parser + Index", type: "process", pulse: true }, { label: "Adaptive Coach", type: "ai" }, { label: "Weekly Target", type: "output" }]
     },
     {
       id: "quorum", index: "03", featured: true, title: "Quorum OS",
@@ -84,7 +84,7 @@ window.PORTFOLIO_DATA = {
       id: "mini-aws", index: "05", featured: true, title: "MiniCloud",
       tagline: "Core AWS workflows on a laptop, in one Spring Boot application",
       shortDesc: "Imitates IAM, EC2, S3, Lambda, VPC and RDS locally, with a desktop UI, REST API and CLI.",
-      description: "MiniCloud lets you launch an instance, upload to a bucket and watch a function fire on that upload, with no account and no bill.",
+      description: "MiniCloud imitates AWS-style compute, storage, functions and IAM on a laptop, so you can upload to a bucket and watch a function fire on that upload, with no account and no bill.",
       problem: "Trying out how cloud services interact costs money and needs credentials when every experiment runs against a real account.",
       solution: "AWS-style IAM evaluation on EC2 actions, an EC2 state machine with Docker-backed instances, S3 events that trigger Lambda behind a concurrency cap, retry and circuit breaker, and live progress over WebSocket.",
       impact: "Makes service boundaries, event flow and failure handling inspectable on one machine. 80 JUnit tests run in CI.",

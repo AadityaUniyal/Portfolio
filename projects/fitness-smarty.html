@@ -9,8 +9,8 @@
   <meta name="theme-color" content="#08090d">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://aadityauniyal.vercel.app/projects/fitness-smarty.html">
-  <meta property="og:title" content="Fitness_Smarty — how it works · Aaditya Uniyal">
-  <meta property="og:description" content="Case study: Fitness_Smarty turns workout, meal, sleep and body logs into a daily plan. Deterministic rules make every decision; a language model only writes the two-sentence summary.">
+  <meta property="og:title" content="Smarty — how it works · Aaditya Uniyal">
+  <meta property="og:description" content="Case study: Smarty logs Indian meals typed the way people say them and sets a calorie target from what the user's own weigh-ins show they burn. Deterministic parser, offline-first logging, and an adaptive coach evaluated on held-out data.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aadityauniyal.vercel.app/projects/fitness-smarty.html">
   <meta property="og:site_name" content="Aaditya Uniyal">
@@ -20,12 +20,13 @@
   <meta property="og:image:alt" content="Aaditya Uniyal — Software Engineer, AI and Backend">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://aadityauniyal.vercel.app/assets/images/og-card.png">
-  <title>Fitness_Smarty — how it works · Aaditya Uniyal</title>
-  <meta name="description" content="Case study: Fitness_Smarty turns workout, meal, sleep and body logs into a daily plan. Deterministic rules make every decision; a language model only writes the two-sentence summary.">
+  <title>Smarty — how it works · Aaditya Uniyal</title>
+  <meta name="description" content="Case study: Smarty logs Indian meals typed the way people say them and sets a calorie target from what the user's own weigh-ins show they burn. Deterministic parser, offline-first logging, and an adaptive coach evaluated on held-out data.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="case.css">
+  <script src="../assets/js/analytics.js" defer></script>
 </head>
 <body style="--accent:#34d399">
   <div class="cs-progress" aria-hidden="true"></div>
@@ -33,7 +34,7 @@
     <div class="wrap">
       <a class="cs-home" href="../index.html#projects"><i></i>Aaditya Uniyal</a>
       <nav aria-label="Case study sections">
-        <a href="#journey">Journey</a><a href="#how">How it works</a><a href="#hood">Under the hood</a><a href="#decisions">Decisions</a><a href="#limits">Limits</a>
+        <a href="#screens">Screens</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#decisions">Decisions</a><a href="#journey">Journey</a>
         <a class="keep" href="https://github.com/AadityaUniyal/Fitness_Smarty" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
@@ -42,38 +43,83 @@
   <main>
     <section class="cs-hero">
       <div class="wrap">
-        <p class="cs-eyebrow"><span>Case study 02 / 05</span><span>Full-stack</span><span>Applied AI</span></p>
-        <h1>Fitness_Smarty</h1>
-        <p class="cs-deck">A training and nutrition app that turns workout, meal, sleep and body logs into <strong>one daily plan</strong>: what to train, what to eat next, and what to do now. Every number comes from deterministic rules; a language model is only allowed to <strong>narrate</strong> them.</p>
+        <p class="cs-eyebrow"><span>Case study 02 / 05</span><span>Full-stack</span><span>Applied ML · evaluation</span></p>
+        <h1>Smarty</h1>
+        <p class="cs-deck">An Indian food log and calorie coach. You type a meal <strong>the way you'd say it</strong> (“2 roti, ek katori dal aur thoda chawal”) and it finds each dish in the Indian Nutrient Databank. Every Monday it resets your calorie target from <strong>what your own weigh-ins show you burn</strong>, not from a formula alone.</p>
         <div class="cs-actions">
           <a class="cs-btn primary" href="https://github.com/AadityaUniyal/Fitness_Smarty" target="_blank" rel="noopener">Read the code ↗</a>
-          <a class="cs-btn" href="#journey">Read the build journey ↓</a>
+          <a class="cs-btn" href="#results">See the results ↓</a>
         </div>
         <dl class="cs-facts">
-          <div><dt>Built</dt><dd>Feb – Sep 2026 · solo</dd></div>
-          <div><dt>Frontend</dt><dd>React 18 · TypeScript · Vite</dd></div>
-          <div><dt>Backend</dt><dd>FastAPI · SQLAlchemy · 56 tables</dd></div>
-          <div><dt>Surface</dt><dd>30 dashboard views · ~300 endpoints</dd></div>
+          <div><dt>Built</dt><dd>Feb – Dec 2026 · solo, rebuilt in Dec</dd></div>
+          <div><dt>Stack</dt><dd>React 18 · TypeScript · FastAPI · SQLAlchemy</dd></div>
+          <div><dt>Tested</dt><dd>129 backend + 52 frontend tests</dd></div>
+          <div><dt>Held-out result</dt><dd>94% foods matched · coach miss halved</dd></div>
         </dl>
+      </div>
+    </section>
+
+    <section class="cs-section cs-gallery" id="screens">
+      <div class="wrap">
+        <p class="cs-label">See it running</p>
+        <h2 class="rv">A demo account with eight weeks of history.</h2>
+        <p class="cs-lead rv">Captured from a local run. “Try the demo” creates a throwaway account with simulated weigh-ins and meals built from real catalog foods, and a banner says so on every screen.</p>
+        <div class="cs-shots">
+          <figure class="cs-shot-fig is-feature rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/smarty/today-1600.webp" aria-label="Enlarge: Smarty Today screen with calorie ring, weekly check-in and weight trend">
+              <img src="../assets/images/cases/smarty/today-800.webp" srcset="../assets/images/cases/smarty/today-800.webp 800w, ../assets/images/cases/smarty/today-1600.webp 1600w" sizes="(max-width: 1240px) 94vw, 1180px" width="800" height="500" alt="Smarty Today screen with calorie ring, weekly check-in and weight trend" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Today</span>The weekly check-in says the target went up 170 kcal to 2,130, and why. The ring shows 1,919 kcal left; the weight card separates the last weigh-in (107.7 kg) from the smoothed trend (107.9 kg), because daily jumps are mostly water.</figcaption>
+          </figure>
+          <figure class="cs-shot-fig rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/smarty/log-parsed-1600.webp" aria-label="Enlarge: A typed meal parsed into reviewable food rows">
+              <img src="../assets/images/cases/smarty/log-parsed-800.webp" srcset="../assets/images/cases/smarty/log-parsed-800.webp 800w, ../assets/images/cases/smarty/log-parsed-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 560px" width="800" height="500" alt="A typed meal parsed into reviewable food rows" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Log · review</span>“2 roti, ek katori dal aur thoda chawal” split into rows. Each row shows what you wrote, the food it matched, and how the grams were read: 2 × a standard 36 g chapati, 1 katori ≈ 150 g. Nothing is saved until you confirm.</figcaption>
+          </figure>
+          <figure class="cs-shot-fig rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/smarty/typeahead-1600.webp" aria-label="Enlarge: Food search suggestions while typing">
+              <img src="../assets/images/cases/smarty/typeahead-800.webp" srcset="../assets/images/cases/smarty/typeahead-800.webp 800w, ../assets/images/cases/smarty/typeahead-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 560px" width="800" height="500" alt="Food search suggestions while typing" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Log · typeahead</span>Search-as-you-type on the half-typed last word (“da”), with the amount already typed kept aside. Each suggestion shows kcal per 100 g and its source: INDB or USDA.</figcaption>
+          </figure>
+          <figure class="cs-shot-fig rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/smarty/coach-week-1600.webp" aria-label="Enlarge: Coach screen explaining this week's calorie target">
+              <img src="../assets/images/cases/smarty/coach-week-800.webp" srcset="../assets/images/cases/smarty/coach-week-800.webp 800w, ../assets/images/cases/smarty/coach-week-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 560px" width="800" height="500" alt="Coach screen explaining this week's calorie target" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Coach · this week</span>The formula says this person burns 2,485 kcal a day; their own logs and weight trend say 2,889. Combined by how reliable each is, the best estimate is 2,832 ± 179 kcal, and the target follows from it, with the working shown.</figcaption>
+          </figure>
+          <figure class="cs-shot-fig rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/smarty/coach-progress-1600.webp" aria-label="Enlarge: Weight trend chart over daily weigh-ins">
+              <img src="../assets/images/cases/smarty/coach-progress-800.webp" srcset="../assets/images/cases/smarty/coach-progress-800.webp 800w, ../assets/images/cases/smarty/coach-progress-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 560px" width="800" height="500" alt="Weight trend chart over daily weigh-ins" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Coach · progress</span>Daily weigh-ins as dots, the smoothed trend as a line (−4.5 kg over 90 days). The trend is a gap-aware moving average, so a missed week doesn't make it jump.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
     <section class="cs-section" id="problem">
       <div class="wrap">
         <p class="cs-label">The problem</p>
-        <h2 class="rv">Fitness apps either log everything or advise vaguely.</h2>
+        <h2 class="rv">Calorie apps don't know Indian home food, and their targets are a guess.</h2>
         <div class="cs-two rv">
           <div>
-            <p>Logging apps leave the maths to you: calorie targets, macro gaps, whether a sore muscle should be trained again. Chat-style coaches answer fluently but can invent numbers that don't add up.</p>
-            <p>Fitness_Smarty splits the job. <strong>Formulas and rules</strong> compute targets, recovery and today's session; a <strong>model writes two sentences</strong> about those decisions and is told not to add numbers or routines of its own.</p>
+            <p>Most food logs expect “Chapati, whole wheat, 1 medium (40 g)”. People write “2 roti aur dal”. Indian home dishes are either missing or filled with crowd-sourced entries of unknown quality.</p>
+            <p>The target is the second problem. A standard formula (Mifflin-St Jeor × an activity factor) can be off by several hundred calories for one person, and most apps never correct it. Smarty treats the formula as a <strong>starting guess</strong> and replaces it with what the user's own logs and weigh-ins imply, as soon as there is enough data.</p>
           </div>
           <div class="cs-callout">
-            <h3>What it tracks</h3>
+            <h3>Scope, on purpose</h3>
             <ul>
-              <li>Workouts, meals, hydration, sleep, body metrics</li>
-              <li>Meal photos → estimated macros</li>
-              <li>A women's mode (FemmeCare): cycle phase, pregnancy and menopause adjust targets and exercise choice</li>
-              <li>English and Hindi UI</li>
+              <li>Meals and weigh-ins only: no workouts, sleep or photos</li>
+              <li>1,014 Indian recipes (INDB) + 36 USDA staples</li>
+              <li>No language model anywhere in the request path</li>
+              <li>Works offline for logging; installs as a web app</li>
             </ul>
           </div>
         </div>
@@ -83,51 +129,50 @@
     <section class="cs-section" id="how">
       <div class="wrap">
         <p class="cs-label">How it works</p>
-        <h2 class="rv">From a log entry to today's plan.</h2>
-        <p class="cs-lead rv">Scroll through the stages; the diagram follows. Dashed boxes are AI services; each one has a deterministic fallback.</p>
+        <h2 class="rv">From a typed meal to next week's target.</h2>
+        <p class="cs-lead rv">Scroll through the stages; the diagram follows. The dashed path is the simulator, which only runs in evaluation.</p>
 
         <div class="cs-flow">
           <ol class="cs-steps">
-            <li class="cs-step" data-nodes="spa api" data-edges="spa>api" data-caption="The React app sends a meal photo, workout or check-in with the stored token; a 401 triggers one refresh and a replay.">
-              <h3>Capture</h3>
-              <p>The React app collects a meal photo, a workout set or a daily check-in. Its API client attaches the access token, and on a 401 refreshes once and replays any queued calls.</p>
-              <div class="cs-files"><code>frontend/src/services/apiService.ts</code><code>src/pages/MealScanner.tsx</code></div>
+            <li class="cs-step" data-nodes="spa sw" data-edges="spa>sw" data-caption="The React app is a PWA: a service worker caches the shell, so it opens with no network.">
+              <h3>Open and type</h3>
+              <p>The app is a React PWA. A hand-written service worker caches the shell (network-first for pages, cache-first for hashed assets), so it opens offline. While you type, a combobox searches foods on the last word with a 180 ms debounce, and the latest request always wins.</p>
+              <div class="cs-files"><code>frontend/public/sw.js</code><code>src/pages/Log.tsx</code><code>src/lib/autocomplete.ts</code></div>
             </li>
-            <li class="cs-step" data-nodes="api auth" data-edges="api>auth" data-caption="FastAPI applies CORS and rate limits; a JWT dependency resolves the user on protected routes.">
-              <h3>Gate</h3>
-              <p>FastAPI applies a CORS whitelist and rate limits. Protected routes resolve the user from a JWT (bcrypt passwords, 30-minute access and 7-day rotating refresh tokens, revocation on logout). Production refuses to start without a signing secret and turns the API docs off.</p>
-              <div class="cs-files"><code>backend/main.py</code><code>app/auth.py</code></div>
+            <li class="cs-step" data-nodes="spa api parser" data-edges="spa>api api>parser" data-caption="The parser splits the meal, expands combos and reads Hindi and English amounts and household units.">
+              <h3>Parse</h3>
+              <p>A deterministic parser splits on commas and conjunctions (aur, and, plus, then) and on “with” / “ke saath”, unless the whole phrase is a known dish like “poha with curd”. It expands combos (“3 idli sambar” is three idlis and one bowl of sambar) and reads number words (ek, dedh, dhai, aadha), vague amounts (“thoda” = half a serving) and units (katori 150 g, glass 250 g, chammach 15 g).</p>
+              <div class="cs-files"><code>backend/app/nutrition/parser.py</code><code>nutrition/portions.py</code></div>
             </li>
-            <li class="cs-step" data-nodes="api gemini yolo" data-edges="api>gemini api>yolo" data-caption="A meal photo goes to Gemini for a structured macro estimate, or to YOLOv8 for boxes and gram estimates.">
-              <h3>See</h3>
-              <p>The scanner has two modes. The default sends the image to <b>Gemini</b> with a fixed JSON schema (foods, portions, macros, tips). The <b>YOLOv8</b> mode returns boxes with a 0.4 confidence threshold and estimates grams from box area × a per-food density, clamped to 30–500 g.</p>
-              <span class="cs-note">The two modes run separately; YOLO uses generic COCO weights, not a food-trained model (see limits).</span>
-              <div class="cs-files"><code>app/api/ai_coach.py</code><code>app/vision_api.py</code><code>ml_models/yolo_food_detector.py</code></div>
+            <li class="cs-step" data-nodes="parser index catalog" data-edges="parser>index index>catalog" data-caption="A trigram index returns the 30 most similar foods; a hand-tuned scorer picks one or reports it missing.">
+              <h3>Match</h3>
+              <p>A character-trigram index with BM25 weights picks the 30 most similar foods out of about 1,800 names and aliases, and only those are scored: alias, then exact name, then a fuzzy match with penalties for missing words and for foods whose data looks wrong. Each item gets a confidence (high, medium, low, not found); below the threshold it says “not found” instead of guessing.</p>
+              <div class="cs-files"><code>nutrition/index.py</code><code>nutrition/catalog.py</code></div>
             </li>
-            <li class="cs-step" data-nodes="yolo nutrition db" data-edges="yolo>nutrition nutrition>db" data-caption="Detected foods are matched in the food table and scaled per 100 g; targets come from Mifflin-St Jeor × activity × goal.">
-              <h3>Quantify</h3>
-              <p>Detected foods are matched against the <code>food_items</code> table and scaled by grams / 100. Daily targets come from <b>Mifflin-St Jeor</b> BMR × an activity multiplier, split into protein / carbs / fat by goal.</p>
-              <div class="cs-files"><code>app/gender_specific_service.py</code><code>app/calorie_tracker_service.py</code></div>
+            <li class="cs-step" data-nodes="spa outbox" data-edges="spa>outbox" data-caption="A confirmed meal is written to an IndexedDB queue first, with a client-generated id.">
+              <h3>Confirm, offline-first</h3>
+              <p>You check each row and fix the food or the grams. On save, the meal goes into an <b>IndexedDB outbox</b> first, tagged with a <code>crypto.randomUUID()</code>, so it survives a closed tab or a dead connection.</p>
+              <div class="cs-files"><code>src/lib/outbox.ts</code><code>src/lib/sync.ts</code></div>
             </li>
-            <li class="cs-step" data-nodes="db recovery coach" data-edges="recovery>coach db>coach" data-caption="Today's logs give the macro gap; decayed muscle fatigue, sleep and calories give a 0–100 recovery score.">
-              <h3>Assess</h3>
-              <p>The coach reads today's meals, workouts and water to get the <b>macro gap</b>. Muscle fatigue decays exponentially since each session; with sleep and calorie balance it forms a <b>recovery score</b> from 0 to 100. In FemmeCare mode it also works out the cycle phase.</p>
-              <div class="cs-files"><code>app/recovery_engine.py</code><code>app/unified_coach_service.py</code></div>
+            <li class="cs-step" data-nodes="outbox api idem db" data-edges="outbox>api api>idem idem>db" data-caption="The server keeps (user, client_id) unique, so a retried meal is logged exactly once.">
+              <h3>Deliver exactly once</h3>
+              <p>The outbox flushes on sign-in, when the browser comes back online, and on a backoff with full jitter (2 s doubling to 5 minutes). The server keeps <code>(user, client_id)</code> unique: the first POST returns 201, a repeat returns the stored entries with 200, and a concurrent duplicate is caught by the constraint. Nutrients are always recomputed on the server from the catalog.</p>
+              <div class="cs-files"><code>backend/app/routers/log.py</code><code>app/models.py</code></div>
             </li>
-            <li class="cs-step" data-nodes="coach ranker" data-edges="coach>ranker" data-caption="A weighted ranker scores exercises (gated by muscle recovery) and foods; a 6-day split and overload rules pick today's session.">
-              <h3>Decide</h3>
-              <p>A 6-day planner picks a push/pull/legs or upper/lower split. A weighted <b>ranker</b> scores exercises, skipping muscles that haven't recovered, and scores foods against the remaining macros. Progressive-overload rules set today's weights and reps.</p>
-              <div class="cs-files"><code>app/hybrid_ranker.py</code><code>app/progressive_overload.py</code></div>
+            <li class="cs-step" data-nodes="db coach" data-edges="db>coach" data-caption="Each Monday the coach combines the formula's prior with what 28 days of logs and weigh-ins imply.">
+              <h3>Estimate what you burn</h3>
+              <p>Each Monday the coach reads the last 28 days. The weigh-in slope and the mean intake on <em>logged</em> days give a data estimate of burn; the formula gives a prior. The two are combined by inverse variance, so the data takes over as it becomes reliable.</p>
+              <div class="cs-files"><code>app/coach/expenditure.py</code><code>coach/profile.py</code><code>coach/trend.py</code></div>
             </li>
-            <li class="cs-step" data-nodes="ranker llm spa" data-edges="ranker>llm" data-caption="The LLM chain writes two sentences about the decisions; with no keys, fixed text is used instead.">
-              <h3>Explain</h3>
-              <p>The decisions go to a chain of models, Groq → Gemini → OpenRouter → fixed text, with a prompt asking for exactly two sentences and <b>no new numbers or routines</b>. The result is cached per user and day. With no API keys at all, the app still works.</p>
-              <div class="cs-files"><code>app/ai_multi_provider.py</code></div>
+            <li class="cs-step" data-nodes="coach targets" data-edges="coach>targets" data-caption="Safety rules turn the burn estimate into a target, stored once a week with plain-English reasons.">
+              <h3>Set the target, and explain it</h3>
+              <p>Safety rules turn the estimate into a weekly target and macros. The target and its explanation lines are stored once per user per Monday-start week, so the number doesn't move during the week.</p>
+              <div class="cs-files"><code>app/coach/targets.py</code><code>services/coach_service.py</code></div>
             </li>
-            <li class="cs-step" data-nodes="nutrition db spa" data-edges="nutrition>db" data-caption="Meals, workouts and progress are stored through SQLAlchemy (SQLite locally, Postgres on Neon) and read back by the dashboard.">
-              <h3>Remember</h3>
-              <p>Meals, workouts, daily progress and body records are written through SQLAlchemy to SQLite locally or Postgres (Neon) in production, with Alembic migrations. Menstrual-cycle fields are encrypted at rest with Fernet.</p>
-              <div class="cs-files"><code>app/models.py</code><code>app/database.py</code><code>app/security_encryption.py</code></div>
+            <li class="cs-step" data-nodes="sim coach" data-edges="sim>coach" data-caption="A simulator with hidden physiology tests every coach change before it ships.">
+              <h3>Prove it before shipping</h3>
+              <p>A closed-loop simulator generates users with a hidden true metabolism, water-weight noise, 0–30% under-reporting and missed days. Coach variants are compared on the same seeds with paired statistics, and the final candidate was held to a ship rule written down before the held-out run.</p>
+              <div class="cs-files"><code>app/coach/simulate.py</code><code>eval/run_coach_eval.py</code></div>
             </li>
           </ol>
 
@@ -146,22 +191,23 @@
         <script type="application/json" id="arch-spec">
         {"cols":12,"rows":9,
          "nodes":[
-          {"id":"spa","label":"React app","sub":"30 views","x":1.8,"y":1},
-          {"id":"api","label":"FastAPI","sub":"CORS · limits","x":6,"y":1},
-          {"id":"auth","label":"Auth","sub":"JWT · bcrypt","x":10.2,"y":1},
-          {"id":"gemini","label":"Gemini","sub":"photo → JSON","x":1.8,"y":3.4,"kind":"ai"},
-          {"id":"yolo","label":"YOLOv8n","sub":"boxes → grams","x":6,"y":3.4,"kind":"ai"},
-          {"id":"nutrition","label":"Nutrition maths","sub":"per 100 g · BMR","x":10.2,"y":3.4},
-          {"id":"recovery","label":"Recovery","sub":"fatigue decay","x":1.8,"y":5.6},
-          {"id":"coach","label":"Daily coach","sub":"macro gap · phase","x":6,"y":5.6},
-          {"id":"db","label":"SQL database","sub":"SQLite / Postgres","x":10.2,"y":5.6,"kind":"store"},
-          {"id":"ranker","label":"Ranker","sub":"exercises · foods","x":6,"y":7.9},
-          {"id":"llm","label":"LLM chain","sub":"2-sentence summary","x":10.2,"y":7.9,"kind":"ai"}
+          {"id":"sw","label":"Service worker","sub":"offline shell","x":1.8,"y":1},
+          {"id":"spa","label":"React PWA","sub":"Today · Log · Coach","x":6,"y":1},
+          {"id":"outbox","label":"Outbox","sub":"IndexedDB queue","x":10.2,"y":1,"kind":"store"},
+          {"id":"parser","label":"Hinglish parser","sub":"split · amounts · units","x":1.8,"y":3.4},
+          {"id":"api","label":"FastAPI","sub":"JWT · rate limits","x":6,"y":3.4},
+          {"id":"idem","label":"Idempotent log","sub":"(user, client_id)","x":10.2,"y":3.4},
+          {"id":"index","label":"Trigram index","sub":"BM25 → top 30","x":1.8,"y":5.6},
+          {"id":"coach","label":"Burn estimate","sub":"prior + 28-day data","x":6,"y":5.6},
+          {"id":"db","label":"SQLite / Postgres","sub":"7 tables · Alembic","x":10.2,"y":5.6,"kind":"store"},
+          {"id":"catalog","label":"Food catalog","sub":"INDB + USDA · flags","x":1.8,"y":7.9,"kind":"store"},
+          {"id":"targets","label":"Weekly target","sub":"caps · floor · macros","x":6,"y":7.9},
+          {"id":"sim","label":"Simulator","sub":"evaluation only","x":10.2,"y":7.9}
          ],
          "edges":[
-          {"from":"spa","to":"api"},{"from":"api","to":"auth"},{"from":"api","to":"gemini"},{"from":"api","to":"yolo"},
-          {"from":"yolo","to":"nutrition"},{"from":"nutrition","to":"db"},{"from":"recovery","to":"coach"},
-          {"from":"db","to":"coach"},{"from":"coach","to":"ranker"},{"from":"ranker","to":"llm"}
+          {"from":"spa","to":"sw"},{"from":"spa","to":"api"},{"from":"api","to":"parser"},{"from":"parser","to":"index"},
+          {"from":"index","to":"catalog"},{"from":"spa","to":"outbox"},{"from":"outbox","to":"api"},{"from":"api","to":"idem"},
+          {"from":"idem","to":"db"},{"from":"db","to":"coach"},{"from":"coach","to":"targets"},{"from":"sim","to":"coach","dashed":true}
          ]}
         </script>
       </div>
@@ -170,48 +216,82 @@
     <section class="cs-section" id="hood">
       <div class="wrap">
         <p class="cs-label">Under the hood</p>
-        <h2 class="rv">The rules that make the decisions.</h2>
+        <h2 class="rv">The parts that do the real work.</h2>
         <div class="cs-cards">
           <article class="cs-card rv">
-            <p class="cs-kicker">Energy targets · gender_specific_service.py</p>
-            <h3>Mifflin-St Jeor → TDEE → macros</h3>
-<div class="cs-formula">BMR  = 10·kg + 6.25·cm − 5·age + (5 men · −161 women)
-TDEE = BMR × <span class="a">1.2 … 1.9</span>  by activity level
-
-weight loss   40/30/30 P/C/F  · −20%
-muscle gain   30/40/30        · +15%
-maintenance   25/45/30</div>
-            <p>Grams come from 4 / 4 / 9 kcal per gram. FemmeCare adds 300 kcal in pregnancy and removes 100 in menopause.</p>
+            <p class="cs-kicker">Search · nutrition/index.py</p>
+            <h3>A trigram index with BM25 weights</h3>
+            <p>Every food name and alias is split into padded character trigrams, so “roti” and “rotis” share most of their keys and a misspelling still lands close:</p>
+<div class="cs-formula">"  roti " → ␣␣r ␣ro rot oti ti␣
+weight(t, d) = BM25(k1 = <span class="a">1.2</span>, b = <span class="a">0.75</span>)   precomputed
+score(q, d) = Σ weights over the query's trigrams
+top 30 → hand-tuned scorer → found / not found</div>
+            <p>Lookups are just sums over posting lists. In typeahead mode the end of the last word is left open, so a half-typed word still finds its food.</p>
           </article>
           <article class="cs-card rv">
-            <p class="cs-kicker">Recovery · recovery_engine.py</p>
-            <h3>Fatigue that wears off</h3>
-            <p>Each trained muscle's fatigue decays with time since the session, roughly halving every 48 hours:</p>
-<div class="cs-formula">fatigue(h) = f₀ · e^(<span class="a">−0.0144·h</span>)
-
-recovery = 0.3·sleep + 0.2·calorie balance
-         + 0.5·mean muscle recovery
-&lt; 50 → deload day; muscle &lt; 50 → skip it</div>
+            <p class="cs-kicker">Coach · coach/expenditure.py</p>
+            <h3>Burn from your own data, with honest error bars</h3>
+<div class="cs-formula">burn_data  = mean intake − slope(weigh-ins) × <span class="a">7,700</span> kcal/kg
+prior      = Mifflin-St Jeor × activity   (sd ≈ 12%)
+estimate   = inverse-variance blend of prior and data
+SE inflated by √((1+r)/(1−r))   r = lag-1 autocorrelation</div>
+            <p>Needs ≥ 4 weigh-ins over ≥ 10 days and ≥ 7 logged days. Unlogged days are left out, not counted as zero. Because intake and burn are both measured in <em>logged</em> calories, steady under-reporting cancels out of the target.</p>
           </article>
           <article class="cs-card rv">
-            <p class="cs-kicker">Ranking · hybrid_ranker.py</p>
-            <h3>A transparent weighted score</h3>
-            <p>Every candidate exercise is scored from named signals, so a recommendation can always be explained:</p>
-<div class="cs-formula">goal match       3.0
-recovery clear   2.5   (−1.5 if muscle gated)
-difficulty fit   2.0
-cycle phase fit  2.0
-calorie efficiency 0.5</div>
+            <p class="cs-kicker">Safety · coach/targets.py</p>
+            <h3>Rules between the estimate and the target</h3>
+<div class="cs-formula">target = burn − goal rate × 7,700 / 7
+loss ≤ <span class="a">1%</span> of body weight/week · gain ≤ 0.5%
+deficit ≤ 25%, never below 1,200 (F) / 1,500 (M)
+weekly change ≤ <span class="a">±150</span> kcal
+protein 1.6 g/kg (≤ 35% kcal) · fat 25% · carbs rest</div>
           </article>
           <article class="cs-card rv">
-            <p class="cs-kicker">Progression · progressive_overload.py</p>
-            <h3>Double progression, with a plateau check</h3>
-<div class="cs-formula">every set hits 12 reps → <span class="a">+2.5 kg</span>, reset to 8 reps
-otherwise            → +1 rep on the first unfinished set
-volume ≤ +1% for 3 sessions → plateau → weight −10%</div>
-            <p>A 1RM mode estimates strength with the Epley formula and targets +2.5%.</p>
+            <p class="cs-kicker">Sync · lib/outbox.ts</p>
+            <h3>Retry rules for the offline queue</h3>
+<div class="cs-formula">0, 408, 429, 5xx → retry, wait = random() × min(5 min, 2 s × 2ⁿ)
+401            → keep, resend after the same user signs in
+other 4xx      → drop and show the error
+user changed   → abort the flush</div>
+            <p>Concurrent flushes share one run, and a meal is only ever sent with the token of the person who logged it.</p>
+          </article>
+          <article class="cs-card rv">
+            <p class="cs-kicker">Data quality · nutrition_data/build_food_db.py</p>
+            <h3>Flag bad source data, don't edit it</h3>
+            <p>286 of the 1,014 INDB recipes fail a sanity check: more than 450 kcal per 100 g with over 55% from fat (frying oil counted in full), calories more than 15% off 4/4/9 × macros, or a serving outside 5–700 g. Those foods get a −6 match penalty and a warning in the UI; the values themselves are never changed.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="results">
+      <div class="wrap">
+        <p class="cs-label">Results</p>
+        <h2 class="rv">Measured on data it wasn't tuned on.</h2>
+        <p class="cs-lead rv">Three evaluations, each with its split fixed before tuning. The parser numbers come from human-written meals; the coach numbers come from simulation, and are labelled that way.</p>
+        <div class="cs-stats">
+          <div class="cs-stat rv"><strong>94%</strong><span>foods matched on held-out meals</span><small>46 of 49 items in 40 test meals (95% CI 83–98%). 98% of items split correctly; all 3 foods missing from the database were reported as not found.</small></div>
+          <div class="cs-stat rv"><strong>6.4×</strong><span>faster meal matching (p50)</span><small>40.7 → 6.4 ms with the trigram index. The right food is among the 30 candidates for 46/46 dev items and 164/164 synthetic queries.</small></div>
+          <div class="cs-stat rv"><strong>0.444 → 0.205</strong><span>kg/week miss vs goal (simulation)</span><small>Static formula vs the adaptive coach on 500 fresh simulated users over 12 weeks; the coach was closer for 86.6% of them (difference 95% CI −0.259 to −0.218).</small></div>
+          <div class="cs-stat rv"><strong>2 not shipped</strong><span>models that lost on held-out data</span><small>A learned ranker (95.4% vs 83.5% on synthetic queries, but worse on human meals) and a Kalman-filter coach that failed its pre-registered ship rule.</small></div>
+        </div>
+        <div class="cs-charts is-even">
+          <figure class="cs-shot-fig cs-chart rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/smarty/coach-eval-1600.webp" aria-label="Enlarge: Bar chart of coach policies' average miss versus goal rate">
+              <img src="../assets/images/cases/smarty/coach-eval-800.webp" srcset="../assets/images/cases/smarty/coach-eval-800.webp 800w, ../assets/images/cases/smarty/coach-eval-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 560px" width="800" height="500" alt="Bar chart of coach policies' average miss versus goal rate" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Evaluation chart · simulation</span>Recomputing the formula weekly doesn't help (0.473); learning burn from the user's data more than halves the miss. The 42-day window did better here but wasn't adopted: switching on held-out results would be tuning on the test set.</figcaption>
+          </figure>
+          <figure class="cs-shot-fig cs-chart rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/smarty/search-bench-1600.webp" aria-label="Enlarge: Bar chart of search latency before and after the trigram index">
+              <img src="../assets/images/cases/smarty/search-bench-800.webp" srcset="../assets/images/cases/smarty/search-bench-800.webp 800w, ../assets/images/cases/smarty/search-bench-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 560px" width="800" height="500" alt="Bar chart of search latency before and after the trigram index" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Benchmark chart</span>The same scorer, with and without the index in front of it. The found / not-found decision was identical on 250 of 250 queries, so the speed-up costs no accuracy.</figcaption>
+          </figure>
+        </div>
+        <p class="cs-source">Sources: <code>backend/eval/results/</code> (parser_eval, search_bench, ranker_training, coach_eval), each with the command that reproduces it. The coach has not been tested on real people.</p>
       </div>
     </section>
 
@@ -220,10 +300,10 @@ volume ≤ +1% for 3 sessions → plateau → weight −10%</div>
         <p class="cs-label">Decisions</p>
         <h2 class="rv">Trade-offs I chose on purpose.</h2>
         <div class="cs-decisions rv">
-          <div class="cs-decision"><h3>Rules decide, the model narrates</h3><p><b>Why</b>Targets and sessions have to add up. The coach prompt forbids new numbers; the meal-plan prompt may only use foods the ranker shortlisted.</p><p><b>Cost</b>Plans are less flexible than a free-form coach.</p></div>
-          <div class="cs-decision"><h3>Works with zero API keys</h3><p><b>Why</b>Every AI call has a deterministic fallback, so the app runs on free tiers or offline.</p><p><b>Cost</b>Fallbacks aren't labelled yet, so mock output can look like a real answer.</p></div>
-          <div class="cs-decision"><h3>Scores, not a black box</h3><p><b>Why</b>A weighted ranker with named factors makes every pick explainable and easy to tune.</p><p><b>Cost</b>Weights are hand-set rather than learned from outcomes.</p></div>
-          <div class="cs-decision"><h3>Sensitive data encrypted at rest</h3><p><b>Why</b>Cycle and pregnancy data is health data, so those columns are encrypted with Fernet.</p><p><b>Cost</b>Those fields can't be queried or aggregated in SQL.</p></div>
+          <div class="cs-decision"><h3>No language model in the request path</h3><p><b>Why</b>A rule-based parser is fast, free and reproducible, and every number it gives can be traced to a rule and a food row.</p><p><b>Cost</b>Phrasing it has no rule for falls through to “not found”; it doesn't improvise.</p></div>
+          <div class="cs-decision"><h3>An upgrade ships only if it wins on held-out data</h3><p><b>Why</b>The learned ranker and the Kalman filter both looked better in development. Neither beat the shipped version on data it hadn't seen, so neither shipped.</p><p><b>Cost</b>Some promising work sits unused until there's better data to judge it on.</p></div>
+          <div class="cs-decision"><h3>The client owns the idempotency key</h3><p><b>Why</b>A meal logged on a train has to arrive once, however many times the request is retried.</p><p><b>Cost</b>An IndexedDB queue, a backoff scheduler and per-user flush rules on the client.</p></div>
+          <div class="cs-decision"><h3>Weekly targets, smoothed</h3><p><b>Why</b>Daily weight is mostly water. Recomputing once a week and limiting each change to ±150 kcal keeps the target from chasing noise.</p><p><b>Cost</b>It reacts slowly when someone's burn really changes.</p></div>
         </div>
       </div>
     </section>
@@ -231,13 +311,12 @@ volume ≤ +1% for 3 sessions → plateau → weight −10%</div>
     <section class="cs-section" id="limits">
       <div class="wrap">
         <p class="cs-label">Honest limits</p>
-        <h2 class="rv">What I'd fix next.</h2>
+        <h2 class="rv">What it doesn't do yet.</h2>
         <div class="cs-limits">
-          <div class="cs-limit rv"><h3>The YOLO path isn't a food model</h3><p>No food-trained weights exist, so it runs generic COCO weights, and its class labels are mapped onto a food list incorrectly. The Gemini path is the one that gives usable estimates.</p><span class="next">fine-tune on a real food-detection dataset; use the model's own labels</span></div>
-          <div class="cs-limit rv"><h3>YOLO and Gemini aren't combined</h3><p>A "hybrid" endpoint exists, but the detections aren't passed to Gemini and the UI doesn't call it.</p><span class="next">feed boxes + crops to Gemini as grounding</span></div>
-          <div class="cs-limit rv"><h3>Silent fallbacks</h3><p>When parsing fails or a key is missing, a fixed sample meal is returned without saying so.</p><span class="next">mark fallback responses and show it in the UI</span></div>
-          <div class="cs-limit rv"><h3>Adaptivity is rule-based</h3><p>Adaptation comes from recovery, cycle phase, macro gap and plateau rules. A bandit-based recommender was scaffolded but isn't wired in, and the small ML models were trained on synthetic data.</p><span class="next">learn ranker weights from real adherence data</span></div>
-          <div class="cs-limit rv"><h3>Some screens are ahead of the backend</h3><p>A few frontend calls target routes that don't exist, and the live voice coach is disabled.</p><span class="next">contract tests between the client and the API</span></div>
+          <div class="cs-limit rv"><h3>The coach is only tested in simulation</h3><p>The simulator's assumptions were chosen by me, not fitted to real users. Real people tend to skip logging on high-intake days, which biases any log-based estimate low.</p><span class="next">a small real-user study with weigh-in data</span></div>
+          <div class="cs-limit rv"><h3>The parser test set is one person's writing</h3><p>80 meals, written by me, with 49 test items: too few to show any matcher is better (it can only detect a gain of about 17 points). A protocol for collecting blind-labelled meals from other writers, split by author, is written and the labelling page is built.</p><span class="next">collect ≥ 400 test items from other writers</span></div>
+          <div class="cs-limit rv"><h3>Error bars are slightly over-confident</h3><p>About 63% of true burn values fall within ±1 sd of the estimate (ideal 68%) and 92% within ±2 sd (ideal 95%).</p><span class="next">recalibrate the variance model</span></div>
+          <div class="cs-limit rv"><h3>Source data and portions</h3><p>INDB over-counts frying oil and has gaps (biryani, momos), and a katori can hold 100–250 ml. The calorie floor also binds for about half of simulated users, so fast-loss goals progress slower than asked, by design.</p><span class="next">custom foods and per-user portion sizes</span></div>
         </div>
       </div>
     </section>
@@ -245,10 +324,10 @@ volume ≤ +1% for 3 sessions → plateau → weight −10%</div>
     <section class="cs-section" id="quality">
       <div class="wrap">
         <p class="cs-label">Quality</p>
-        <h2 class="rv">How it's tested.</h2>
+        <h2 class="rv">How it's kept honest.</h2>
         <div class="cs-quality">
-          <div class="cs-callout rv"><h3>216 automated tests</h3><ul><li>182 backend tests across 39 files: FastAPI TestClient on in-memory SQLite with dependency overrides</li><li>34 frontend tests across 14 files (Vitest + Testing Library)</li></ul></div>
-          <div class="cs-callout rv"><h3>CI pipeline</h3><ul><li>pytest on Python 3.10 and 3.11 with a coverage floor, then a Vite build and Docker builds</li><li>Lint, type-check and frontend tests run but don't yet block a merge, which is the next thing to tighten</li></ul></div>
+          <div class="cs-callout rv"><h3>181 automated tests</h3><ul><li>129 backend test functions across 13 files: parser, search index, coach maths, simulator, API, migrations</li><li>52 frontend Vitest cases across 10 files: outbox retry rules, meal drafts, typeahead, recents, dates</li><li>A test fails if the models drift from the Alembic migrations</li></ul></div>
+          <div class="cs-callout rv"><h3>CI where everything blocks</h3><ul><li>Python 3.12: <code>ruff check</code>, <code>ruff format --check</code>, pytest</li><li>Node 22: Vitest, then a type-checked production build</li><li>Every evaluation is a script that regenerates its own report, seeded wherever it's random</li></ul></div>
         </div>
       </div>
     </section>
@@ -257,15 +336,15 @@ volume ≤ +1% for 3 sessions → plateau → weight −10%</div>
       <div class="wrap">
         <p class="cs-label">Build journey</p>
         <h2 class="rv">How it got here.</h2>
-        <p class="cs-jintro rv">Fitness_Smarty is the earliest project on this site. It's where I learned that the hard part of an ML feature is what happens when the model or its library isn't there.</p>
-        <dl class="cs-jstats rv"><div><dt>Commits</dt><dd>51</dd></div><div><dt>Timeline</dt><dd>Feb – Sep 2026</dd></div><div><dt>Duration</dt><dd>7 months</dd></div></dl>
+        <p class="cs-jintro rv">This is the earliest project on the site, and the only one I threw away and rebuilt. Version 1 tried to be a whole fitness platform. Version 2 does two things, and measures both.</p>
+        <dl class="cs-jstats rv"><div><dt>Commits</dt><dd>57</dd></div><div><dt>Timeline</dt><dd>Feb – Dec 2026</dd></div><div><dt>Rebuild</dt><dd>−95,897 lines</dd></div></dl>
         <ol class="cs-jlist">
-          <li class="cs-jentry rv"><time>Feb 2026</time><div><h3>From broken imports to deployable</h3><p>The first commits fixed database imports and schema relationships. By the end of the month it had Docker with health checks, environment-based config, and a multi-page app with a food scanner and a progress tracker.</p></div></li>
-          <li class="cs-jentry rv"><time>Mar 2026</time><div><h3>Rules for training and nutrition</h3><p>Goal-based exercise and nutrition endpoints, a six-day workout planner, macro calculations, and schemas for women's training and the menstrual cycle. I also removed the separate AI chat route.</p></div></li>
-          <li class="cs-jentry rv"><time>Jul – Aug 2026</time><div><h3>Getting CI to trust it</h3><p>I cleaned up the repo, made the tests run in CI, and fixed PEP 8 issues. Then came a run of CI fixes: dependency paths, the right Python interpreter, and mocks so tests didn't need a training database.</p><p class="cs-jlesson"><b>What I took from it</b>Tests that only pass on my machine don't count.</p></div></li>
-          <li class="cs-jentry rv"><time>Sep 2026</time><div><h3>Making forecasting fail gracefully</h3><p>A 3D UI redesign and a seeded Neon Postgres database. Then six commits over two days made the Prophet trend forecast survive anything: a failed import, missing pandas, flat data with zero variance, and different Pydantic versions.</p><p class="cs-jlesson"><b>What I took from it</b>If the ML part is optional, the product has to work without it. That's why rules decide here and the model only narrates.</p></div></li>
+          <li class="cs-jentry rv"><time>Feb – Mar 2026</time><div><h3>Version 1: a platform</h3><p>Workouts, meals, sleep, hydration, a women's health mode, meal-photo scanning with Gemini and YOLOv8, a six-day training planner and an LLM that narrated the plan. By the end it had 56 tables and about 300 endpoints.</p></div></li>
+          <li class="cs-jentry rv"><time>Jul – Sep 2026</time><div><h3>Getting it to run anywhere</h3><p>CI fixes, mocks so tests didn't need a training database, then six commits over two days making a forecasting library fail gracefully when it, pandas or the data wasn't there.</p><p class="cs-jlesson"><b>What I took from it</b>If the ML part is optional, the product has to work without it.</p></div></li>
+          <li class="cs-jentry rv"><time>14 Dec 2026</time><div><h3>Starting over, narrower</h3><p>Version 1 was archived on its own branch and replaced: 476 files changed, about 96,000 lines removed. The new scope is Indian meals typed in Hinglish, and a target learned from the user's own data. Each part came with an evaluation set fixed before tuning.</p></div></li>
+          <li class="cs-jentry rv"><time>15 Dec 2026</time><div><h3>Offline logging, faster search, real data next</h3><p>The trigram index (6.4× faster, same answers), the offline outbox and service worker, a learned ranker that was evaluated and not shipped, and a written protocol plus labelling page for collecting meals from other people.</p><p class="cs-jlesson"><b>What I took from it</b>The features I'm proudest of here are the two I didn't ship, because I could show why.</p></div></li>
         </ol>
-        <p class="cs-jsource rv">Dates and milestones come from the project's commit history on GitHub.</p>
+        <p class="cs-jsource rv">Dates and milestones come from the project's commit history. Version 1 is kept on the <code>archive/v1</code> branch.</p>
       </div>
     </section>
 
@@ -276,7 +355,7 @@ volume ≤ +1% for 3 sessions → plateau → weight −10%</div>
       </div>
     </section>
   </main>
-  <footer class="cs-foot"><div class="wrap">Every number on this page comes from the repository's code and tests. <a href="../index.html#projects">Back to all projects</a></div></footer>
+  <footer class="cs-foot"><div class="wrap">Every number on this page comes from the repository's code, tests and evaluation reports. <a href="../index.html#projects">Back to all projects</a></div></footer>
   <script src="case.js"></script>
 </body>
 </html>

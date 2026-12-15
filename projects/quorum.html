@@ -26,6 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="case.css">
+  <script src="../assets/js/analytics.js" defer></script>
 </head>
 <body style="--accent:#8b8cf8">
   <div class="cs-progress" aria-hidden="true"></div>
@@ -63,14 +64,14 @@
       <div class="wrap">
         <p class="cs-label">See it running</p>
         <h2 class="rv">The same invoice, honest and tampered.</h2>
-        <p class="cs-lead rv">Screens from the app. The first two show one invoice before and after its total was changed by $45.</p>
+        <p class="cs-lead rv">Screens from the app. The first two show a clean invoice and a copy with the same line items whose printed total is $45 too high.</p>
         <div class="cs-shots">
           <figure class="cs-shot-fig is-feature rv">
             <button class="cs-shot" type="button" data-full="../assets/images/cases/quorum/review-tampered-1600.webp" aria-label="Enlarge: Quorum review screen flagging a tampered invoice total">
               <img src="../assets/images/cases/quorum/review-tampered-800.webp" srcset="../assets/images/cases/quorum/review-tampered-800.webp 800w, ../assets/images/cases/quorum/review-tampered-1600.webp 1600w" sizes="(max-width: 1240px) 94vw, 1180px" width="800" height="500" alt="Quorum review screen flagging a tampered invoice total" loading="lazy" decoding="async">
               <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
             </button>
-            <figcaption><span class="cs-shot-tag">Review screen</span>A tampered invoice. Subtotal and tax are each confirmed on the page, so the total is the figure that’s wrong: Quorum computes $1,116.72 against the printed $1,161.72 and holds the document for a person, with the failing value boxed.</figcaption>
+            <figcaption><span class="cs-shot-tag">Review screen</span>A tampered invoice. The line items add up to the subtotal and the tax is exactly 8% of it, so those two are confirmed independently and the total is the figure that’s wrong: Quorum computes $1,116.72 against the printed $1,161.72 and holds the document for a person, with the failing value boxed.</figcaption>
           </figure>
           <figure class="cs-shot-fig rv">
             <button class="cs-shot" type="button" data-full="../assets/images/cases/quorum/document-verified-1600.webp" aria-label="Enlarge: Quorum document view showing a verified invoice">
@@ -128,26 +129,26 @@
           <ol class="cs-steps">
             <li class="cs-step" data-nodes="ui api db" data-edges="ui>api api>db" data-caption="Validated, de-duplicated and committed with an audit entry and an outbox event in one transaction.">
               <h3>Upload</h3>
-              <p>The API checks the extension <em>and</em> the file's magic bytes, then hashes content + type + size to catch duplicates inside the tenant. The document row, the file bytes, an audit entry and an outbox event are committed together, so an upload can't half-exist.</p>
+              <p>The API checks the extension <em>and</em> the file's magic bytes, then hashes content + type + size to catch duplicates inside the tenant. The document row and its file bytes commit together, so a document never exists without its file; the audit entry and an outbox event commit right after.</p>
               <p>File bytes live in Postgres on purpose: the free host's disk is wiped on every deploy.</p>
               <div class="cs-files"><code>routes/documents.py</code><code>services/storage.py</code></div>
             </li>
-            <li class="cs-step" data-nodes="api q w db" data-edges="api>q q>w" data-caption="RabbitMQ when a broker exists; an in-process worker thread when it doesn't. The outbox re-sends anything still pending after 30 s.">
+            <li class="cs-step" data-nodes="api q w db" data-edges="api>q q>w" data-caption="RabbitMQ when a broker exists; an in-process worker thread when it doesn't. With a broker, an outbox relay re-sends anything still pending after 30 s.">
               <h3>Hand-off</h3>
               <p>The upload event goes to a durable RabbitMQ queue with a dead-letter queue and up to 3 retries (backoff min(2ⁿ, 60) s). Without a broker, the same <code>process_document</code> function runs in a background thread, which is what the free-tier deployment uses.</p>
-              <p>A transactional outbox relay re-publishes events still pending after 30 s, so a crash between "saved" and "queued" doesn't lose the job.</p>
+              <p>With a broker, a transactional outbox relay re-publishes events still pending after 30 s, so a crash between "saved" and "queued" doesn't lose the job. Failed jobs retry 3 times with backoff, then land in a dead-letter queue. The free deployment has no broker, so it runs the thread and switches the relay off.</p>
               <div class="cs-files"><code>services/queue.py</code><code>services/outbox_relay.py</code><code>worker.py</code></div>
             </li>
             <li class="cs-step" data-nodes="w txt" data-edges="w>txt" data-caption="PDFium's text layer is rebuilt in visual reading order; Tesseract OCR is the fallback for scans.">
               <h3>Read the page</h3>
-              <p>The worker rebuilds the PDF's text layer in <em>visual</em> reading order (columns and table rows stay together), falls back to Tesseract for scans, and then pypdf/pdfplumber. At most 4 documents OCR at once, behind a semaphore.</p>
+              <p>The worker rebuilds the PDF's text layer in <em>visual</em> reading order (columns and table rows stay together), falls back to Tesseract for scans, and then pypdf. With Redis, a distributed semaphore lets at most 4 documents OCR at once. The document is then classified, by filename keywords first and a local Naive Bayes model second.</p>
               <p>PDFium isn't thread-safe, so every call goes through one global lock.</p>
               <div class="cs-files"><code>services/layout_text.py</code><code>services/ocr.py</code><code>pdfium_lock.py</code></div>
             </li>
             <li class="cs-step" data-nodes="w ag llm" data-edges="w>ag ag>llm" data-caption="A rule-based extractor proposes fields; critic, auditor and compliance score them in parallel; reconciler, memory and summary follow.">
               <h3>Seven agents</h3>
               <p>The <b>Extractor</b> is rule-based and layout-aware. Then <b>Critic</b> (is this value plausible and present in the text?), <b>Auditor</b> (does the arithmetic hold?) and <b>Compliance</b> run concurrently with 15 s timeouts. <b>Reconciler</b>, <b>Memory</b> (how does this compare with the vendor's past invoices?) and <b>Summary</b> follow.</p>
-              <p>Each agent has a deterministic version. A model is called only when a provider is configured, through a Gemini → Groq → Ollama chain with per-provider cooldowns.</p>
+              <p>Each agent has a deterministic version, and the extractor is always rule-based. The critic, compliance, reconciler and summary agents call a model only when Gemini is configured; a call then falls back Gemini → Groq → Ollama, with per-provider cooldowns. An agent that times out counts as 0.70 with a penalty rather than zero.</p>
               <div class="cs-files"><code>agents/consensus.py</code><code>agents/auditor.py</code><code>services/llm.py</code></div>
             </li>
             <li class="cs-step" data-nodes="ag ver" data-edges="ag>ver" data-caption="Exact-decimal constraint checks, calibrated per-field confidence, and a SHA-256 Merkle root over the extracted fields.">
@@ -170,8 +171,8 @@
             </li>
             <li class="cs-step" data-nodes="rv ui api vs llm" data-edges="rv>ui ui>api api>vs api>llm" data-caption="Reviewers confirm boxed fields under a lock. Search fuses full-text and vector ranks; Ask answers with checked citations.">
               <h3>Review, search and ask</h3>
-              <p>Reviewers see each field boxed on the page image and confirm or correct it (keyboard: j / k / Enter / e) under a 15-minute lock. Approval then moves through operator → manager → finance stages.</p>
-              <p><b>Search</b> fuses Postgres full-text and ChromaDB vector results with reciprocal rank fusion. <b>Ask</b> sends the selected documents' text to the model and keeps a citation only if the quote really appears in the document.</p>
+              <p>Reviewers see each field boxed on the page image and confirm or correct it (keyboard: j / k / Enter / e) under a 15-minute lock. Submitting saves the corrections, the new status and the audit entry in one commit. (An operator → manager → finance approval chain exists in the API, but the interface doesn't use it yet.)</p>
+              <p><b>Search</b> fuses Postgres full-text and ChromaDB vector results with reciprocal rank fusion. <b>Ask</b> sends the selected documents' text to the model and checks every citation: a quote that isn't really in the document is kept but marked "check it", and a citation to a document outside the question is dropped.</p>
               <div class="cs-files"><code>routes/review.py</code><code>routes/search.py</code><code>routes/rag.py</code></div>
             </li>
           </ol>
@@ -258,10 +259,10 @@ deviation ≥ 100%  → <span class="a">CRITICAL</span>  (−0.15, blocks auto-a
           <article class="cs-card rv">
             <p class="cs-kicker">Search · routes/search.py</p>
             <h3>Hybrid search with rank fusion</h3>
-            <p>Documents are chunked by sentence (600 words, 150 overlap). A query is expanded with synonyms, then three rankers run: Postgres <code>ts_rank_cd</code> full-text, crawled pages, and ChromaDB vectors (n = 20).</p>
+            <p>Documents are chunked by sentence (600 words, 150 overlap). Queries can optionally be expanded with synonyms (the API supports it; the search page doesn't turn it on). Three rankers run: Postgres <code>ts_rank_cd</code> full-text, crawled pages, and ChromaDB vectors (n = 20).</p>
 <div class="cs-formula">RRF(d) = Σ 1 / (<span class="a">60</span> + rank_i(d))
 vector-only hits need similarity ≥ 0.6</div>
-            <p>Ask keeps a citation only if the quote appears in the document verbatim or ≥ 60% of its 3-grams do.</p>
+            <p>Ask marks a citation verified only if the quote appears in the document verbatim or ≥ 60% of its 3-grams do; otherwise the interface labels it "Quote not found word for word, check it".</p>
           </article>
         </div>
       </div>
@@ -271,7 +272,7 @@ vector-only hits need similarity ≥ 0.6</div>
       <div class="wrap">
         <p class="cs-label">Results</p>
         <h2 class="rv">Measured on receipts it had never seen.</h2>
-        <p class="cs-lead rv">ICDAR-2019 SROIE (626 scanned receipts). The split was fixed by file id before any result was seen: 300 for development, 326 for a test set that was run once, after the code was frozen.</p>
+        <p class="cs-lead rv">ICDAR-2019 SROIE (626 scanned receipts). The split was fixed by file id before any result was seen: 300 for development, 326 for a test set. The test set was run once per frozen version, two versions in all, and every change was driven by the dev set or regression tests, never by test errors.</p>
         <div class="cs-stats">
           <div class="cs-stat rv"><strong>90.9%</strong><span>precision of auto-approvals</span><small>10 of 11 auto-approved receipts had all three fields right. Everything else went to a person.</small></div>
           <div class="cs-stat rv"><strong>14.1 → 42.6%</strong><span>all three fields correct</span><small>Before vs after the extraction fixes (date order, total ranking, vendor markers), on the same test set.</small></div>
@@ -305,9 +306,9 @@ vector-only hits need similarity ≥ 0.6</div>
         <div class="cs-decisions rv">
           <div class="cs-decision"><h3>Deterministic first, LLMs optional</h3><p><b>Why</b>Extraction, arithmetic and grounding all work with no API key, so the demo survives quota limits and results are reproducible.</p><p><b>Cost</b>The rule-based extractor only knows the layouts it was written for; anything else lands in review.</p></div>
           <div class="cs-decision"><h3>Exact decimals, never floats</h3><p><b>Why</b>No false alarms from binary rounding, and the auditor can blame a specific cent.</p><p><b>Cost</b>Every amount has to be parsed into <code>Decimal</code> carefully, including locale formats.</p></div>
-          <div class="cs-decision"><h3>Queue with an in-process fallback</h3><p><b>Why</b>The free host has no broker. The same pipeline runs in a thread, and the outbox prevents lost or doubled hand-offs.</p><p><b>Cost</b>In fallback mode only one backend instance is safe to run.</p></div>
+          <div class="cs-decision"><h3>Queue with an in-process fallback</h3><p><b>Why</b>The free host has no broker. The same pipeline runs in a thread; with a broker, the outbox prevents lost or doubled hand-offs.</p><p><b>Cost</b>In fallback mode the relay is off, so a restart mid-job can strand a document, and only one backend instance is safe to run.</p></div>
           <div class="cs-decision"><h3>Verdict and audit in one transaction</h3><p><b>Why</b>A verified result always has its audit trail; search indexing can fail without touching it.</p><p><b>Cost</b>Search can briefly lag behind what's been processed.</p></div>
-          <div class="cs-decision"><h3>Thresholds chosen for ≥ 98% precision</h3><p><b>Why</b>For verification, a wrong auto-approval costs far more than a manual check.</p><p><b>Cost</b>Low coverage: most documents still get a human look.</p></div>
+          <div class="cs-decision"><h3>A strict gate, and field thresholds at ≥ 98% precision</h3><p><b>Why</b>For verification, a wrong auto-approval costs far more than a manual check. The document gate is a hand-set rule (score ≥ 0.85, no flagged field, no critical vendor drift); per-field thresholds, chosen on dev for ≥ 98% precision, decide which fields are shown as accepted. A learned document-level gate was trained but didn't clear its bar, so it isn't used.</p><p><b>Cost</b>Low coverage: 3.4% of test receipts auto-approve, and most documents still get a human look.</p></div>
         </div>
       </div>
     </section>
@@ -330,8 +331,8 @@ vector-only hits need similarity ≥ 0.6</div>
         <p class="cs-label">Quality</p>
         <h2 class="rv">How it's kept honest.</h2>
         <div class="cs-quality">
-          <div class="cs-callout rv"><h3>81 backend tests</h3><ul><li>Security and tenant isolation (17), product flow (15), invoice pipeline (12)</li><li>LLM model selection and fallback (10), guest mode (7), grounding (5), confidence (4)</li><li>Providers are mocked, so tests are deterministic</li></ul></div>
-          <div class="cs-callout rv"><h3>CI on every push</h3><ul><li>ruff, plus an Alembic check that models and migrations haven't drifted</li><li>pytest on SQLite and again on Postgres 16 with migrations applied</li><li>A browser E2E run that requires zero axe WCAG 2.2 AA violations and a 375 px fit</li><li>Docker builds; a daily smoke test against the live app</li></ul></div>
+          <div class="cs-callout rv"><h3>81 backend tests</h3><ul><li>Security and tenant isolation (17), product flow (15), invoice pipeline (12)</li><li>LLM model selection and fallback (10), guest mode (7), grounding (5), confidence (4)</li><li>AI operations (6) and algorithm tests (5); 97 cases once parametrised</li><li>Providers are mocked, so tests are deterministic</li></ul></div>
+          <div class="cs-callout rv"><h3>CI on every push</h3><ul><li>ruff, plus an Alembic check that models and migrations haven't drifted</li><li>pytest on SQLite and again on Postgres 16 with migrations applied</li><li>A browser E2E run that fails on any serious or critical axe WCAG 2.2 AA violation, and on sideways scroll at 375 px</li><li>Frontend lint, type-check and production build</li><li>Docker builds; a daily smoke test against the live app</li></ul></div>
         </div>
       </div>
     </section>
@@ -340,14 +341,14 @@ vector-only hits need similarity ≥ 0.6</div>
       <div class="wrap">
         <p class="cs-label">Build journey</p>
         <h2 class="rv">How it got here.</h2>
-        <p class="cs-jintro rv">Quorum didn't start as an invoice checker. It started as a general "AI document platform" and took five months to narrow down to one question it could answer well.</p>
-        <dl class="cs-jstats rv"><div><dt>Commits</dt><dd>92</dd></div><div><dt>Timeline</dt><dd>Jun – Dec 2026</dd></div><div><dt>Duration</dt><dd>6 months</dd></div></dl>
+        <p class="cs-jintro rv">Quorum didn't start as an invoice checker. It started as a general "AI document platform" and took about five months to narrow down to one question it could answer well.</p>
+        <dl class="cs-jstats rv"><div><dt>Commits</dt><dd>92</dd></div><div><dt>Timeline</dt><dd>Jun – Dec 2026</dd></div><div><dt>Duration</dt><dd>5½ months</dd></div></dl>
         <ol class="cs-jlist">
           <li class="cs-jentry rv"><time>Jun 2026</time><div><h3>Started far too wide</h3><p>The first commit was a "distributed AI document intelligence platform". On the same day I added a web crawler with PageRank, hybrid search and autocomplete, and two days later set up a workflow to publish the crawler as its own package.</p><p class="cs-jlesson"><b>What I took from it</b>A long feature list on day one doesn't tell you what the product is for.</p></div></li>
-          <li class="cs-jentry rv"><time>Aug 2026</time><div><h3>Making it actually start</h3><p>Two weeks of fixes: startup fallbacks, consensus tracing, offline fallbacks for local runs, auth session routing, and getting tests and lint green in CI.</p></div></li>
-          <li class="cs-jentry rv"><time>Sep 2026</time><div><h3>More features, then a name</h3><p>A two-stage neural reranker, NLI checks on citations, token metering and tenant isolation. On 24 September the project became <b>Quorum</b>, with spend analytics on Neon Postgres.</p></div></li>
+          <li class="cs-jentry rv"><time>Aug 2026</time><div><h3>Making it actually start</h3><p>Four days of fixes: startup fallbacks, consensus tracing, offline fallbacks for local runs, auth session routing, and getting tests and lint green in CI.</p></div></li>
+          <li class="cs-jentry rv"><time>Sep 2026</time><div><h3>More features, then a name</h3><p>A two-stage reranker, citation checks, token metering and tenant isolation. On 24 September the project became <b>Quorum</b>, with spend analytics on Neon Postgres.</p></div></li>
           <li class="cs-jentry rv"><time>Oct – Nov 2026</time><div><h3>Redesigns and a fight with the free tier</h3><p>Several UI redesigns, and a big clean-out: old Kubernetes manifests, legacy packages and duplicate components were deleted. Getting the backend to boot on Render's free tier took ten commits in two days: one worker to fit in 512 MB, the right port, SSL for Postgres, and support for both psycopg drivers.</p><p class="cs-jlesson"><b>What I took from it</b>I also deleted the test suite in that clean-out to "tidy" the repo. It came back later, bigger and running on Postgres in CI. Tests aren't clutter.</p></div></li>
-          <li class="cs-jentry rv"><time>Dec 2026</time><div><h3>Narrowing to one job, and measuring it</h3><p>The version on this page. Every extracted value has to be found again on the page, arithmetic is redone in exact decimals, confidence is calibrated per field, and the whole thing is evaluated on 326 held-out receipts from ICDAR-2019 SROIE. The workspace was rebuilt around one review flow, with a one-click guest demo and an accessibility check in CI.</p><p class="cs-jlesson"><b>What I took from it</b>The project got good when I stopped adding features and started measuring one.</p></div></li>
+          <li class="cs-jentry rv"><time>Dec 2026</time><div><h3>Narrowing to one job, and measuring it</h3><p>The version on this page. Extracted values are checked against the document's text and boxed on the page image, arithmetic is redone in exact decimals and proved, confidence is calibrated per field, and the whole thing is evaluated on 326 held-out receipts from ICDAR-2019 SROIE. The workspace was rebuilt around one review flow, with a one-click guest demo and an accessibility check in CI.</p><p class="cs-jlesson"><b>What I took from it</b>The project got good when I stopped adding features and started measuring one.</p></div></li>
         </ol>
         <p class="cs-jsource rv">Dates and milestones come from the project's commit history on GitHub.</p>
       </div>
