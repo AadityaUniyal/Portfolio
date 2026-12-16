@@ -45,16 +45,16 @@
       <div class="wrap">
         <p class="cs-eyebrow"><span>Case study 05 / 05</span><span>Cloud systems</span><span>Java</span></p>
         <h1>MiniCloud</h1>
-        <p class="cs-deck">Fifteen AWS-style services (<strong>IAM, EC2, S3, Lambda, RDS, VPC, Route 53, CloudWatch, SQS, SNS</strong>, billing, chaos and more) imitated inside one Spring Boot application. The goal: launch an instance, upload to a bucket and watch a function fire on that upload, all on a laptop with no account and no bill. Uploads worked in a local run and the upload-to-function path has an end-to-end test; launching is broken at the latest commit, and the limits section says why.</p>
+        <p class="cs-deck">Fourteen AWS-style services (<strong>IAM, EC2, S3, Lambda, RDS, VPC, Route 53, CloudWatch, SQS, SNS</strong>, billing, chaos and more) imitated inside one Spring Boot application. The goal: launch an instance, upload to a bucket and watch a function fire on that upload, all on a laptop with no account and no bill. With Docker running, instances are real containers sized by their instance type and functions run sandboxed in their language's image; without Docker both fall back to local processes. 282 tests, several of them against a real Docker daemon, run in CI.</p>
         <div class="cs-actions">
           <a class="cs-btn primary" href="https://github.com/AadityaUniyal/Mini-AWS" target="_blank" rel="noopener">Read the code ↗</a>
           <a class="cs-btn" href="#journey">Read the build journey ↓</a>
         </div>
         <dl class="cs-facts">
-          <div><dt>Built</dt><dd>Apr – Oct 2026 · solo, 24 commits</dd></div>
+          <div><dt>Built</dt><dd>Apr – Dec 2026 · solo, 52 commits</dd></div>
           <div><dt>Stack</dt><dd>Java 17 · Spring Boot 3.2 · Docker</dd></div>
-          <div><dt>Tested</dt><dd>80 JUnit tests in CI</dd></div>
-          <div><dt>Interfaces</dt><dd>REST · Swing · CLI · S3 protocol</dd></div>
+          <div><dt>Tested</dt><dd>282 JUnit tests in CI, incl. real Docker</dd></div>
+          <div><dt>Interfaces</dt><dd>REST · Swing · Java CLI · S3 protocol</dd></div>
         </dl>
       </div>
     </section>
@@ -63,14 +63,14 @@
       <div class="wrap">
         <p class="cs-label">See it running</p>
         <h2 class="rv">The API surface, from a local run.</h2>
-        <p class="cs-lead rv">Captured from the latest commit running on a laptop. The Swing console couldn't be captured in this environment, so the screen here is the generated OpenAPI documentation.</p>
+        <p class="cs-lead rv">Captured from a local run of the October 2026 commit. The Swing console couldn't be captured in this environment, so the screen here is the generated OpenAPI documentation.</p>
         <div class="cs-shots">
           <figure class="cs-shot-fig is-feature rv">
             <button class="cs-shot" type="button" data-full="../assets/images/cases/minicloud/api-map-1600.webp" aria-label="Enlarge: MiniCloud Swagger UI listing 27 service groups">
               <img src="../assets/images/cases/minicloud/api-map-800.webp" srcset="../assets/images/cases/minicloud/api-map-800.webp 800w, ../assets/images/cases/minicloud/api-map-1600.webp 1600w" sizes="(max-width: 1240px) 94vw, 1180px" width="800" height="421" alt="MiniCloud Swagger UI listing 27 service groups" loading="lazy" decoding="async">
               <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
             </button>
-            <figcaption><span class="cs-shot-tag">Local run · Swagger UI</span>The generated OpenAPI docs group 177 operations into 27 sections, from SQS and SNS to the S3 wire protocol, chaos, multi-tenancy and policy evaluation. Breadth is the point of the project; the limits below are the cost of it.</figcaption>
+            <figcaption><span class="cs-shot-tag">Local run · Swagger UI</span>At capture time the generated OpenAPI docs grouped 177 operations into 27 sections, from SQS and SNS to the S3 wire protocol, chaos and policy evaluation. Unused services have since been removed, so today's list is shorter.</figcaption>
           </figure>
         </div>
       </div>
@@ -89,8 +89,8 @@
             <h3>Three ways in</h3>
             <ul>
               <li>A Swing desktop console with 13 tabs (services plus dashboard, tasks, metrics, logs and audit)</li>
-              <li>A Python CLI (Typer + Rich) and a REST API with Swagger</li>
-              <li>An S3-compatible endpoint for list / put / get with byte ranges / head / delete</li>
+              <li>A Java command-line client (picocli) and a REST API with Swagger</li>
+              <li>An S3-compatible endpoint, signed with AWS Signature V4, that the AWS CLI can talk to</li>
             </ul>
           </div>
         </div>
@@ -100,31 +100,30 @@
     <section class="cs-section" id="services">
       <div class="wrap">
         <p class="cs-label">The service catalogue</p>
-        <h2 class="rv">Fifteen services in one application.</h2>
+        <h2 class="rv">Fourteen services in one application.</h2>
         <p class="cs-lead rv">Services are organised by package under <code>com.minicloud.api</code> and share one Spring context and one database. This is what each one lets you do, and what it's built on.</p>
         <div class="cs-card rv" style="margin-top:2rem">
           <table class="cs-table">
             <thead><tr><th>Service</th><th>What you can do</th><th>How it's built</th></tr></thead>
             <tbody>
-              <tr><td>IAM</td><td>Users, access keys, managed and inline JSON policies, a policy simulator endpoint</td><td><code>iam/PolicyEvaluator</code>: deny / allow / default-deny with wildcards, variables and conditions</td></tr>
-              <tr><td>EC2</td><td>Launch, stop, start, terminate, exec a command; five instance types from t2.micro to m5.xlarge</td><td>Transition table + pluggable runtime: Docker container, local process or mock</td></tr>
-              <tr><td>S3</td><td>Buckets, uploads, downloads, metadata, public-read and website flags</td><td>Files on disk with path-traversal guards; MD5 ETags on wire-protocol uploads</td></tr>
-              <tr><td>S3 wire protocol</td><td>List buckets, create / delete bucket, list objects, put, get (with <code>Range</code>), head, delete</td><td><code>aws/AwsS3WireController</code> speaks S3's XML REST dialect under <code>/s3</code></td></tr>
-              <tr><td>S3 → Lambda</td><td>Bind a bucket's events to a function, with wildcards like <code>s3:ObjectCreated:*</code></td><td>AWS-shaped event JSON, dispatched on a 4-thread pool</td></tr>
-              <tr><td>Lambda</td><td>Create functions (Python, Node, Java), invoke them, read invocation logs</td><td>Child process with the event on stdin; Resilience4j retry + circuit breaker; 50 slots per account</td></tr>
-              <tr><td>RDS</td><td>Create a database instance and connect to it with a JDBC client</td><td>A real H2 TCP server per instance, on a free port between 9000 and 9199</td></tr>
-              <tr><td>VPC</td><td>A default VPC (172.31.0.0/16) with two subnets in us-east-1a / 1b, network ACLs with numbered rules</td><td>CIDR matcher; ACL rules evaluated lowest number first</td></tr>
-              <tr><td>Route 53 + routing</td><td>Hosted zones and DNS records; a reverse proxy that routes by host or path</td><td>Proxy checks the target subnet's ACL and security group, and TCP-pings targets every 30 s</td></tr>
-              <tr><td>CloudWatch</td><td>Host CPU / RAM / disk metrics, alarms, Lambda log streams, a live metrics WebSocket</td><td>OSHI sampled every 5 s (60-point history); alarms evaluated every 30 s</td></tr>
-              <tr><td>SQS</td><td>Standard and FIFO queues, visibility timeouts, dead-letter queues, purge</td><td>In-memory queues with a 1-second redrive sweep; optional lock-free ring-buffer backend</td></tr>
-              <tr><td>SNS</td><td>Topics, subscriptions, publish with fan-out</td><td>SQS subscribers receive the message; other protocols are logged as simulated deliveries</td></tr>
-              <tr><td>Billing</td><td>A cost ledger and rightsizing recommendations with monthly savings</td><td>Per-type hourly prices × 730 h; downgrade when average CPU is under 10%</td></tr>
-              <tr><td>Chaos</td><td>Kill a random running instance (optionally within one group) and record a replacement</td><td>State-machine-validated terminate, then a <code>-healed</code> record and WebSocket events</td></tr>
-              <tr><td>CloudTrail + topology</td><td>An audit log of IAM, compute, storage, Lambda, RDS and chaos actions; a live Mermaid diagram of what's running</td><td><code>AuditLog</code> rows with correlation IDs; <code>GET /api/v1/architecture/diagram</code></td></tr>
+              <tr><td>IAM</td><td>Accounts, root and IAM users, access keys, managed and inline JSON policies, checked on every S3, EC2, Lambda, RDS, SQS / SNS and Auto Scaling call</td><td><code>iam/PolicyEvaluator</code>: explicit deny wins, wildcards, <code>NotAction</code> / <code>NotResource</code>, policy variables, conditions on the real request</td></tr>
+              <tr><td>EC2</td><td>Launch, stop, start, terminate, run a command inside; five instance types from t2.micro (1 vCPU, 1 GiB) to m5.xlarge (4 vCPU, 16 GiB); publish a port</td><td>A Docker container per instance with the type's CPU and memory limits, or a local process without Docker; the choice is stored per instance</td></tr>
+              <tr><td>S3</td><td>Buckets, uploads, downloads, metadata, byte ranges, public-read buckets and static websites</td><td>Files on disk with path-traversal guards; a bucket that still holds objects can't be deleted</td></tr>
+              <tr><td>S3 wire protocol</td><td>List buckets, create / head / delete bucket, list objects (v1 and v2, paged), put, get with <code>Range</code>, head, delete</td><td><code>aws/AwsS3WireController</code> speaks S3's XML dialect under <code>/s3</code>; every request's SigV4 signature is recomputed and checked</td></tr>
+              <tr><td>S3 → Lambda</td><td>Bind a bucket's upload events to a function, with wildcards like <code>s3:ObjectCreated:*</code></td><td>AWS-shaped event JSON, dispatched on a 4-thread pool</td></tr>
+              <tr><td>Lambda</td><td>Create Python, Node.js, Java or Bash functions, invoke them, read invocation logs</td><td>A throw-away container of the language's image per call, or a host process without Docker; Resilience4j retry and a circuit breaker per function; 50 slots per account</td></tr>
+              <tr><td>RDS</td><td>Create a database instance and connect to it with a JDBC client</td><td>A real H2 TCP server per instance on its own local port; only its master user can log in</td></tr>
+              <tr><td>VPC</td><td>VPCs, subnets with CIDR allocation, security groups, network ACLs with numbered rules</td><td>The reverse proxy enforces ACLs and security groups against the real client address, IPv4 and IPv6</td></tr>
+              <tr><td>Route 53 + routing</td><td>Hosted zones with validated A, AAAA, CNAME, TXT and MX records; a reverse proxy that routes by host or path</td><td>A resolver that follows CNAME chains and wildcards and answers NXDOMAIN / NODATA; the proxy refuses metadata, link-local and its own addresses</td></tr>
+              <tr><td>CloudWatch</td><td>Host and JVM metrics, request counts, alarms, log groups and streams, live feeds over WebSocket</td><td>OSHI sampled every 5 s; alarms evaluated every 30 s</td></tr>
+              <tr><td>SQS / SNS</td><td>Standard and FIFO queues, visibility timeouts, dead-letter queues; topics that fan out to queues, functions and HTTP endpoints</td><td>Per-account in-memory queues with a redrive sweep; an optional lock-free ring-buffer backend</td></tr>
+              <tr><td>Auto Scaling</td><td>Groups with min / desired / max capacity that launch real instances, replace unhealthy ones, and scale on measured CPU</td><td>A health monitor every 10 s; scale-in only after ten quiet samples in a row</td></tr>
+              <tr><td>Billing</td><td>Cost estimates per instance type, usage summaries, CSV / JSON export, rightsizing advice</td><td>Per-type hourly prices × 730 h; advice only from an instance's own measured CPU</td></tr>
+              <tr><td>Chaos</td><td>Kill a random instance, optionally inside one Auto Scaling group, and watch it get replaced</td><td>Kills the real process tree or <code>docker kill</code>s the container; the health check and the group do the rest</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="cs-source">Each row maps to a package in <code>minicloud-api/src/main/java/com/minicloud/api/</code>.</p>
+        <p class="cs-source">Each row maps to a package in <code>minicloud-api/src/main/java/com/minicloud/api/</code>. A CloudTrail-style audit log and a live Mermaid topology diagram sit alongside them.</p>
       </div>
     </section>
 
@@ -138,24 +137,24 @@
           <ol class="cs-steps">
             <li class="cs-step" data-nodes="client gateway" data-edges="client>gateway" data-caption="The client logs in and gets a JWT carrying its account id; the filter rebuilds the principal on every request.">
               <h3>Sign in</h3>
-              <p>Login returns a JWT whose claims carry the 12-digit <b>account id</b> (the tenant) and whether the user is root. A filter rebuilds the principal on every request, and services check that an IAM user's account owns what it's touching (root users skip that check; see the limits below).</p>
+              <p>Login returns a JWT whose claims carry the 12-digit <b>account id</b> (the tenant) and whether the user is root. A filter rebuilds the principal on every request, and every service checks that the caller's account owns what it's touching: another account's bucket, instance or function answers 403 or 404.</p>
               <div class="cs-files"><code>auth/JwtFilter.java</code><code>auth/SecurityUtils.java</code></div>
             </li>
-            <li class="cs-step" data-nodes="gateway ec2 iam" data-edges="gateway>ec2 ec2>iam" data-caption="EC2 actions are checked against inline and attached JSON policies: an explicit Deny wins, then Allow, otherwise default deny.">
+            <li class="cs-step" data-nodes="gateway ec2 iam" data-edges="gateway>ec2 ec2>iam" data-caption="Every service call is checked against the caller's inline and attached JSON policies: an explicit Deny wins, then Allow, otherwise default deny.">
               <h3>Policy check</h3>
-              <p>Before launching, EC2 asks IAM whether <code>ec2:RunInstances</code> is allowed on the resource. The evaluator walks the user's inline policy and every attached policy in AWS order: any <b>explicit Deny</b> wins immediately, any Allow grants, and nothing matching means <b>default deny</b>.</p>
+              <p>Before launching, EC2 asks IAM whether <code>ec2:RunInstances</code> is allowed for the <b>caller</b>, not for whoever owns the account. The evaluator walks the user's inline and attached policies in AWS order: any <b>explicit Deny</b> wins immediately, any Allow grants, and nothing matching means <b>default deny</b>. A policy it can't fully understand counts as a deny.</p>
               <p>A denial is written to the audit log. Launch is asynchronous, so the caller gets 202 and a task, and the task ends FAILED with "Access Denied"; stop, start and terminate answer 403 directly.</p>
               <div class="cs-files"><code>iam/PolicyEvaluator.java</code><code>compute/ComputeService.java</code></div>
             </li>
-            <li class="cs-step" data-nodes="ec2 runtime db ws" data-edges="ec2>runtime ec2>db ec2>ws" data-caption="On Allow, the instance goes PENDING → RUNNING and starts as a container, or a local process if Docker is missing.">
+            <li class="cs-step" data-nodes="ec2 runtime db ws" data-edges="ec2>runtime ec2>db ec2>ws" data-caption="On Allow, the instance goes PENDING → RUNNING as a container sized by its type, or a local process if Docker is missing.">
               <h3>Launch</h3>
-              <p>By design the instance goes PENDING → RUNNING, or FAILED; at the latest commit every launch ends FAILED (see the limits). Later stop, start and terminate calls are validated by a <b>state machine</b> that answers 409 to illegal moves. The runtime layer checks <code>docker info</code>: if Docker is up the instance is a resource-limited Alpine container; if not, a local process. A mock runtime exists but no test selects it.</p>
-              <p>The call returns a task immediately and progress is pushed over WebSocket.</p>
+              <p>The instance goes PENDING → RUNNING, or FAILED. If Docker answers, it becomes an Alpine container with the CPU and memory of its type, and an optional port published on <code>127.0.0.1</code>; otherwise a local process. Which one is stored with the instance, so stop, start and terminate always reach the right runtime.</p>
+              <p>Stop and start go through a <b>state machine</b> and a compare-and-set update, so two simultaneous requests can't both start a process: the second gets 409. Stop and start keep the container and its files. The call returns a task immediately and progress is pushed over WebSocket.</p>
               <div class="cs-files"><code>compute/InstanceStateMachine.java</code><code>compute/runtime/RuntimeFactory.java</code></div>
             </li>
             <li class="cs-step" data-nodes="client gateway s3 disk db" data-edges="client>gateway gateway>s3 s3>disk s3>db" data-caption="The object is written under the owner's directory with path-traversal guards; the API returns 202 with a task.">
               <h3>Upload to S3</h3>
-              <p>A multipart upload returns <b>202 Accepted</b> with a task straight away; the write happens on an 8-thread pool. The object lands under the owner's directory on disk (with path-traversal guards), and its metadata (size, content type) goes to the database, along with a copy of the bytes.</p>
+              <p>A multipart upload returns <b>202 Accepted</b> with a task straight away; the write happens on an 8-thread pool. The object lands under the owner's directory on disk (with path-traversal guards), and its metadata (size, content type, ETag) goes to the database.</p>
               <div class="cs-files"><code>storage/StorageController.java</code><code>storage/StorageService.java</code></div>
             </li>
             <li class="cs-step" data-nodes="s3 dispatcher" data-edges="s3>dispatcher" data-caption="Every enabled trigger that matches the event receives an AWS-shaped S3 event, on a 4-thread pool.">
@@ -164,10 +163,10 @@
               <p>The payload follows the <b>real AWS S3 event schema</b> (<code>Records[0]</code>, <code>eventSource: aws:s3</code>, bucket ARN, object key, size, ETag, sequencer), so a handler written for AWS can parse it unchanged.</p>
               <div class="cs-files"><code>storage/S3TriggerDispatcher.java</code><code>storage/S3TriggerService.java</code></div>
             </li>
-            <li class="cs-step" data-nodes="dispatcher lambda fnproc db" data-edges="dispatcher>lambda lambda>fnproc lambda>db" data-caption="The function runs as a child process with the event on stdin, a 30 s timeout, a per-account limit and a circuit breaker.">
+            <li class="cs-step" data-nodes="dispatcher lambda fnproc db" data-edges="dispatcher>lambda lambda>fnproc lambda>db" data-caption="The function runs in a sandboxed container of its language's image, with the event on stdin, a timeout, a per-account limit and its own circuit breaker.">
               <h3>Run the function</h3>
-              <p>Lambda takes one of 50 per-account slots (when they're all busy, the invocation fails with exit code 429), then runs the handler behind a <b>Resilience4j retry and circuit breaker</b>. The event goes in on stdin; stdout and stderr are saved as an invocation log and a CloudWatch-style log stream.</p>
-              <span class="cs-note">Functions currently run as host processes (Python, Node, Java). A locked-down Docker runtime for functions is written but not yet selectable; EC2 instances do use Docker.</span>
+              <p>Lambda takes one of 50 per-account slots (when they're all busy, the invocation fails with exit code 429), then runs the handler behind a <b>Resilience4j retry and a circuit breaker per function</b>. With Docker, the code runs in a fresh <code>python</code>, <code>node</code>, <code>bash</code> or <code>eclipse-temurin</code> container: code mounted read-only, no network, no Linux capabilities, not root. The event goes in on stdin; stdout and stderr are saved as an invocation log and a CloudWatch-style log stream.</p>
+              <span class="cs-note">Without Docker the same functions run as host processes, with no isolation.</span>
               <div class="cs-files"><code>lambda/LambdaExecutionService.java</code><code>lambda/runtime/</code></div>
             </li>
             <li class="cs-step" data-nodes="ws client s3" data-edges="s3>ws ws>client" data-caption="Task progress is pushed to every connected client over WebSocket.">
@@ -175,10 +174,10 @@
               <p>Long operations report progress (an upload goes 20 → 80 → 100%) as task events over WebSocket, which is how the desktop console and CLI show uploads and invocations live instead of polling.</p>
               <div class="cs-files"><code>websocket/TaskWebSocketHandler.java</code></div>
             </li>
-            <li class="cs-step" data-nodes="chaos ec2 db ws" data-edges="chaos>ec2 chaos>db ec2>ws" data-caption="Chaos terminates a random running instance and immediately records a '-healed' replacement: a simulated recovery.">
+            <li class="cs-step" data-nodes="chaos ec2 db ws" data-edges="chaos>ec2 chaos>db ec2>ws" data-caption="Chaos kills a random instance for real; the health check marks it FAILED and its Auto Scaling group launches a replacement.">
               <h3>Break something</h3>
-              <p>The chaos endpoint picks a random running instance (optionally inside one "auto-scaling group"), validates RUNNING → TERMINATED through the state machine, marks it terminated, and records a <code>-healed</code> replacement with the same type, subnet and security group. Today that is bookkeeping only: the kill call looks the process up in a registry that instances never join, so the original keeps running and the replacement has no runtime behind it.</p>
-              <span class="cs-note">This is a simulation of self-healing: the replacement is a database record, and there's no background health check yet that detects failures on its own.</span>
+              <p>The chaos endpoint picks a random running instance (optionally inside one Auto Scaling group) and kills it the way a crash would: the whole process tree, or <code>docker kill</code> for a container (exit status 137). The health monitor sees a non-zero exit and marks the instance FAILED; a clean exit with status 0 would have made it STOPPED instead.</p>
+              <span class="cs-note">If the instance belongs to a group, the group terminates it and launches a real replacement; an integration test checks this against a real Docker daemon.</span>
               <div class="cs-files"><code>chaos/ChaosService.java</code></div>
             </li>
           </ol>
@@ -207,8 +206,8 @@
           {"id":"runtime","label":"Instance runtime","sub":"Docker / process","x":1.8,"y":5.6,"kind":"ai"},
           {"id":"db","label":"Database","sub":"H2 / Postgres","x":6,"y":5.6,"kind":"store"},
           {"id":"disk","label":"Object store","sub":"local disk","x":10.2,"y":5.6,"kind":"store"},
-          {"id":"chaos","label":"Chaos","sub":"terminate + replace","x":1.6,"y":7.9},
-          {"id":"fnproc","label":"Function","sub":"child process","x":4,"y":7.9,"kind":"ai"},
+          {"id":"chaos","label":"Chaos","sub":"kill + replace","x":1.6,"y":7.9},
+          {"id":"fnproc","label":"Function","sub":"container","x":4,"y":7.9,"kind":"ai"},
           {"id":"lambda","label":"Lambda","sub":"retry · breaker","x":6.8,"y":7.9},
           {"id":"dispatcher","label":"Trigger dispatcher","sub":"S3 events","x":10.2,"y":7.9}
          ],
@@ -240,7 +239,8 @@ return allowed            <span class="c"># default deny</span></div>
             <ul>
               <li>Wildcards in actions and resources (<code>ec2:*</code>, <code>arn:aws:ec2:*:*:instance/*</code>)</li>
               <li>Policy variables <code>${aws:username}</code> and <code>${aws:PrincipalAccount}</code></li>
-              <li>Conditions: <code>StringEquals</code>, <code>StringLike</code>, <code>IpAddress</code></li>
+              <li>Conditions: <code>String*</code>, <code>IpAddress</code> (CIDR, IPv4 and IPv6), <code>Date*</code>, <code>Numeric*</code>, <code>Bool</code>, each with <code>IfExists</code></li>
+              <li>An unknown condition is a deny, and such a policy is refused with 400 when saved</li>
             </ul>
           </article>
           <article class="cs-card rv">
@@ -249,16 +249,19 @@ return allowed            <span class="c"># default deny</span></div>
             <p>Every invocation is bounded three ways, so one tenant's broken function can't take the platform down:</p>
 <div class="cs-formula">per-account slots   Semaphore(<span class="a">50</span>)        → exit 429 when full
 retry               2 attempts, 300 ms    <span class="c"># IO / timeout</span>
-circuit breaker     opens at 50% failures
+circuit breaker     one per function, opens at 50% failures
                     window 10, min 5 calls, 10 s open
-timeout             30 s default          → exit 124</div>
+timeout             30 s default          → exit 124, container removed
+container           --network none --read-only --cap-drop ALL
+                    --memory --cpus=1 --pids-limit=64</div>
           </article>
           <article class="cs-card rv">
             <p class="cs-kicker">compute/runtime/</p>
             <h3>A pluggable runtime layer</h3>
-            <p><code>ComputeRuntime</code> and <code>LambdaRuntime</code> are interfaces with factories, so the same compute code runs on Docker, a local process, or a mock; functions have host-process runtimes for Python, Node and Java. In AUTO mode the factory probes <code>docker info</code> and degrades gracefully.</p>
-<div class="cs-formula">docker run -d --memory=1024m --cpus=1
-           --pids-limit=100 alpine sh -c &lt;command&gt;</div>
+            <p><code>ComputeRuntime</code> and <code>LambdaRuntime</code> are interfaces with factories, so the same compute code runs on Docker, a local process, or a mock. In AUTO mode the factory asks <code>DockerClient</code>, which finds <code>docker.exe</code> even when it isn't on PATH, and falls back to local processes when the daemon doesn't answer.</p>
+<div class="cs-formula">docker run -d --memory=4096m --cpus=2   <span class="c"># t2.medium</span>
+           --pids-limit=256 --security-opt no-new-privileges
+           -p 127.0.0.1::80 alpine:3.20 sh -c &lt;command&gt;</div>
           </article>
           <article class="cs-card rv">
             <p class="cs-kicker">compute/InstanceStateMachine.java</p>
@@ -278,7 +281,7 @@ TERMINATED → ∅   <span class="c"># final</span></div>
 <div class="cs-formula">receive   → in-flight, visible again after <span class="a">30 s</span> (default)
 delete    → gone for good
 timeout   → back to the ready queue
-receives ≥ <span class="a">3</span> &amp;&amp; DLQ set → moved to the dead-letter queue
+receives ≥ maxReceiveCount (<span class="a">3</span>) &amp;&amp; DLQ set → dead-letter queue
 FIFO      → same deduplication ID within <span class="a">5 min</span> is dropped</div>
             <p>Receives are capped at 10 messages per call, as in SQS.</p>
           </article>
@@ -290,18 +293,18 @@ FIFO      → same deduplication ID within <span class="a">5 min</span> is dropp
 index     = sequence &amp; (capacity − 1)   <span class="c"># bitwise modulo</span>
 producers CAS writeSequence; consumers CAS readSequence
 full      = write − read ≥ capacity → reject</div>
-            <p>The README quotes 1.47 M messages/s; the committed test checks more than 50 k/s over 200 k messages.</p>
+            <p>The committed test pushes 200 k messages through 4 producers and 4 consumers and prints the throughput, roughly 1 to 1.5 M messages/s on a laptop.</p>
           </article>
           <article class="cs-card rv">
             <p class="cs-kicker">billing/RightsizingAdvisorService.java</p>
             <h3>Rightsizing with per-type prices</h3>
-            <p>Each instance type carries a hard-coded hourly price (types differ only in price; every instance gets 1 vCPU and 1 GB), and under-used instances are stepped down one size:</p>
+            <p>Each instance type carries a hard-coded hourly price along with its vCPUs and memory, and under-used instances are stepped down one size:</p>
 <div class="cs-formula">m5.xlarge $0.192 → t3.large $0.096 → t2.medium $0.046
 → t2.small $0.023 → t2.micro $0.0116
 
 avg CPU &lt; <span class="a">10%</span> → recommend next size down
 monthly saving = Δ hourly × <span class="a">730 h</span></div>
-            <p>The advisor accepts per-instance CPU samples, but nothing records them outside tests, so in practice it uses the host's OSHI history.</p>
+            <p>The CPU comes from each instance's own samples (its process's CPU time, or <code>docker stats</code> for a container); an instance with no samples gets no advice.</p>
           </article>
           <article class="cs-card rv">
             <p class="cs-kicker">aws/AwsS3WireController.java</p>
@@ -341,16 +344,16 @@ no match → implicit DENY (rule 32767)</div>
           <table class="cs-table">
             <thead><tr><th>Service</th><th>What's real</th><th>What's simulated</th></tr></thead>
             <tbody>
-              <tr><td>S3</td><td>Files on disk, MD5 ETags, byte-range GETs, AWS-shaped events</td><td>No multipart upload; delete events don't reach Lambda yet</td></tr>
-              <tr><td>EC2</td><td>Docker containers with CPU, memory and PID limits (or OS processes)</td><td>IP addresses are generated, not routed</td></tr>
-              <tr><td>Lambda</td><td>Real child processes with stdin events, timeouts and logs</td><td>Container isolation for functions isn't wired in yet</td></tr>
-              <tr><td>RDS</td><td>A real H2 TCP server per database, ports 9000–9199</td><td>No engines beyond H2</td></tr>
-              <tr><td>IAM</td><td>Real policy evaluation with deny / allow / default deny</td><td>Enforced on EC2 actions today, not yet on S3 or Lambda</td></tr>
-              <tr><td>VPC</td><td>Default VPC and subnets, CIDR matching, network ACL ordering</td><td>ACLs apply to the reverse proxy only</td></tr>
-              <tr><td>Metrics</td><td>Host CPU, RAM and disk via OSHI every 5 s, alarm evaluation</td><td>Auto-scaling adjusts counters, it doesn't launch instances</td></tr>
-              <tr><td>SQS / SNS</td><td>Visibility timeouts, FIFO deduplication, dead-letter redrive, SNS → SQS fan-out</td><td>Queues live in memory and reset on restart; webhook and Lambda subscribers are logged, not called</td></tr>
-              <tr><td>Billing</td><td>Per-type hourly prices and savings arithmetic</td><td>CPU usually comes from the host, not each instance</td></tr>
-              <tr><td>Chaos</td><td>The state-machine check and the database bookkeeping</td><td>The kill doesn't reach the real process or container, and the replacement isn't started</td></tr>
+              <tr><td>S3</td><td>Files on disk, ETags, byte-range GETs, SigV4-signed wire API, AWS-shaped events</td><td>No multipart upload or presigned URLs; delete events don't reach Lambda yet</td></tr>
+              <tr><td>EC2</td><td>Docker containers with the type's CPU and memory limits, published ports, files kept across stop / start (or OS processes)</td><td>Containers share the host kernel, so they're not VMs; IP addresses are generated, not routed</td></tr>
+              <tr><td>Lambda</td><td>A sandboxed container per invocation in the language's image, stdin events, timeouts and logs</td><td>Every call starts a fresh container (no warm reuse); without Docker, plain host processes</td></tr>
+              <tr><td>RDS</td><td>A real H2 TCP server per database</td><td>No engines beyond H2</td></tr>
+              <tr><td>IAM</td><td>Policy evaluation on every service call, for the calling user</td><td>A subset of AWS's condition operators and keys</td></tr>
+              <tr><td>VPC</td><td>CIDR matching, ACL ordering, security groups, all enforced by the reverse proxy</td><td>Instances aren't separated on the network: they all share Docker's default network</td></tr>
+              <tr><td>Auto Scaling</td><td>Real launches, health checks, replacement and scaling on measured CPU</td><td>One host; no availability zones</td></tr>
+              <tr><td>SQS / SNS</td><td>Visibility timeouts, FIFO deduplication, dead-letter redrive, fan-out to queues, functions and HTTP</td><td>Queues live in memory and reset on restart; HTTPS, email and SMS subscriptions are refused, not faked</td></tr>
+              <tr><td>Billing</td><td>Per-type hourly prices and savings arithmetic from measured CPU</td><td>Estimates, not a bill</td></tr>
+              <tr><td>Chaos</td><td>A real kill of the process tree or container, detected by the health check</td><td>Only instances can be broken, not the network or storage</td></tr>
             </tbody>
           </table>
         </div>
@@ -365,7 +368,7 @@ no match → implicit DENY (rule 32767)</div>
         <div class="cs-decisions rv">
           <div class="cs-decision"><h3>ADR-001 · Modular monolith, hexagonal</h3><p><b>Decides</b>One deployable with a package per service, rather than microservices, so the whole cloud starts with one command.</p><p><b>In code</b>Followed: a package per service, one Spring context, one database; runtimes sit behind interfaces (ports) with Docker / process / mock adapters.</p></div>
           <div class="cs-decision"><h3>ADR-002 · Deterministic instance lifecycle</h3><p><b>Decides</b>Model the VM lifecycle explicitly so illegal transitions are impossible.</p><p><b>In code</b>Implemented as a transition table (<code>InstanceStateMachine</code>) rather than the separate State classes the ADR sketches; 11 tests cover it.</p></div>
-          <div class="cs-decision"><h3>ADR-003 · Lock-free ring buffer for SQS</h3><p><b>Decides</b>A bounded MPMC ring buffer with CAS cursors for high-throughput queues.</p><p><b>In code</b>Implemented and tested, but only selectable from Java; the REST API always creates the default concurrent-deque queue. Redriven messages don't return to a ring-buffer queue yet.</p></div>
+          <div class="cs-decision"><h3>ADR-003 · Lock-free ring buffer for SQS</h3><p><b>Decides</b>A bounded MPMC ring buffer with CAS cursors for high-throughput queues.</p><p><b>In code</b>Implemented and tested, but only selectable from Java; the REST API always creates the default concurrent-deque queue. A message whose visibility timeout runs out goes back through that deque, which receive also reads.</p></div>
           <div class="cs-decision"><h3>ADR-004 · Range streaming for S3</h3><p><b>Decides</b>Serve RFC 7233 byte ranges with constant memory, using NIO.</p><p><b>In code</b>Ranges are served with 206 and streamed from disk with constant memory, using a skipping input stream rather than NIO <code>FileChannel</code>.</p></div>
         </div>
       </div>
@@ -374,38 +377,38 @@ no match → implicit DENY (rule 32767)</div>
     <section class="cs-section" id="run">
       <div class="wrap">
         <p class="cs-label">Run it</p>
-        <h2 class="rv">Three ways to start it, four ways to drive it.</h2>
+        <h2 class="rv">Two ways to start it, four ways to drive it.</h2>
         <div class="cs-two rv">
           <div>
-<div class="cs-formula"><span class="c"># desktop console (Swing, FlatLaf dark theme)</span>
-start.bat desktop
+<div class="cs-formula"><span class="c"># build both jars and run every test</span>
+./mvnw clean package
 
-<span class="c"># headless API + Swagger UI on :8080</span>
-<span class="c"># on an empty database, add --spring.jpa.hibernate.ddl-auto=update (see limits)</span>
-./mvnw spring-boot:run -pl minicloud-api
+<span class="c"># server only, or server + Swing console</span>
+java -jar minicloud-api/target/minicloud-api-1.0.0.jar
+java -jar minicloud-api/target/minicloud-api-1.0.0.jar --mode=DESKTOP
 
-<span class="c"># containerised, with a health check and a data volume</span>
+<span class="c"># or containerised, no Java on the host</span>
 docker compose up --build</div>
-<div class="cs-formula"><span class="c"># the REST API, as the seeded admin user</span>
-curl -X POST localhost:8080/api/v1/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"username":"admin","password":"admin123"}'
-<span class="c"># → { "data": { "token": "…" } }; send it as  Authorization: Bearer $T</span>
-curl -X POST localhost:8080/api/v1/compute/instances/launch -H "Authorization: Bearer $T" \
-  -H "Content-Type: application/json" -d '{"name":"web-1","type":"t2.micro"}'
-curl -X POST "localhost:8080/api/v1/storage/buckets?name=my-bucket" -H "Authorization: Bearer $T"
-curl -F file=@README.md localhost:8080/api/v1/storage/buckets/my-bucket/upload -H "Authorization: Bearer $T"
-curl localhost:8080/api/v1/billing/recommendations -H "Authorization: Bearer $T"</div>
+<div class="cs-formula"><span class="c"># the first start writes a random admin password to</span>
+<span class="c"># minicloud-data/secrets/initial-admin-password.txt</span>
+minicloud auth login -u admin
+minicloud ec2 launch --name test-vm --type T2_MICRO
+minicloud ec2 exec &lt;instance-id&gt; hostname
+minicloud s3 mb my-bucket
+minicloud lambda create --name hello --runtime PYTHON \
+    --bucket my-bucket --code-file hello.py
+minicloud lambda trigger add my-bucket hello
+minicloud chaos terminate-random --asg web</div>
           </div>
           <div class="cs-callout">
             <h3>Interfaces</h3>
             <ul>
               <li><b>Swing console</b>, 13 tabs: Dashboard, S3, EC2, Lambda, RDS, VPC, Route 53, IAM, Tasks, Metrics, Log Streams, Billing, CloudTrail</li>
-              <li><b>Python CLI</b> (Typer + Rich): auth, ec2, s3, lambda, billing, chaos, config, and a live <code>watch</code> over WebSocket. It was written against the e2e mock backend and several commands no longer match the real API.</li>
-              <li><b>REST API</b> with Swagger / OpenAPI and Actuator health</li>
-              <li><b>S3 endpoint</b> under <code>/s3</code> designed for <code>aws --endpoint-url</code>; the repo's own tests drive it over plain HTTP</li>
-              </ul>
-            <p>Storage: H2 by default (zero install), PostgreSQL through a Spring profile.</p>
+              <li><b>Java CLI</b> (picocli): auth, ec2, s3, lambda, autoscaling, billing, chaos, config, bench, and a live <code>watch</code> over WebSocket; <code>--json</code> for scripts</li>
+              <li><b>REST API</b> with Swagger / OpenAPI and Actuator health, including a Docker check</li>
+              <li><b>S3 endpoint</b> under <code>/s3</code> for <code>aws --endpoint-url</code>, with real SigV4 verification</li>
+            </ul>
+            <p>Storage: H2 by default (zero install), PostgreSQL through a Spring profile; Flyway builds the schema either way.</p>
           </div>
         </div>
       </div>
@@ -419,7 +422,7 @@ curl localhost:8080/api/v1/billing/recommendations -H "Authorization: Bearer $T"
           <div class="cs-decision"><h3>Modular monolith, not microservices</h3><p><b>Why</b>One JVM and one database make the whole system runnable with one command and steppable in a debugger.</p><p><b>Cost</b>Services share a database and a failure domain, which real AWS services don't.</p></div>
           <div class="cs-decision"><h3>Return 202 + a task, stream progress</h3><p><b>Why</b>Uploads and launches can be slow; clients stay responsive and see progress live over WebSocket.</p><p><b>Cost</b>Clients must handle asynchronous completion and errors.</p></div>
           <div class="cs-decision"><h3>Follow AWS's event schema</h3><p><b>Why</b>Handlers written against the core fields of real S3 events (Records, bucket, key, size, eTag) run unchanged, which is the point of practising locally.</p><p><b>Cost</b>Carrying fields (like sequencer) that MiniCloud itself doesn't need.</p></div>
-          <div class="cs-decision"><h3>Shell out to the Docker CLI</h3><p><b>Why</b>No SDK dependency, and the commands are exactly what a person would type, which makes them easy to read and debug.</p><p><b>Cost</b>Parsing CLI output is more fragile than an API.</p></div>
+          <div class="cs-decision"><h3>Shell out to the Docker CLI</h3><p><b>Why</b>No SDK dependency, and the commands are exactly what a person would type, which makes them easy to read and debug.</p><p><b>Cost</b>Parsing CLI output is more fragile than an API, and on Windows every argument has to be quoted by hand: Java's <code>ProcessBuilder</code> doesn't escape quotes inside an argument.</p></div>
         </div>
       </div>
     </section>
@@ -429,12 +432,12 @@ curl localhost:8080/api/v1/billing/recommendations -H "Authorization: Bearer $T"
         <p class="cs-label">Honest limits</p>
         <h2 class="rv">What it doesn't do yet.</h2>
         <div class="cs-limits">
-          <div class="cs-limit rv"><h3>A fresh clone doesn't start</h3><p>Schema validation is on and the migrations are written, but Flyway isn't a dependency, so they never run: on an empty database startup stops at a missing table. The tests don't notice because they let Hibernate create the schema.</p><span class="next">add flyway-core and a startup test against an empty database</span></div>
-          <div class="cs-limit rv"><h3>Launching an instance fails</h3><p>The service assigns the instance's id by hand on an entity whose id is generated and versioned, so Hibernate treats the new row as detached and the launch task ends FAILED. In a local run, three launches out of three failed; uploads worked. No test calls the launch endpoint: tests save instances straight to the repository.</p><span class="next">let the database generate the id, add an end-to-end launch test</span></div>
-          <div class="cs-limit rv"><h3>Functions aren't containerised</h3><p>The Docker function runtime (read-only root, tmpfs, PID and memory limits) exists, but no function can select it yet.</p><span class="next">add a container runtime option and default to it</span></div>
-          <div class="cs-limit rv"><h3>Chaos and recovery are bookkeeping</h3><p>The chaos kill never reaches the real process, the replacement isn't started, and the heartbeat column is never written, so nothing detects a dead instance.</p><span class="next">kill through the runtime layer, start the replacement, add a health check</span></div>
-          <div class="cs-limit rv"><h3>Authorisation has real holes</h3><p>IAM policies only guard EC2, and stop/start/terminate evaluate the owner's policies rather than the caller's. Root users skip the tenancy check, the <code>/s3</code> endpoints are public, and any SigV4-looking header is accepted as an admin without checking the signature. The proxy's loopback and metadata block is inverted, so it allows those targets.</p><span class="next">verify SigV4, one authorisation interceptor for every service, fix the SSRF check</span></div>
-          <div class="cs-limit rv"><h3>Tests skip the evaluator</h3><p>No test exercises policy evaluation or a cross-tenant denial directly.</p><span class="next">table-driven tests for deny / allow / wildcard cases</span></div>
+          <div class="cs-limit rv"><h3>Containers, not VMs</h3><p>Instances and functions share the host's kernel. The function sandbox (read-only, no network, no capabilities, not root) is real, but it is container isolation, not a hypervisor. Only run code you trust.</p><span class="next">document a gVisor or Firecracker option</span></div>
+          <div class="cs-limit rv"><h3>No network isolation between instances</h3><p>VPCs, subnets and security groups are enforced at the reverse proxy, but every instance sits on Docker's default network, so instances in different VPCs can reach each other.</p><span class="next">one Docker network per VPC</span></div>
+          <div class="cs-limit rv"><h3>Queues forget on restart</h3><p>SQS queues and SNS topics live in memory. The lock-free ring-buffer backend can only be chosen from Java, not over the API.</p><span class="next">persist queues; expose the backend as a queue attribute</span></div>
+          <div class="cs-limit rv"><h3>Gaps in the S3 surface</h3><p>No multipart upload, presigned URLs or virtual-host style addressing. Suffix ranges like <code>bytes=-500</code> are read as a prefix, and deleting an object doesn't fire triggers.</p><span class="next">suffix ranges and delete events first</span></div>
+          <div class="cs-limit rv"><h3>Cold start on every call</h3><p>Each invocation starts a fresh container, which is safe but adds container start-up time to every call; AWS reuses warm environments.</p><span class="next">a small pool of warm containers per function</span></div>
+          <div class="cs-limit rv"><h3>One server</h3><p>There's no clustering or replication: one JVM, one database.</p><span class="next">out of scope for a laptop emulator</span></div>
         </div>
       </div>
     </section>
@@ -444,9 +447,9 @@ curl localhost:8080/api/v1/billing/recommendations -H "Authorization: Bearer $T"
         <p class="cs-label">Quality</p>
         <h2 class="rv">How it's tested.</h2>
         <div class="cs-quality">
-          <div class="cs-callout rv"><h3>80 JUnit tests across 15 classes</h3><ul><li>An end-to-end upload → trigger → Python function run, asserting on its output</li><li>State-machine transitions (11), REST smoke tests across services (10); the EC2 smoke test only lists instances</li><li>Chaos terminate-and-replace, S3 wire protocol and byte ranges</li><li>Billing, messaging and the lock-free ring buffer</li></ul></div>
-          <div class="cs-callout rv"><h3>GitHub Actions</h3><ul><li>JDK 17 build with Maven cache; <code>mvnw clean package</code> runs every test</li><li>JaCoCo coverage report</li><li>Multi-stage Docker image build (non-root user) with Buildx cache</li><li>The jar is uploaded as a build artifact</li></ul></div>
-          <div class="cs-callout rv"><h3>Python side</h3><ul><li>12 CLI command tests</li><li>64 end-to-end tests in four tiers, which run against a live server if one answers, otherwise against a bundled mock backend</li><li>These aren't in CI yet</li></ul></div>
+          <div class="cs-callout rv"><h3>282 JUnit tests in 42 classes</h3><ul><li>254 in the server, 28 in the CLI, including the CLI driving a real server</li><li>Integration tests boot the real server on a random port, many on an empty database built only by Flyway</li><li>IAM enforcement, cross-account isolation, forged and valid SigV4 requests, an eight-way start race on one instance</li><li>The SigV4 verifier checked against the example signatures in AWS's own documentation</li></ul></div>
+          <div class="cs-callout rv"><h3>Against real Docker</h3><ul><li>Container limits from the instance type, and an HTTP request to the published port</li><li>Stop / start keeping files, terminate removing the container, CPU from <code>docker stats</code></li><li><code>docker kill</code> by chaos, then the group's replacement</li><li>The function sandbox, and one function per language image</li><li>Skipped where there's no Docker daemon</li></ul></div>
+          <div class="cs-callout rv"><h3>GitHub Actions</h3><ul><li>JDK 17 build; <code>mvnw clean package</code> runs every test</li><li>Docker is available and the function images are pulled first, so the Docker tests run in CI</li><li>Failing tests appear as annotations on the run</li><li>Multi-stage Docker image build (non-root user) with Buildx cache</li></ul></div>
         </div>
       </div>
     </section>
@@ -456,12 +459,13 @@ curl localhost:8080/api/v1/billing/recommendations -H "Authorization: Bearer $T"
         <p class="cs-label">Build journey</p>
         <h2 class="rv">How it got here.</h2>
         <p class="cs-jintro rv">MiniCloud grew in a few large steps, not many small ones. Each step added a layer of AWS that I wanted to understand from the inside.</p>
-        <dl class="cs-jstats rv"><div><dt>Commits</dt><dd>24</dd></div><div><dt>Timeline</dt><dd>Apr – Oct 2026</dd></div><div><dt>Duration</dt><dd>6 months</dd></div></dl>
+        <dl class="cs-jstats rv"><div><dt>Commits</dt><dd>52</dd></div><div><dt>Timeline</dt><dd>Apr – Dec 2026</dd></div><div><dt>Duration</dt><dd>8 months</dd></div></dl>
         <ol class="cs-jlist">
           <li class="cs-jentry rv"><time>Apr 2026</time><div><h3>A cloud you can click</h3><p>An initial cloud-services platform, then MySQL persistence, and on 29 April a move to a Java Swing desktop app with full create, read, update and delete.</p></div></li>
           <li class="cs-jentry rv"><time>Jun 2026</time><div><h3>Networking and isolation</h3><p>Docker sandboxing for compute, VPC subnets with network ACL firewalls, boot diagnostics, and IAM policy conditions. I also set up CI and a Dockerfile for the API.</p></div></li>
           <li class="cs-jentry rv"><time>Aug 2026</time><div><h3>The big build-out</h3><p>S3-triggered functions, a rightsizing advisor, a chaos engine, a Python CLI, multi-tenancy, and runtimes for compute and Lambda, all in one push.</p><p class="cs-jlesson"><b>What I took from it</b>Shipping that much in a handful of commits made the history hard to review. Smaller commits would have shown the reasoning.</p></div></li>
           <li class="cs-jentry rv"><time>Oct 2026</time><div><h3>Speaking the real protocol</h3><p>An S3-compatible wire protocol so standard tools can talk to it, SQS and SNS with a lock-free ring-buffer queue backend, a live topology diagram, and four architecture decision records explaining the main choices.</p><p class="cs-jlesson"><b>What I took from it</b>Writing ADRs made me check what the code does against what I meant it to do. This case study lists both.</p></div></li>
+          <li class="cs-jentry rv"><time>Dec 2026</time><div><h3>Making the claims true</h3><p>I audited the project against its own README and fixed what didn't hold: Flyway so a fresh clone starts, working launches, real SigV4 verification, IAM on every service, account isolation, a health monitor and real chaos, and a rewrite of the CLI in Java. Then I made Docker real: instances as containers sized by their type, and functions in sandboxed language containers, tested against a live daemon in CI.</p><p class="cs-jlesson"><b>What I took from it</b>Docker Desktop on Windows hid two bugs that only Linux CI showed, and Windows showed one that Linux never would. Testing against the real thing on both found what mocks couldn't.</p></div></li>
         </ol>
         <p class="cs-jsource rv">Dates and milestones come from the project's commit history on GitHub.</p>
       </div>

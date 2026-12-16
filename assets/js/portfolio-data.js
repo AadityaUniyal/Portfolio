@@ -86,10 +86,10 @@ window.PORTFOLIO_DATA = {
       shortDesc: "Imitates IAM, EC2, S3, Lambda, VPC and RDS locally, with a desktop UI, REST API and CLI.",
       description: "MiniCloud imitates AWS-style compute, storage, functions and IAM on a laptop, so you can upload to a bucket and watch a function fire on that upload, with no account and no bill.",
       problem: "Trying out how cloud services interact costs money and needs credentials when every experiment runs against a real account.",
-      solution: "AWS-style IAM evaluation on EC2 actions, an EC2 state machine with Docker-backed instances, S3 events that trigger Lambda behind a concurrency cap, retry and circuit breaker, and live progress over WebSocket.",
-      impact: "Makes service boundaries, event flow and failure handling inspectable on one machine. 80 JUnit tests run in CI.",
+      solution: "AWS-style IAM policies checked on every service call, EC2 instances as Docker containers sized by their instance type, S3 uploads that trigger Lambda functions in sandboxed language containers behind a concurrency cap, retry and per-function circuit breaker, and Auto Scaling that replaces instances Chaos Monkey kills.",
+      impact: "Makes service boundaries, event flow and failure handling inspectable on one machine. 282 JUnit tests run in CI, including tests against a real Docker daemon.",
       architecture: "Swing / CLI / REST → gateway (JWT) → IAM · EC2 · S3 · Lambda · VPC → triggers → function runtime → WebSocket progress",
-      tech: ["Java 17", "Spring Boot", "Docker", "Resilience4j", "Java Swing", "Python CLI"],
+      tech: ["Java 17", "Spring Boot", "Docker", "Resilience4j", "Java Swing", "picocli CLI"],
       category: ["cloud", "infrastructure"], color: "#0ea5e9", colorDark: "#0c4a6e", colorLight: "#e0f2fe",
       github: "https://github.com/AadityaUniyal/Mini-AWS", demo: null,
       diagramNodes: [{ label: "Desktop / CLI", type: "input" }, { label: "Gateway + IAM", type: "process" }, { label: "Cloud Services", type: "cloud", pulse: true }, { label: "Events + Progress", type: "output" }]

@@ -697,8 +697,8 @@
                 <span>S3 uploads trigger Lambda functions; progress streams live over WebSocket</span>
               </div>
 
-              <div class="project-facts"><span>IAM · EC2 · S3 · Lambda · VPC · RDS</span><span>Java 17 · Spring Boot</span><span>80 JUnit tests</span></div>
-              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li><strong>AWS-style IAM evaluation</strong> (explicit deny wins, then allow, else deny), enforced on EC2 actions.</li><li>An EC2 <strong>state machine</strong> with Docker-backed instances, and S3 events that trigger <strong>Lambda behind a concurrency cap, retry and circuit breaker</strong>.</li><li>Three ways in: a <strong>Java Swing desktop app, a REST API and a Python CLI</strong>, plus an S3-compatible endpoint.</li></ul></div>
+              <div class="project-facts"><span>IAM · EC2 · S3 · Lambda · VPC · RDS</span><span>Java 17 · Spring Boot · Docker</span><span>282 JUnit tests</span></div>
+              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li><strong>AWS-style IAM evaluation</strong> (explicit deny wins, then allow, else deny), enforced on every service call.</li><li>EC2 instances as <strong>Docker containers sized by instance type</strong>, and S3 events that trigger <strong>Lambda in sandboxed language containers</strong>, behind a concurrency cap, retry and circuit breaker.</li><li>Four ways in: a <strong>Java Swing desktop app, a REST API, a Java CLI</strong> and an S3-compatible endpoint signed with SigV4.</li></ul></div>
 
               <div class="project-tags">
                 <span class="tech-tag">Java</span>
@@ -706,7 +706,7 @@
                 <span class="tech-tag">Java 17</span>
                 <span class="tech-tag">Docker</span>
                 <span class="tech-tag">Resilience4j</span>
-                <span class="tech-tag">Python CLI</span>
+                <span class="tech-tag">picocli</span>
               </div>
 
               <div class="project-actions">
@@ -810,7 +810,7 @@
               <span class="skill-pill">React</span>
               <span class="skill-pill">Tailwind CSS</span>
               <span class="skill-pill">Java Swing</span>
-              <span class="skill-pill">Python CLI</span>
+              <span class="skill-pill">CLI tools (picocli)</span>
             </div>
           </div>
 
