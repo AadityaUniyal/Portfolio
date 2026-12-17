@@ -41,7 +41,8 @@ Portfolio/
 │   ├── case.css, case.js            # Case-study layout and architecture walkthrough
 ├── assets/
 │   ├── css/                         # style, components, animations, polish, intro, recruiter,
-│   │                                # experience, experience-page, about, leetcode, mobile
+│   │                                # experience, experience-page, about, leetcode, mobile,
+│   │                                # command-palette
 │   ├── js/
 │   │   ├── main.js                  # Home page behaviour
 │   │   ├── portfolio-data.js        # Project and profile content
@@ -50,6 +51,8 @@ Portfolio/
 │   │   ├── experience-page.js       # Experience page reading progress
 │   │   ├── leetcode.js              # LeetCode section (live stats, snapshot fallback)
 │   │   ├── mobile-nav.js            # Shared phone navigation
+│   │   ├── command-palette.js       # Ctrl/⌘ K or / palette, loaded on every page
+│   │   ├── skills-map.js            # Links each skill to the projects that use it
 │   │   └── analytics.js             # Vercel Web Analytics loader (skipped on localhost)
 │   ├── data/leetcode.json           # LeetCode snapshot fallback
 │   ├── images/
@@ -63,4 +66,6 @@ Portfolio/
 - **LeetCode stats:** the section fetches live numbers in the browser and falls back to `assets/data/leetcode.json`. Refresh the fallback with `python tools/update_leetcode.py`.
 - **Analytics:** `assets/js/analytics.js` loads Vercel Web Analytics on every page. It only records data once Analytics is enabled for the project in the Vercel dashboard.
 - **Search:** the home page carries JSON-LD `Person` data. When you add or rename a page, add it to `sitemap.xml`.
+- **Skills map:** each skill in `index.html` lists the projects that use it in `data-used-in` (project ids, plus `site` for this portfolio). A skill with no project stays a plain `<span>`. Keep the list in step with the case studies.
+- **Command palette:** its commands live at the top of `assets/js/command-palette.js`. Add a case study there when you add one to `projects/`.
 - **Links:** update profile and project links in `index.html` and `assets/js/portfolio-data.js` when they change.

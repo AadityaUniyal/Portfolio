@@ -193,87 +193,7 @@
     window.openProjectModalById = openModal;
   }
 
-  // ═════════════════════════════════════════════════════════════════════════
-  // 5. COMMAND PALETTE (CTRL + K / CMD + K)
-  // ═════════════════════════════════════════════════════════════════════════
-  function initCommandPalette() {
-    const cmdPalette = document.getElementById('cmd-palette');
-    const cmdTrigger = document.getElementById('cmd-trigger');
-    const cmdInput = document.getElementById('cmd-input');
-    const cmdItems = document.querySelectorAll('.cmd-item');
-
-    if (!cmdPalette) return;
-
-    function openPalette() {
-      cmdPalette.classList.add('open');
-      if (cmdInput) {
-        cmdInput.value = '';
-        setTimeout(() => cmdInput.focus(), 60);
-      }
-      if (window.AudioEngine) window.AudioEngine.playChime();
-    }
-
-    function closePalette() {
-      cmdPalette.classList.remove('open');
-      if (window.AudioEngine) window.AudioEngine.playClick();
-    }
-
-    if (cmdTrigger) cmdTrigger.addEventListener('click', openPalette);
-
-    window.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        if (cmdPalette.classList.contains('open')) closePalette();
-        else openPalette();
-      }
-      if (e.key === 'Escape' && cmdPalette.classList.contains('open')) {
-        closePalette();
-      }
-    });
-
-    cmdPalette.addEventListener('click', (e) => {
-      if (e.target === cmdPalette) closePalette();
-    });
-
-    if (cmdInput) {
-      cmdInput.addEventListener('input', () => {
-        const query = cmdInput.value.toLowerCase().trim();
-        cmdItems.forEach((item) => {
-          const match = item.textContent.toLowerCase().includes(query);
-          item.style.display = match ? 'flex' : 'none';
-        });
-      });
-    }
-
-    cmdItems.forEach((item) => {
-      item.addEventListener('click', () => {
-        const action = item.getAttribute('data-action');
-        closePalette();
-        handlePaletteAction(action);
-      });
-    });
-
-    function handlePaletteAction(action) {
-      if (!action) return;
-      if (action.startsWith('#')) {
-        const el = document.querySelector(action);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      } else if (action.startsWith('project-')) {
-        const pId = action.replace('project-', '');
-        if (window.openProjectModalById) window.openProjectModalById(pId);
-      } else if (action === 'copy-email') {
-        copyEmail();
-      } else if (action === 'toggle-lofi') {
-        if (window.AudioEngine) window.AudioEngine.toggleLoFi();
-      } else if (action === 'github') {
-        window.open('https://github.com/AadityaUniyal', '_blank');
-      } else if (action === 'linkedin') {
-        window.open('https://www.linkedin.com/in/aaditya-uniyal-48ab7b342/', '_blank');
-      } else if (action === 'leetcode') {
-        window.open('https://leetcode.com/u/Aaditya_Cheeks/', '_blank');
-      }
-    }
-  }
+  // 5. Command palette: handled by assets/js/command-palette.js (shared with every page).
 
   // ═════════════════════════════════════════════════════════════════════════
   // 6. 1-CLICK EMAIL CLIPBOARD COPY
@@ -316,13 +236,29 @@
     });
   }
 
+  // Live local time in Dehradun, so visitors in other time zones know when to expect a reply.
+  function initLocalTime() {
+    const el = document.getElementById('local-time');
+    if (!el || !window.Intl) return;
+    const fmt = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true });
+    const sameZone = Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Kolkata'
+      || new Date().getTimezoneOffset() === -330;
+    const tick = () => {
+      const time = fmt.format(new Date()).replace(/\s?(am|pm)$/i, (m) => ` ${m.trim().toUpperCase()}`);
+      el.textContent = sameZone ? `· ${time}, same time zone as you` : `· ${time} there now`;
+      el.title = 'India Standard Time, UTC+5:30';
+    };
+    tick();
+    setInterval(tick, 30000);
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initTypewriter();
     init3DTilt();
     initProjectFilters();
     initProjectModal();
-    initCommandPalette();
     initEmailCopy();
     initCredentialDisclosure();
+    initLocalTime();
   });
 })();

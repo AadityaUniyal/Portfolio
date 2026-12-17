@@ -40,6 +40,7 @@
   <link rel="stylesheet" href="assets/css/recruiter.css">
   <link rel="stylesheet" href="assets/css/leetcode.css">
   <link rel="stylesheet" href="assets/css/mobile.css">
+  <link rel="stylesheet" href="assets/css/command-palette.css">
   <script>try{if(sessionStorage.getItem('au-intro-seen')==='1'&&!/[?&]intro=1/.test(location.search))document.documentElement.classList.add('intro-skipped')}catch(e){}</script>
   <noscript><style>.cine-intro{display:none}</style></noscript>
   <meta name="theme-color" content="#101210">
@@ -209,6 +210,7 @@
       </ul>
 
       <div class="nav-actions">
+        <button class="cmdk-trigger" type="button" data-cmdk aria-label="Open the command palette" title="Jump anywhere">Jump to <kbd class="cmdk-trigger-key">Ctrl K</kbd></button>
         <a class="nav-resume" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↓</span></a>
         <!-- Mobile Menu Toggle -->
         <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle mobile menu">
@@ -735,99 +737,104 @@
         <div class="section-header">
           <div class="section-indicator">[ 03 // SKILLS ]</div>
           <h2 class="section-title">Tools I’ve used to build the work.</h2>
-          <p class="section-desc">A selection from the projects above—not a checklist detached from practice.</p>
+          <p class="section-desc">Every tool here is linked to the projects that use it. The number is how many of the five featured projects use it.</p>
         </div>
 
-        <div class="skills-category-grid">
-          
+        <div class="skills-category-grid" id="skills-grid">
           <div class="skill-category-card">
             <div class="skill-cat-header">
-              <div class="cat-icon">⚡</div>
+              <div class="cat-icon" style="color: #9ed4c3;" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></div>
               <h3 class="cat-title">Languages</h3>
             </div>
             <div class="skill-badges-container">
-              <span class="skill-pill">Java</span>
-              <span class="skill-pill">Python</span>
-              <span class="skill-pill">C++</span>
-              <span class="skill-pill">C</span>
-              <span class="skill-pill">JavaScript</span>
-              <span class="skill-pill">TypeScript</span>
-              <span class="skill-pill">SQL</span>
-              <span class="skill-pill">HTML / CSS</span>
+              <button type="button" class="skill-pill" data-used-in="mini-aws">Java<b class="skill-count" aria-hidden="true">1</b></button>
+              <button type="button" class="skill-pill" data-used-in="fitness-smarty quorum darkstori">Python<b class="skill-count" aria-hidden="true">3</b></button>
+              <span class="skill-pill skill-pill-plain">C++</span>
+              <span class="skill-pill skill-pill-plain">C</span>
+              <button type="button" class="skill-pill" data-used-in="site">JavaScript</button>
+              <button type="button" class="skill-pill" data-used-in="barrier-lens fitness-smarty">TypeScript<b class="skill-count" aria-hidden="true">2</b></button>
+              <button type="button" class="skill-pill" data-used-in="barrier-lens fitness-smarty quorum darkstori">SQL<b class="skill-count" aria-hidden="true">4</b></button>
+              <button type="button" class="skill-pill" data-used-in="site">HTML / CSS</button>
             </div>
           </div>
-
           <div class="skill-category-card">
             <div class="skill-cat-header">
-              <div class="cat-icon" style="color: #a855f7;">🤖</div>
-              <h3 class="cat-title">AI & LLM Systems</h3>
+              <div class="cat-icon" style="color: #c4a8ff;" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 10h4v4h-4z"/></svg></div>
+              <h3 class="cat-title">AI &amp; LLM Systems</h3>
             </div>
             <div class="skill-badges-container">
-              <span class="skill-pill">Agentic Workflows</span>
-              <span class="skill-pill">LLM Applications</span>
-              <span class="skill-pill">YOLOv8</span>
-              <span class="skill-pill">Gemini</span>
-              <span class="skill-pill">Groq</span>
-              <span class="skill-pill">LightGBM</span>
+              <button type="button" class="skill-pill" data-used-in="barrier-lens quorum">Agentic Workflows<b class="skill-count" aria-hidden="true">2</b></button>
+              <button type="button" class="skill-pill" data-used-in="barrier-lens quorum">LLM Applications<b class="skill-count" aria-hidden="true">2</b></button>
+              <button type="button" class="skill-pill" data-used-in="fitness-smarty">YOLOv8<b class="skill-count" aria-hidden="true">1</b></button>
+              <button type="button" class="skill-pill" data-used-in="barrier-lens quorum fitness-smarty">Gemini<b class="skill-count" aria-hidden="true">3</b></button>
+              <button type="button" class="skill-pill" data-used-in="barrier-lens quorum">Groq<b class="skill-count" aria-hidden="true">2</b></button>
+              <button type="button" class="skill-pill" data-used-in="darkstori">LightGBM<b class="skill-count" aria-hidden="true">1</b></button>
             </div>
           </div>
-
           <div class="skill-category-card">
             <div class="skill-cat-header">
-              <div class="cat-icon" style="color: #0ea5e9;">🏗️</div>
-              <h3 class="cat-title">Backend & Cloud</h3>
+              <div class="cat-icon" style="color: #7cc4f0;" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div>
+              <h3 class="cat-title">Backend &amp; Cloud</h3>
             </div>
             <div class="skill-badges-container">
-              <span class="skill-pill">Spring Boot</span>
-              <span class="skill-pill">FastAPI</span>
-              <span class="skill-pill">Docker</span>
-              <span class="skill-pill">Modular Monoliths</span>
-              <span class="skill-pill">RESTful APIs</span>
+              <button type="button" class="skill-pill" data-used-in="mini-aws">Spring Boot<b class="skill-count" aria-hidden="true">1</b></button>
+              <button type="button" class="skill-pill" data-used-in="fitness-smarty quorum darkstori">FastAPI<b class="skill-count" aria-hidden="true">3</b></button>
+              <button type="button" class="skill-pill" data-used-in="mini-aws">Docker<b class="skill-count" aria-hidden="true">1</b></button>
+              <button type="button" class="skill-pill" data-used-in="mini-aws">Modular Monoliths<b class="skill-count" aria-hidden="true">1</b></button>
+              <button type="button" class="skill-pill" data-used-in="fitness-smarty quorum darkstori mini-aws">RESTful APIs<b class="skill-count" aria-hidden="true">4</b></button>
             </div>
           </div>
-
           <div class="skill-category-card">
             <div class="skill-cat-header">
-              <div class="cat-icon" style="color: #10b981;">🗄️</div>
-              <h3 class="cat-title">Databases & Storage</h3>
+              <div class="cat-icon" style="color: #86d9a8;" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+              <h3 class="cat-title">Databases &amp; Storage</h3>
             </div>
             <div class="skill-badges-container">
-              <span class="skill-pill">PostgreSQL</span>
-              <span class="skill-pill">Redis</span>
-              <span class="skill-pill">SQLite</span>
-              <span class="skill-pill">Neon</span>
-              <span class="skill-pill">SQLAlchemy</span>
+              <button type="button" class="skill-pill" data-used-in="barrier-lens fitness-smarty quorum darkstori">PostgreSQL<b class="skill-count" aria-hidden="true">4</b></button>
+              <button type="button" class="skill-pill" data-used-in="quorum darkstori">Redis<b class="skill-count" aria-hidden="true">2</b></button>
+              <button type="button" class="skill-pill" data-used-in="fitness-smarty quorum darkstori">SQLite<b class="skill-count" aria-hidden="true">3</b></button>
+              <button type="button" class="skill-pill" data-used-in="barrier-lens fitness-smarty quorum darkstori">Neon<b class="skill-count" aria-hidden="true">4</b></button>
+              <button type="button" class="skill-pill" data-used-in="fitness-smarty">SQLAlchemy<b class="skill-count" aria-hidden="true">1</b></button>
             </div>
           </div>
-
           <div class="skill-category-card">
             <div class="skill-cat-header">
-              <div class="cat-icon" style="color: #f59e0b;">🎨</div>
-              <h3 class="cat-title">Frontend & UI</h3>
+              <div class="cat-icon" style="color: #f3c46f;" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></div>
+              <h3 class="cat-title">Frontend &amp; UI</h3>
             </div>
             <div class="skill-badges-container">
-              <span class="skill-pill">Next.js</span>
-              <span class="skill-pill">React</span>
-              <span class="skill-pill">Tailwind CSS</span>
-              <span class="skill-pill">Java Swing</span>
-              <span class="skill-pill">CLI tools (picocli)</span>
+              <button type="button" class="skill-pill" data-used-in="barrier-lens quorum">Next.js<b class="skill-count" aria-hidden="true">2</b></button>
+              <button type="button" class="skill-pill" data-used-in="barrier-lens fitness-smarty darkstori">React<b class="skill-count" aria-hidden="true">3</b></button>
+              <span class="skill-pill skill-pill-plain">Tailwind CSS</span>
+              <button type="button" class="skill-pill" data-used-in="mini-aws">Java Swing<b class="skill-count" aria-hidden="true">1</b></button>
+              <button type="button" class="skill-pill" data-used-in="mini-aws">CLI tools (picocli)<b class="skill-count" aria-hidden="true">1</b></button>
             </div>
           </div>
-
           <div class="skill-category-card">
             <div class="skill-cat-header">
-              <div class="cat-icon" style="color: #f97316;">🔧</div>
-              <h3 class="cat-title">DevOps & Tooling</h3>
+              <div class="cat-icon" style="color: #f59e6b;" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></div>
+              <h3 class="cat-title">DevOps &amp; Tooling</h3>
             </div>
             <div class="skill-badges-container">
-              <span class="skill-pill">Git & GitHub</span>
-              <span class="skill-pill">GitHub Actions CI/CD</span>
-              <span class="skill-pill">Maven</span>
-              <span class="skill-pill">Automated Tests</span>
-              <span class="skill-pill">Docker Compose</span>
+              <button type="button" class="skill-pill" data-used-in="barrier-lens fitness-smarty quorum darkstori mini-aws site">Git &amp; GitHub<b class="skill-count" aria-hidden="true">5</b></button>
+              <button type="button" class="skill-pill" data-used-in="barrier-lens fitness-smarty quorum darkstori mini-aws">GitHub Actions CI/CD<b class="skill-count" aria-hidden="true">5</b></button>
+              <button type="button" class="skill-pill" data-used-in="mini-aws">Maven<b class="skill-count" aria-hidden="true">1</b></button>
+              <button type="button" class="skill-pill" data-used-in="barrier-lens fitness-smarty quorum darkstori mini-aws">Automated Tests<b class="skill-count" aria-hidden="true">5</b></button>
+              <button type="button" class="skill-pill" data-used-in="mini-aws">Docker Compose<b class="skill-count" aria-hidden="true">1</b></button>
             </div>
           </div>
+        </div>
 
+        <div class="skills-proof" id="skills-proof">
+          <p class="skills-proof-readout" aria-live="polite"><span class="skills-proof-prompt" aria-hidden="true">&gt;</span> <span id="skills-proof-text">Pick a tool to see which projects use it, or a project to see its stack.</span></p>
+          <ul class="skills-proof-projects" aria-label="Featured projects">
+            <li><a class="proof-project" href="projects/barrier-lens.html" data-project="barrier-lens">BarrierLens</a></li>
+            <li><a class="proof-project" href="projects/fitness-smarty.html" data-project="fitness-smarty">Smarty</a></li>
+            <li><a class="proof-project" href="projects/quorum.html" data-project="quorum">Quorum OS</a></li>
+            <li><a class="proof-project" href="projects/darkstori.html" data-project="darkstori">DarkStori</a></li>
+            <li><a class="proof-project" href="projects/mini-aws.html" data-project="mini-aws">MiniCloud</a></li>
+            <li><span class="proof-project proof-project-site" data-project="site" tabindex="0" title="Hand-written HTML, CSS and JavaScript, no framework">This site</span></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -1077,7 +1084,7 @@
           </p>
           <ul class="contact-facts" aria-label="At a glance">
             <li><small>Looking for</small><span>SWE, AI &amp; backend internships</span></li>
-            <li><small>Based in</small><span>Dehradun, India (IST)</span></li>
+            <li><small>Based in</small><span>Dehradun, India <span class="local-time" id="local-time">(IST, UTC+5:30)</span></span></li>
             <li><small>Studying</small><span>B.Tech CSE, Graphic Era · ’28</span></li>
             <li><small>Leading</small><span>GDG on Campus Graphic Era</span></li>
           </ul>
@@ -1197,5 +1204,7 @@
   <script src="assets/js/experience.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/leetcode.js"></script>
+  <script src="assets/js/skills-map.js" defer></script>
+  <script src="assets/js/command-palette.js" defer></script>
 </body>
 </html>

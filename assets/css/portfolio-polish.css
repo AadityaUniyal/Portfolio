@@ -130,3 +130,29 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a4d9c4; outline-offs
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Skills proof map (assets/js/skills-map.js): each tool lights up the projects that use it. */
+#skills { --map-accent: #47b8e8; }
+#skills .skill-pill { font: inherit; font-size: .825rem; font-weight: 500; line-height: 1.3; cursor: pointer; transition: opacity .25s, transform .25s cubic-bezier(.2,.7,.2,1), color .25s, border-color .25s, background .25s; }
+#skills .skill-pill-plain { cursor: default; }
+#skills .cat-icon { background: color-mix(in srgb, currentColor 13%, transparent); border: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+#skills .skill-count { display: inline-grid; place-items: center; min-width: 1.15rem; height: 1.15rem; padding: 0 .25rem; border-radius: 99px; background: rgba(255,255,255,.06); color: var(--text-muted, #8d918a); font: 600 .62rem var(--font-mono); transition: background .25s, color .25s; }
+#skills .skill-pill:hover .skill-count, #skills .skill-pill.is-lit .skill-count { background: color-mix(in srgb, var(--map-accent) 30%, transparent); color: #fff; }
+#skills .skills-category-grid.is-mapping .skill-pill:not(.is-lit) { opacity: .32; }
+#skills .skill-pill.is-lit { transform: translateY(-2px); border-color: color-mix(in srgb, var(--map-accent) 60%, transparent); background: color-mix(in srgb, var(--map-accent) 14%, transparent); color: #fff; }
+#skills .skill-pill.is-pinned { box-shadow: 0 0 0 1px var(--map-accent), 0 0 18px color-mix(in srgb, var(--map-accent) 35%, transparent); }
+#skills .skill-pill:hover { transform: translateY(-2px); }
+
+.skills-proof { display: flex; flex-direction: column; gap: .85rem; margin-top: 1.25rem; padding: 1rem 1.25rem; border: 1px solid var(--border-subtle); border-radius: 14px; background: rgba(255,255,255,.02); }
+.skills-proof-readout { min-height: 3.2em; margin: 0; color: var(--text-secondary); font: .82rem/1.6 var(--font-mono); }
+.skills-proof-prompt { color: var(--map-accent); }
+.skills-proof-projects { order: -1; display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.proof-project { display: inline-block; padding: .38rem .75rem; border: 1px solid var(--border-subtle); border-radius: 99px; color: var(--text-secondary); font-size: .8rem; text-decoration: none; transition: opacity .25s, color .25s, border-color .25s, background .25s, transform .25s; }
+.proof-project:hover, .proof-project:focus-visible { color: #fff; }
+.proof-project-site { border-style: dashed; cursor: default; }
+.skills-proof.is-mapping .proof-project:not(.is-lit) { opacity: .3; }
+.proof-project.is-lit { transform: translateY(-2px); border-color: color-mix(in srgb, var(--map-accent) 60%, transparent); background: color-mix(in srgb, var(--map-accent) 14%, transparent); color: #fff; }
+@media (max-width: 640px) { .skills-proof { padding: .9rem; } .skills-proof-readout { min-height: 4.8em; } }
+
+/* Live Dehradun time in the contact facts */
+.local-time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
