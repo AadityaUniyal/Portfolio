@@ -18,9 +18,11 @@ It has no framework and no build step: plain HTML, CSS and vanilla JavaScript, d
 
 - **Quorum OS** — document intelligence with agent consensus, deterministic arithmetic and evidence provenance.
 - **DarkStori** — an operations platform for quick-commerce networks.
-- **BarrierLens** — agentic web accessibility testing and code remediation.
-- **Smarty (Fitness_Smarty)** — an Indian food log with a Hinglish meal parser and an adaptive calorie coach.
+- **BarrierLens** — keyboard-only accessibility testing with proven traps, scored detectors and a GitHub Action.
+- **Smarty (Fitness_Smarty)** — a gym trainer and diet planner for Indian food, with a Hinglish meal parser, an adaptive coach and Sakhi.
 - **MiniCloud** — a local simulation of core AWS workflows.
+
+Recent builds, shown as compact cards without a case study: **PhantomGate** (catches package names AI coding assistants invent) and **Sulcus** (brain-tumour MRI research prototype, not for clinical use).
 
 ## Run locally
 

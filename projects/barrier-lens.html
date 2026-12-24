@@ -10,7 +10,7 @@
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://aadityauniyal.vercel.app/projects/barrier-lens.html">
   <meta property="og:title" content="BarrierLens — how it works · Aaditya Uniyal">
-  <meta property="og:description" content="Case study: BarrierLens drives a website with only the keyboard in headless Chromium and flags keyboard traps, focus order that doesn't match the layout, and screen changes a screen reader would never announce.">
+  <meta property="og:description" content="Case study: BarrierLens uses a website with only the keyboard in real Chromium and reports proven keyboard traps, unreachable controls, missing names and silent changes, scored against labelled pages and usable as a GitHub Action.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aadityauniyal.vercel.app/projects/barrier-lens.html">
   <meta property="og:site_name" content="Aaditya Uniyal">
@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://aadityauniyal.vercel.app/assets/images/og-card.png">
   <title>BarrierLens — how it works · Aaditya Uniyal</title>
-  <meta name="description" content="Case study: BarrierLens drives a website with only the keyboard in headless Chromium and flags keyboard traps, focus order that doesn't match the layout, and screen changes a screen reader would never announce.">
+  <meta name="description" content="Case study: BarrierLens uses a website with only the keyboard in real Chromium and reports proven keyboard traps, unreachable controls, missing names and silent changes, scored against labelled pages and usable as a GitHub Action.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -44,18 +44,19 @@
   <main>
     <section class="cs-hero">
       <div class="wrap">
-        <p class="cs-eyebrow"><span>Case study 01 / 05</span><span>Accessibility</span><span>Browser agents</span></p>
+        <p class="cs-eyebrow"><span>Case study 01 / 05</span><span>Accessibility</span><span>Deterministic testing</span></p>
         <h1>BarrierLens</h1>
-        <p class="cs-deck">It opens a website in headless Chromium and <strong>uses it with only the keyboard</strong>, the way many disabled people do. It records where focus goes and what changes on screen, then flags keyboard traps, focus order that doesn't match the layout, and changes a screen reader would never announce.</p>
+        <p class="cs-deck">It opens a website in real Chromium and <strong>uses it with only the keyboard</strong>, the way many disabled people do. It reports four kinds of barrier, each with the evidence behind it: keyboard traps, controls the keyboard can never reach, controls with no name, and changes a screen reader is never told about. It makes <strong>no model calls</strong>, so every run is reproducible and every detector is scored against labelled pages.</p>
         <div class="cs-actions">
           <a class="cs-btn primary" href="https://github.com/AadityaUniyal/BarrierLens" target="_blank" rel="noopener">Read the code ↗</a>
+          <a class="cs-btn" href="https://github.com/AadityaUniyal/BarrierLens/blob/main/docs/GITHUB_ACTION.md" target="_blank" rel="noopener">Use it as a GitHub Action ↗</a>
           <a class="cs-btn" href="#journey">Read the build journey ↓</a>
         </div>
         <dl class="cs-facts">
-          <div><dt>Built</dt><dd>Oct – Nov 2026 · 140 commits</dd></div>
+          <div><dt>Built</dt><dd>Oct – Dec 2026 · 155 commits</dd></div>
           <div><dt>Stack</dt><dd>Next.js 15 · Playwright · CDP</dd></div>
-          <div><dt>Data</dt><dd>Postgres (Supabase) · ~30 tables</dd></div>
-          <div><dt>Engine checks</dt><dd>Seeded fixtures, run in CI</dd></div>
+          <div><dt>Accuracy</dt><dd>19 labelled pages, scored in CI</dd></div>
+          <div><dt>Runs as</dt><dd>Workspace · GitHub Action · Docker</dd></div>
         </dl>
       </div>
     </section>
@@ -66,16 +67,17 @@
         <h2 class="rv">The worst accessibility bugs only appear when you use the page.</h2>
         <div class="cs-two rv">
           <div>
-            <p>Linters like axe inspect markup at load time. They can't see a <strong>modal that traps focus</strong> once it opens, an <strong>error toast that appears silently</strong>, or a Tab order that jumps around the screen. Those only show up during interaction, and they're exactly what blocks keyboard and screen-reader users.</p>
-            <p>So BarrierLens doesn't read the page; it <strong>operates</strong> it. A bounded agent presses real keys, and detectors watch what each key press actually did.</p>
+            <p>Linters like axe inspect markup at load time. They can't see a <strong>modal that traps focus</strong> once it opens, a <strong>link that throws focus away</strong> the moment it arrives, or an <strong>error toast that appears silently</strong>. Those only show up during interaction, and they're exactly what blocks keyboard and screen-reader users.</p>
+            <p>So BarrierLens doesn't read the page; it <strong>operates</strong> it. It presses real keys, and detectors watch what each key press actually did. A trap is only called <em>proven</em> after it has been replayed from scratch and reproduced three times out of three.</p>
           </div>
           <div class="cs-callout">
             <h3>What it checks</h3>
             <ul>
               <li>Keyboard traps: WCAG 2.1.2</li>
-              <li>Tab order vs visual order: 1.3.2, 2.4.3</li>
-              <li>Unannounced status changes: 4.1.3, 3.3.1</li>
-              <li>Accessible names, plus an axe-core baseline</li>
+              <li>Controls the keyboard can't reach: 2.1.1</li>
+              <li>Missing accessible names: 4.1.2</li>
+              <li>Unannounced status changes: 4.1.3</li>
+              <li>Tab order vs layout (suspected only), plus an axe-core baseline</li>
             </ul>
           </div>
         </div>
@@ -85,53 +87,51 @@
     <section class="cs-section" id="how">
       <div class="wrap">
         <p class="cs-label">How it works</p>
-        <h2 class="rv">An audit, from URL to findings to a report.</h2>
-        <p class="cs-lead rv">Scroll through the stages; the diagram follows. Dashed boxes are optional AI or external services.</p>
+        <h2 class="rv">An audit, from URL to proven findings to a failing test.</h2>
+        <p class="cs-lead rv">Scroll through the stages; the diagram follows. The dashed line is the GitHub Action, which runs the same pipeline without a database.</p>
 
         <div class="cs-flow">
           <ol class="cs-steps">
-            <li class="cs-step" data-nodes="ui api guard" data-edges="ui>api api>guard" data-caption="A URL and a goal are posted to the audit route, which applies target rules, quotas and a step budget.">
+            <li class="cs-step" data-nodes="ui api guard queue" data-edges="ui>api api>guard api>queue" data-caption="A URL and the task a user must complete are checked by guardrails, then queued in Postgres for a separate worker.">
               <h3>Submit a target</h3>
-              <p>A URL and a goal ("sign up for the newsletter") go to an audit route that streams results as Server-Sent Events. Before anything runs, guardrails refuse private and cloud-metadata addresses in production (with one gap, listed under limits), cap the goal at 500 characters, clamp the step budget to 4–12 (default 8), and apply per-IP quotas and a concurrency cap.</p>
-              <div class="cs-files"><code>app/api/audit/stream/route.ts</code><code>security/target-policy.ts</code></div>
+              <p>A signed-in user posts a URL and the task a person must complete ("sign up for the newsletter"). Guardrails refuse private and cloud-metadata addresses (protocol-relative <code>//</code> inputs included), cap the task at 500 characters and clamp the step budget to 4–12. The job then goes into a <b>Postgres queue</b> that a separate worker process reads.</p>
+              <div class="cs-files"><code>app/api/audit/enqueue/route.ts</code><code>security/target-policy.ts</code><code>scripts/worker.mjs</code></div>
             </li>
-            <li class="cs-step" data-nodes="guard browser observer" data-edges="guard>browser browser>observer" data-caption="Chromium loads the page with an injected observer for focus, DOM mutations and live regions, and reads the accessibility tree.">
+            <li class="cs-step" data-nodes="queue browser observer" data-edges="queue>browser browser>observer" data-caption="The worker opens Chromium with an observer injected before the page loads.">
               <h3>Open and instrument</h3>
-              <p>Playwright launches Chromium (1280 × 800, or 320 × 568 for the low-vision persona) and injects an <b>observer script</b> before the page loads. It hooks focus events, watches DOM mutations, and buffers anything said by live regions. Consent banners are dismissed, and bot walls are reported rather than silently failing.</p>
+              <p>Playwright launches Chromium (1280 × 800, or 320 × 568 for the low-vision persona) and injects an <b>observer script</b> before the page loads. It hooks focus events, watches DOM mutations and buffers what live regions say. Consent banners are dismissed, and bot walls are reported instead of silently failing.</p>
               <div class="cs-files"><code>agent/auditor-core.ts</code><code>cdp/observer-script.ts</code></div>
             </li>
-            <li class="cs-step" data-nodes="browser focus axe" data-edges="browser>focus browser>axe" data-caption="Baseline checks on the accessibility tree: Kendall τ for focus vs visual order, axe-core, accessible names.">
-              <h3>Baseline checks</h3>
-              <p>From the Chrome DevTools Protocol accessibility tree, it compares the page's <b>DOM / accessibility-tree order</b> (the order Tab would follow) with the <b>visual reading order</b> using Kendall τ, runs axe-core in the page, and checks accessible names for empty or misleading labels.</p>
-              <div class="cs-files"><code>engines/focus-graph.ts</code><code>engines/axe-baseline-runner.ts</code><code>engines/accname-provenance.ts</code></div>
+            <li class="cs-step" data-nodes="browser sweep" data-edges="browser>sweep" data-caption="A deterministic sweep walks Tab, Shift+Tab and arrow keys, builds the focus graph and compares it with every operable control.">
+              <h3>Keyboard sweep</h3>
+              <p>Before the journey, a <b>deterministic sweep</b> walks the page with Tab, Shift+Tab and arrow keys, waiting for queued timers and the next frame after each press. Every focus move becomes an edge in a graph. The sweep then compares what focus reached with <b>every operable control</b>, including plain elements with click listeners found through the DevTools protocol. Open dialogs get a containment probe (Tab, Shift+Tab, Escape, a reachable Close or Cancel). axe-core and accessible-name checks run alongside.</p>
+              <div class="cs-files"><code>engines/keyboard-sweep.ts</code><code>engines/focus-graph.ts</code><code>engines/accname-provenance.ts</code></div>
             </li>
-            <li class="cs-step" data-nodes="policy browser observer" data-edges="observer>policy policy>browser" data-caption="Each step, a ranker (or, when unsure, an LLM cascade) picks one key; the observer records what it did.">
-              <h3>Keyboard step loop</h3>
-              <p>Each step chooses <b>one key</b>: Tab, Shift+Tab, Enter, Space, Escape, or typing. The agent can't click. A heuristic ranker scores the options; if its confidence is below 0.78 the decision falls through a cascade: an optional local model → AWS Bedrock Nova Micro → Groq Llama 3.3 70B → Gemini 2.0 Flash → fixed rules.</p>
-              <p>After each key it waits 400 ms, then reads exactly what that key caused: focus moves, mutations, announcements. Once a Tab, Enter or Space press changes nothing, later decisions skip the ranker and go to the model cascade.</p>
-              <div class="cs-files"><code>agent/llm-router.ts</code><code>ml/action-ranker.ts</code><code>agent/reflexion-engine.ts</code></div>
-            </li>
-            <li class="cs-step" data-nodes="focus gap observer" data-edges="observer>gap browser>focus" data-caption="Tarjan's algorithm finds focus sinks; an Escape probe tests open dialogs; the gap detector matches visible changes to announcements.">
-              <h3>Behavioural detectors</h3>
-              <p>Every focus move adds an edge to a graph; <b>Tarjan's strongly-connected components</b> finds cycles with no way out (a trap). If a dialog is open, a single Escape press checks it can be dismissed. The <b>announcement-gap</b> detector checks each visible change against what a screen reader would have been told.</p>
+            <li class="cs-step" data-nodes="browser walk observer gap" data-edges="browser>walk observer>gap" data-caption="A fixed key policy walks the journey; the announcement-gap detector checks each visible change.">
+              <h3>Journey walk</h3>
+              <p>The walk uses a <b>fixed key policy</b>: Enter once on each button, Escape after three Tabs, otherwise Tab. After each key it reads exactly what that key caused: focus moves, mutations and announcements. The <b>announcement-gap</b> detector checks every visible change against what a screen reader would have been told.</p>
               <span class="cs-note">Announcements are inferred from ARIA semantics (live regions, roles, focus); no real screen reader is involved.</span>
-              <div class="cs-files"><code>engines/focus-graph.ts</code><code>engines/announcement-gap.ts</code><code>engines/symbolic-model-checker.ts</code></div>
+              <div class="cs-files"><code>agent/keyboard-walk.ts</code><code>engines/announcement-gap.ts</code></div>
             </li>
-            <li class="cs-step" data-nodes="api db focus gap axe" data-edges="focus>db gap>db axe>db" data-caption="Findings with WCAG tags and a severity score stream to the client and are stored in Postgres.">
-              <h3>Stream and store</h3>
-              <p>Each finding carries its WCAG criteria, a 0–10 severity score, a trust tier (proven / observed / suspected) and the raw evidence. Findings stream to the browser as they're found and are saved with the run's steps in Supabase Postgres, which also serves as a job queue using <code>SKIP LOCKED</code>.</p>
-              <div class="cs-files"><code>lib/supabase/db.ts</code><code>app/api/worker/tick/route.ts</code></div>
+            <li class="cs-step" data-nodes="sweep proof" data-edges="sweep>proof" data-caption="Each trap is replayed in a fresh browser, shortened with delta debugging, and kept as proven only if it reproduces 3 times out of 3.">
+              <h3>Prove each trap</h3>
+              <p>A trap from the sweep is replayed from page load in a <b>fresh browser</b>. Delta debugging (ddmin) shortens its key sequence to one where no chunk can be dropped, within a fixed budget of page loads. The short sequence is replayed again, and the trap stays <b>proven</b> only if it reproduces 3 times out of 3; otherwise it is downgraded.</p>
+              <div class="cs-files"><code>replay/trap-proof.ts</code></div>
             </li>
-            <li class="cs-step" data-nodes="db repair" data-edges="db>repair" data-caption="A finding becomes a suggested patch, optionally replayed in the browser, then proposed as a GitHub pull request.">
-              <h3>Suggest a fix</h3>
-              <p>A finding can be turned into a suggested patch, replayed in the browser with the fix injected, and opened as a branch + pull request through the GitHub REST API. The pull-request text claims more checking than actually runs (see limits).</p>
-              <span class="cs-note">This part is early: patches are templates per finding type rather than edits located in the real source, and the replay check is weak. It's the area I'd rebuild first.</span>
-              <div class="cs-files"><code>repair/git-patch-generator.ts</code><code>repair/verified-replay.ts</code></div>
+            <li class="cs-step" data-nodes="proof walk gap db api" data-edges="proof>db walk>db gap>db db>api" data-caption="Findings, steps and ordered progress events are saved in Postgres and streamed back over SSE.">
+              <h3>Store and stream</h3>
+              <p>Each finding carries its WCAG criteria, a per-kind severity, a trust tier (proven / observed / suspected) and the raw evidence. The worker claims jobs with <code>FOR UPDATE SKIP LOCKED</code>, sends a heartbeat, and stale jobs are recovered for up to 3 attempts. Progress is written as ordered events and streamed to the browser over Server-Sent Events, resuming from <code>Last-Event-ID</code> after a reconnect. Runs can be replayed step by step and compared with each other.</p>
+              <div class="cs-files"><code>lib/supabase/db.ts</code><code>app/api/audit/stream/[id]/route.ts</code><code>engines/severity.ts</code></div>
             </li>
-            <li class="cs-step" data-nodes="db report" data-edges="db>report" data-caption="Findings are mapped onto 12 WCAG criteria and exported as a VPAT-style HTML / JSON / Markdown report.">
-              <h3>Conformance report</h3>
-              <p>Findings are mapped onto 12 WCAG / Section 508 criteria and exported as a VPAT 2.5-style report in HTML, JSON or Markdown, with a SHA-256 fingerprint of the report id, target, date and failure counts, and a Merkle root over the findings.</p>
-              <div class="cs-files"><code>compliance/vpat-generator.ts</code><code>app/api/audit/[id]/export/route.ts</code></div>
+            <li class="cs-step" data-nodes="db report" data-edges="db>report" data-caption="Findings become a VPAT-style report and Playwright tests that fail until the barrier is fixed.">
+              <h3>Report and regression tests</h3>
+              <p>Findings map onto 12 WCAG / Section 508 criteria in a VPAT-style report (HTML, JSON or Markdown) with a SHA-256 fingerprint. A criterion nothing tested is marked <b>Not Evaluated</b>, never "Supports". Each finding also exports as a <b>Playwright test</b> that fails while the barrier exists and passes once it is fixed.</p>
+              <div class="cs-files"><code>compliance/vpat-generator.ts</code><code>replay/regression-tests.ts</code></div>
+            </li>
+            <li class="cs-step" data-nodes="ui browser report" data-edges="ui>browser" data-caption="As a GitHub Action, the same pipeline runs inside CI with no database or keys, and fails only on new barriers.">
+              <h3>Gate pull requests</h3>
+              <p>The repository root is a composite <b>GitHub Action</b>. It needs no database, account or API key. It audits the listed pages, fails only on barriers above a severity and trust threshold, and can ignore known findings with a baseline so a pull request fails only on <em>new</em> ones. It writes JUnit, JSON, a job summary, one updated PR comment and a Mermaid diagram of the focus path.</p>
+              <div class="cs-files"><code>action.yml</code><code>docs/GITHUB_ACTION.md</code></div>
             </li>
           </ol>
 
@@ -143,31 +143,31 @@
               </div>
               <div class="cs-arch" role="img" aria-label="Architecture diagram"></div>
               <p class="cs-arch-caption"></p>
-              <div class="cs-legend"><span>Service</span><span class="l-store">Data store</span><span class="l-ai">AI / external</span><span class="l-opt">Optional path</span></div>
+              <div class="cs-legend"><span>Service</span><span class="l-store">Data store</span><span class="l-opt">Optional path</span></div>
             </div>
           </div>
         </div>
         <script type="application/json" id="arch-spec">
         {"cols":12,"rows":9,
          "nodes":[
-          {"id":"ui","label":"Web app","sub":"Next.js 15","x":1.8,"y":1},
-          {"id":"api","label":"Audit API","sub":"SSE stream","x":6,"y":1},
-          {"id":"guard","label":"Guardrails","sub":"targets · quota","x":10.2,"y":1},
-          {"id":"policy","label":"Action policy","sub":"ranker → LLMs","x":1.8,"y":3.4,"kind":"ai"},
+          {"id":"ui","label":"Workspace / Action","sub":"Next.js 15 · action.yml","x":1.8,"y":1},
+          {"id":"api","label":"Audit API","sub":"enqueue · SSE","x":6,"y":1},
+          {"id":"guard","label":"Guardrails","sub":"targets · budget","x":10.2,"y":1},
+          {"id":"queue","label":"Job queue","sub":"SKIP LOCKED","x":1.8,"y":3.4,"kind":"store"},
           {"id":"browser","label":"Chromium","sub":"Playwright · CDP","x":6,"y":3.4},
           {"id":"observer","label":"Page observer","sub":"focus · mutations","x":10.2,"y":3.4},
-          {"id":"focus","label":"Focus graph","sub":"τ · Tarjan","x":1.8,"y":5.6},
-          {"id":"axe","label":"axe-core","sub":"baseline","x":6,"y":5.6},
-          {"id":"gap","label":"Announcement gap","sub":"live regions","x":10.2,"y":5.6},
-          {"id":"repair","label":"Repair","sub":"patch → GitHub PR","x":1.8,"y":7.9},
+          {"id":"sweep","label":"Keyboard sweep","sub":"Tarjan · reachability","x":1.8,"y":5.6},
+          {"id":"walk","label":"Journey walk","sub":"fixed key policy","x":6,"y":5.6},
+          {"id":"gap","label":"Silent updates","sub":"announcement gap","x":10.2,"y":5.6},
+          {"id":"proof","label":"Trap proof","sub":"ddmin · 3 of 3","x":1.8,"y":7.9},
           {"id":"db","label":"Postgres","sub":"Supabase","x":6,"y":7.9,"kind":"store"},
-          {"id":"report","label":"VPAT report","sub":"12 criteria","x":10.2,"y":7.9}
+          {"id":"report","label":"Report · tests","sub":"VPAT · Playwright","x":10.2,"y":7.9}
          ],
          "edges":[
-          {"from":"ui","to":"api"},{"from":"api","to":"guard"},{"from":"guard","to":"browser"},{"from":"browser","to":"observer"},
-          {"from":"observer","to":"policy"},{"from":"policy","to":"browser"},{"from":"browser","to":"focus"},{"from":"browser","to":"axe"},
-          {"from":"observer","to":"gap"},{"from":"focus","to":"db"},{"from":"gap","to":"db"},{"from":"axe","to":"db"},
-          {"from":"db","to":"repair","dashed":true},{"from":"db","to":"report"}
+          {"from":"ui","to":"api"},{"from":"api","to":"guard"},{"from":"api","to":"queue"},{"from":"queue","to":"browser"},
+          {"from":"browser","to":"observer"},{"from":"browser","to":"sweep"},{"from":"browser","to":"walk"},{"from":"observer","to":"gap"},
+          {"from":"sweep","to":"proof"},{"from":"proof","to":"db"},{"from":"walk","to":"db"},{"from":"gap","to":"db"},
+          {"from":"db","to":"api"},{"from":"db","to":"report"},{"from":"ui","to":"browser","dashed":true}
          ]}
         </script>
       </div>
@@ -181,19 +181,21 @@
           <article class="cs-card rv">
             <p class="cs-kicker">Keyboard traps · WCAG 2.1.2</p>
             <h3>Strongly-connected components</h3>
-            <p>Every focus move is a directed edge. A trap is a group of elements focus can cycle inside but never leave:</p>
-<div class="cs-formula">SCC with ≥ 2 nodes (or a Tab self-loop)
-  AND no edge leaving the SCC
-  AND not the whole page wrapping around
-→ <span class="a">keyboard_trap</span></div>
-            <p>Tarjan's algorithm finds these in linear time after every step, so a trap is reported the moment the agent gets stuck in one.</p>
+            <p>Every focus move in the sweep is a directed edge. Tarjan's algorithm finds groups focus can cycle inside:</p>
+<div class="cs-formula">closed cycle of Tab / Shift+Tab / arrow moves
+  AND no edge leaving it  (leaving the document counts)
+  AND the walk settled    (a walk that ran out of presses
+                           makes no trap claim)
+→ <span class="a">keyboard_trap</span>, then replayed: proven at 3 / 3</div>
+            <p>The "leaving the document" rule matters: Tab plus Shift+Tab makes any page one strongly connected component, and without it the last footer links of a long page looked like a trap.</p>
           </article>
           <article class="cs-card rv">
-            <p class="cs-kicker">Focus order · WCAG 1.3.2 / 2.4.3</p>
-            <h3>Kendall τ against reading order</h3>
-            <p>Interactive elements are sorted two ways: in accessibility-tree order (computed once at load), and visually (top to bottom with a row tolerance of min(15 px, half the smallest height), then left to right). Kendall τ-b measures how much the orders agree.</p>
-<div class="cs-formula">τ = 1     same order
-τ &lt; <span class="a">0.60</span>  → finding: focus jumps around the screen</div>
+            <p class="cs-kicker">Unreachable controls · WCAG 2.1.1</p>
+            <h3>Operable but never focused</h3>
+            <p>The sweep knows every element focus reached. The DevTools protocol (<code>DOMDebugger.getEventListeners</code>) reveals elements that respond to clicks even when nothing marks them as interactive:</p>
+<div class="cs-formula">operable = focusable OR has a click listener
+          minus roving-tabindex members, radio groups
+operable AND never focused → <span class="a">unreachable_control</span></div>
           </article>
           <article class="cs-card rv">
             <p class="cs-kicker">Status messages · WCAG 4.1.3</p>
@@ -202,17 +204,17 @@
 <div class="cs-formula">A  a live region said matching text (or anything assertive)
 B  focus moved onto the changed element
 C  the focused element's name changed to match
-none → <span class="a">silent_state_change</span>  (error / toast / spinner)</div>
+none → <span class="a">silent_state_change</span></div>
           </article>
           <article class="cs-card rv">
-            <p class="cs-kicker">Action policy · agent/llm-router.ts</p>
-            <h3>Cheap first, models last</h3>
-            <p>A heuristic ranker scores each candidate key and only acts when it is confident:</p>
-<div class="cs-formula">score = 0.5·goal-word overlap + 0.3·role priority
-      + 0.2·forward focus distance
-score ≥ <span class="a">0.78</span> → act
-else → Nova Micro → Groq → Gemini → rules</div>
-            <p>Models get JSON-only prompts, temperature 0.1, and the last 5 steps of history. In practice the threshold is rarely met without a strong goal-word match: in the one saved live run, all 6 steps went to the model tier, so the ranker's weights still need tuning on real trajectories.</p>
+            <p class="cs-kicker">Proof · replay/trap-proof.ts</p>
+            <h3>Shortest sequence that still traps</h3>
+            <p>A sweep can take dozens of presses to fall into a trap. Delta debugging removes the presses that don't matter, so the report shows the few keys a developer needs to reproduce it:</p>
+<div class="cs-formula">replay(keys) from a fresh page load
+ddmin(keys) → shortest sequence that still traps
+reproduces 3 / 3 → <span class="a">proven</span>
+otherwise        → downgraded</div>
+            <p>The three traps in the benchmark were proven 3/3 with sequences of 2, 3 and 1 keys.</p>
           </article>
         </div>
       </div>
@@ -220,22 +222,33 @@ else → Nova Micro → Groq → Gemini → rules</div>
 
     <section class="cs-section" id="verified">
       <div class="wrap">
-        <p class="cs-label">Verified</p>
-        <h2 class="rv">Each detector is tested on a page built to break it.</h2>
-        <p class="cs-lead rv">The repository ships seeded HTML fixtures, each containing one known barrier. Verification scripts run the detector engines directly against them, including negative controls that must produce no finding, and the accessibility workflow runs them on every push.</p>
+        <p class="cs-label">Measured</p>
+        <h2 class="rv">Every detector is scored against labelled pages.</h2>
+        <p class="cs-lead rv">The benchmark runs the real pipeline, the same code the worker runs, on 19 labelled pages. A finding counts only if its selector resolves inside the element marked as the barrier. Accessible versions of each pattern (a dialog that closes on Escape, roving-tabindex tabs, <code>role="status"</code> messages, a native <code>&lt;dialog&gt;</code>) are negative controls: any finding on them is a false positive.</p>
         <div class="cs-card rv" style="margin-top:2rem">
           <table class="cs-table">
-            <thead><tr><th>Fixture</th><th>Barrier planted</th><th>Detector expected to catch it</th></tr></thead>
+            <thead><tr><th>Category</th><th>Before fixes (11 dev pages)</th><th>Held-out pages, first scoring</th><th>All 19 pages, 3 repeats</th></tr></thead>
             <tbody>
-              <tr><td>keyboard-trap</td><td>A widget focus can enter but not leave</td><td>Tarjan SCC trap detector</td></tr>
-              <tr><td>focus-loss</td><td>Focus disappears after an action</td><td>Focus-graph engine</td></tr>
-              <tr><td>disordered-unreachable</td><td>Tab order that fights the layout; a control Tab can't reach</td><td>Kendall τ + reachability</td></tr>
-              <tr><td>silent-gaps</td><td>Errors and toasts that appear without announcement</td><td>Announcement-gap detector</td></tr>
-              <tr><td>accname</td><td>Empty, missing and misleading labels</td><td>Accessible-name checks</td></tr>
+              <tr><td>Keyboard trap</td><td>P 0.33 · R 0.50</td><td>R 0.00 (3 missed)</td><td>P 1.00 · R 1.00</td></tr>
+              <tr><td>Unreachable control</td><td>R 0.00</td><td>P 0.67 · R 1.00</td><td>P 1.00 · R 1.00</td></tr>
+              <tr><td>Missing name</td><td>P 1.00 · R 1.00</td><td>R 0.00 (3 missed)</td><td>P 1.00 · R 0.67</td></tr>
+              <tr><td>Silent change</td><td>P 0.33 · R 0.50</td><td>P 1.00 · R 1.00</td><td>P 1.00 · R 1.00</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="cs-source">Fixtures in <code>fixtures/</code>, scripts in <code>scripts/verify-*.mjs</code>, run by <code>.github/workflows/accessibility.yml</code>.</p>
+        <p class="cs-source">19/19 pages gave the same result on all 3 repeats. The held-out pages were written after the first fixes and scored once before any further change, so that column is the more honest estimate. CI fails if any category's F1 drops below 0.8. Source: <code>docs/BENCHMARK.md</code>, <code>benchmark/results/rules-phase7.json</code>.</p>
+        <div class="cs-cards" style="margin-top:2rem">
+          <article class="cs-card rv">
+            <p class="cs-kicker">Outside check</p>
+            <h3>W3C's "before and after" demo</h3>
+            <p>On W3C's deliberately inaccessible demo home page it found <b>14 unreachable links</b>, each with <code>onfocus="blur()"</code>; all 14 were checked by hand. On the repaired version it found 0 traps and 0 unreachable controls. This was not used as precision or recall: W3C's issue list wasn't ground truth. It did find three bugs in BarrierLens.</p>
+          </article>
+          <article class="cs-card rv">
+            <p class="cs-kicker">Exported tests</p>
+            <h3>Tests that fail until the fix</h3>
+            <p>Audited on the eight barrier pages and a fixed copy of each, the exported Playwright tests <b>failed 9 of 9</b> on the barrier pages and <b>passed 9 of 9</b> on the fixed copies.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -244,10 +257,10 @@ else → Nova Micro → Groq → Gemini → rules</div>
         <p class="cs-label">Decisions</p>
         <h2 class="rv">Trade-offs I chose on purpose.</h2>
         <div class="cs-decisions rv">
-          <div class="cs-decision"><h3>Keyboard only: the agent can't click</h3><p><b>Why</b>It forces the audit to experience the page the way keyboard users do; anything reachable only by mouse shows up as a barrier.</p><p><b>Cost</b>Some goals can't be completed within the step budget, so coverage depends on the path taken.</p></div>
-          <div class="cs-decision"><h3>Attribute every change to one key</h3><p><b>Why</b>The observer is cleared before each action and page-load noise is flushed, so each mutation belongs to exactly one key press.</p><p><b>Cost</b>A fixed 400 ms wait can miss slower updates.</p></div>
-          <div class="cs-decision"><h3>Rules → ranker → LLMs</h3><p><b>Why</b>Most decisions are cheap and deterministic; models are a fallback, which keeps cost low and runs reproducible.</p><p><b>Cost</b>Decision quality is mostly heuristic.</p></div>
-          <div class="cs-decision"><h3>Postgres as the job queue</h3><p><b>Why</b><code>FOR UPDATE SKIP LOCKED</code> gives safe concurrent workers without running a broker.</p><p><b>Cost</b>Queue load shares the database with everything else.</p></div>
+          <div class="cs-decision"><h3>No model calls</h3><p><b>Why</b>An earlier version routed uncertain key choices through a ranker and an LLM cascade. Removing both changed no benchmark result, made every run reproducible, and means a page is never sent to a third party.</p><p><b>Cost</b>A fixed key policy can't plan a long, goal-directed journey the way a model might.</p></div>
+          <div class="cs-decision"><h3>Prove before claiming</h3><p><b>Why</b>Every finding carries a trust tier, and a trap is called proven only after a clean 3/3 replay. A developer can trust the top of the list.</p><p><b>Cost</b>Each proof replays in fresh browsers, so audits take longer.</p></div>
+          <div class="cs-decision"><h3>Keyboard only</h3><p><b>Why</b>The audit experiences the page the way keyboard users do; anything reachable only by mouse shows up as a barrier.</p><p><b>Cost</b>Coverage depends on the path the walk takes.</p></div>
+          <div class="cs-decision"><h3>Postgres as the job queue</h3><p><b>Why</b><code>FOR UPDATE SKIP LOCKED</code> with a heartbeat gives safe concurrent workers and crash recovery without running a broker.</p><p><b>Cost</b>Queue load shares the database with everything else.</p></div>
         </div>
       </div>
     </section>
@@ -257,14 +270,11 @@ else → Nova Micro → Groq → Gemini → rules</div>
         <p class="cs-label">Honest limits</p>
         <h2 class="rv">What it doesn't do yet.</h2>
         <div class="cs-limits">
-          <div class="cs-limit rv"><h3>Fixes aren't located in real source</h3><p>Suggested patches are templates per finding type; there's no mapping from a DOM element back to the component that rendered it.</p><span class="next">source maps / component stack → real file and line</span></div>
-          <div class="cs-limit rv"><h3>The report is generous by default</h3><p>The VPAT covers 12 criteria, and a criterion with no finding is marked "Supports" even if it wasn't tested.</p><span class="next">add "Not evaluated" and only claim what ran</span></div>
-          <div class="cs-limit rv"><h3>Order checks are static</h3><p>Kendall τ uses the tree order at load rather than the Tab sequence the agent actually recorded, and the dialog check is one Escape press, so a dialog that closes only via a button is flagged.</p><span class="next">score the recorded Tab path; try the close button before calling it a trap</span></div>
-          <div class="cs-limit rv"><h3>No real assistive technology</h3><p>Announcements are inferred from ARIA; the screen-reader and cognitive personas behave like the keyboard one.</p><span class="next">capture real screen-reader output for comparison</span></div>
-          <div class="cs-limit rv"><h3>Some stored numbers aren't measured</h3><p>The effort ratio divides the step count by a "baseline" computed as the step count ÷ 3.8, so it comes out near 3.8 for every run. The token counts logged per run are estimates from fixed per-call figures, not provider usage.</p><span class="next">record a real mouse-path baseline; log usage from the API responses</span></div>
-          <div class="cs-limit rv"><h3>The pull-request text overclaims</h3><p>Every generated pull request says the patch was replayed in a sandbox with 0 regressions and the trap escape verified. Those lines are fixed text: the PR route doesn't run the replay.</p><span class="next">run the replay before opening the PR and write its real result</span></div>
-          <div class="cs-limit rv"><h3>One way past the URL guardrail</h3><p>Inputs starting with <code>/</code> are treated as the app's own test pages and skip the address checks, so a protocol-relative target like <code>//127.0.0.1/</code> reaches a loopback address in production.</p><span class="next">reject <code>//</code> inputs and re-check the resolved host for every target</span></div>
-          <div class="cs-limit rv"><h3>The latest dashboard is a redesign mock</h3><p>The most recent commit swapped the live dashboard for a static redesign; the previous commit is wired to the audit APIs.</p><span class="next">reconnect the redesign to the APIs</span></div>
+          <div class="cs-limit rv"><h3>The benchmark is small</h3><p>19 short pages, all written by me. Perfect scores show the fixes work on these patterns, not that the detectors generalise.</p><span class="next">a corpus of 50 pages from 37 real sites, with robots.txt respected and splits frozen by site (site list committed, labels not yet)</span></div>
+          <div class="cs-limit rv"><h3>Names are still missed</h3><p>Missing accessible names have recall 0.67: three labelled cases are not found.</p><span class="next">extend the name check to the held-out patterns</span></div>
+          <div class="cs-limit rv"><h3>The sweep sees the page as loaded</h3><p>Traps that appear later in a journey are found only when they sit inside an open dialog, and silent changes are found only if the walk triggers them.</p><span class="next">sweep again after each state the journey reaches</span></div>
+          <div class="cs-limit rv"><h3>No real assistive technology</h3><p>Announcements are inferred from ARIA; no screen reader output is captured, and tab-order findings stay "suspected".</p><span class="next">compare against real screen-reader output</span></div>
+          <div class="cs-limit rv"><h3>Not hosted, not released</h3><p>It runs locally, with Docker Compose, or in CI. The Render Blueprint hasn't been deployed, and the Action has no release yet, so it is pinned by commit.</p><span class="next">tag a release and publish the Action</span></div>
         </div>
       </div>
     </section>
@@ -273,14 +283,14 @@ else → Nova Micro → Groq → Gemini → rules</div>
       <div class="wrap">
         <p class="cs-label">Build journey</p>
         <h2 class="rv">How it got here.</h2>
-        <p class="cs-jintro rv">BarrierLens was built fast: 140 commits in a month. The interesting part of its history isn't the speed. It's the week I found out parts of the demo were passing because of shortcuts, and took them out.</p>
-        <dl class="cs-jstats rv"><div><dt>Commits</dt><dd>140</dd></div><div><dt>Timeline</dt><dd>Oct – Nov 2026</dd></div><div><dt>Duration</dt><dd>one month</dd></div></dl>
+        <p class="cs-jintro rv">BarrierLens started as an "AI agent" that drove a browser. Over seven weeks it became something smaller and more trustworthy: a deterministic auditor whose every detector is measured. The turning points were the two times I took things out.</p>
+        <dl class="cs-jstats rv"><div><dt>Commits</dt><dd>155</dd></div><div><dt>Timeline</dt><dd>Oct – Dec 2026</dd></div><div><dt>Duration</dt><dd>seven weeks</dd></div></dl>
         <ol class="cs-jlist">
-          <li class="cs-jentry rv"><time>29 – 30 Oct</time><div><h3>An agent that drives a real browser</h3><p>The first commit was an accessibility auditor that controls Chrome through Playwright and the DevTools protocol, storing results in Neon Postgres. Temporal-logic checks followed within the hour; the next day added a nine-screen UI, pgvector and a job queue.</p></div></li>
-          <li class="cs-jentry rv"><time>2 – 5 Nov</time><div><h3>Benchmarks in phases</h3><p>I built the benchmark suites in five phases, from deterministic perception up to the agent core and repair. Then came sign-in, a landing page, and a Python backend using AWS Strands and Bedrock.</p></div></li>
-          <li class="cs-jentry rv"><time>5 – 6 Nov</time><div><h3>Taking the shortcuts out</h3><p>Some results came from fallbacks and fixtures, not from the real run. Over two days I removed the fake fallbacks, made replay verification refuse to use demo data, and took fixture answers out of the replay engine.</p><p class="cs-jlesson"><b>What I took from it</b>A demo that passes because of fixtures proves nothing. It's better to see a real failure.</p></div></li>
-          <li class="cs-jentry rv"><time>15 – 19 Nov</time><div><h3>Reaching the hard parts of real pages</h3><p>The agent learned to reach inside shadow DOM and iframes, crawl a site to find its key user journeys, and fill in forms. Mock infrastructure was replaced with live AWS services, and the app moved to AWS hosting.</p></div></li>
-          <li class="cs-jentry rv"><time>22 – 29 Nov</time><div><h3>Reliability, then too many redesigns</h3><p>Fixes for an axe-core crash, malformed IDs reaching Postgres, and the focus graph collapsing. 23 screens were folded into 5, and the database moved from Neon to Supabase. The interface was also redesigned several times that week.</p><p class="cs-jlesson"><b>What I took from it</b>The look kept changing more often than the engine did. I'd fix the design earlier next time and spend that time on the checks.</p></div></li>
+          <li class="cs-jentry rv"><time>29 – 30 Oct</time><div><h3>An agent that drives a real browser</h3><p>The first commit was an accessibility auditor that controls Chrome through Playwright and the DevTools protocol, storing results in Neon Postgres. The next day added a nine-screen UI, pgvector and a job queue.</p></div></li>
+          <li class="cs-jentry rv"><time>2 – 6 Nov</time><div><h3>Taking the shortcuts out</h3><p>Some results came from fallbacks and fixtures, not from the real run. I removed the fake fallbacks, made replay verification refuse demo data, and took fixture answers out of the replay engine.</p><p class="cs-jlesson"><b>What I took from it</b>A demo that passes because of fixtures proves nothing. It's better to see a real failure.</p></div></li>
+          <li class="cs-jentry rv"><time>15 – 29 Nov</time><div><h3>Real pages, then too many redesigns</h3><p>The walk learned to reach inside shadow DOM and iframes and to fill in forms. 23 screens were folded into 5, the database moved from Neon to Supabase, and the interface was redesigned several times.</p><p class="cs-jlesson"><b>What I took from it</b>The look kept changing more often than the engine did.</p></div></li>
+          <li class="cs-jentry rv"><time>15 Dec</time><div><h3>Measuring instead of asserting</h3><p>I wrote labelled pages with negative controls and scored every detector. The first held-out scoring missed all three traps, and the detector had been reporting traps on ordinary pages. Fixing that produced the keyboard sweep and the reachability check. The same day: a rebuilt workspace on a token design system with contrast and axe gates in CI, the GitHub Action, and one Docker image for web and worker.</p></div></li>
+          <li class="cs-jentry rv"><time>17 Dec</time><div><h3>Taking the models out</h3><p>I removed the LLM router, the action ranker and a severity "score", and replaced them with a fixed key policy. The benchmark result didn't move. Then came trap proofs with delta debugging, exported regression tests and the focus-path report in CI.</p><p class="cs-jlesson"><b>What I took from it</b>The model cascade made the project sound smarter than it was. When removing it changed no measured result, it was clear it hadn't been earning its place.</p></div></li>
         </ol>
         <p class="cs-jsource rv">Dates and milestones come from the project's commit history on GitHub.</p>
       </div>
@@ -289,11 +299,11 @@ else → Nova Micro → Groq → Gemini → rules</div>
     <section class="cs-next">
       <div class="wrap cs-next-grid">
         <a href="mini-aws.html"><small>← Previous</small><strong>MiniCloud</strong><span>Core AWS workflows on a laptop</span></a>
-        <a href="fitness-smarty.html"><small>Next →</small><strong>Fitness_Smarty</strong><span>Rules decide, the model narrates</span></a>
+        <a href="fitness-smarty.html"><small>Next →</small><strong>Smarty</strong><span>Gym trainer and diet planner for Indian food</span></a>
       </div>
     </section>
   </main>
-  <footer class="cs-foot"><div class="wrap">Every detail on this page comes from the repository's code, fixtures and CI configuration. <a href="../index.html#projects">Back to all projects</a></div></footer>
+  <footer class="cs-foot"><div class="wrap">Every number on this page comes from the repository's benchmark results, code and CI configuration as of 17 December 2026. <a href="../index.html#projects">Back to all projects</a></div></footer>
   <script src="case.js"></script>
   <script src="../assets/js/command-palette.js" defer></script>
 </body>

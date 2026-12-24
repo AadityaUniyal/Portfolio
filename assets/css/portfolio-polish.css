@@ -156,3 +156,24 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a4d9c4; outline-offs
 
 /* Live Dehradun time in the contact facts */
 .local-time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+/* Recent builds: compact cards for newer projects without a case study */
+.recent-builds { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(1.75rem, 3vw, 2.5rem); border-top: 1px solid var(--border-subtle); }
+.recent-builds-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 1.5rem; margin-bottom: 1.25rem; }
+.recent-builds-title { margin: 0; font-family: var(--font-heading); font-size: clamp(1.15rem, 1.8vw, 1.35rem); letter-spacing: -0.02em; color: var(--text-primary); }
+.recent-builds-note { margin: 0; color: var(--text-muted); font-size: 0.86rem; }
+.recent-builds-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem; }
+.recent-build { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.25rem 1.35rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.022); transition: border-color var(--transition-smooth), background var(--transition-smooth); }
+.recent-build:hover, .recent-build:focus-within { border-color: rgba(158, 212, 195, 0.32); background: rgba(158, 212, 195, 0.035); }
+.recent-build-meta { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--font-mono); font-size: max(0.68rem, 10.5px); letter-spacing: 0.08em; color: var(--text-muted); }
+.recent-build-status { color: #a4d9c4; }
+.recent-build-name { margin: 0; font-family: var(--font-heading); font-size: 1.2rem; letter-spacing: -0.02em; color: var(--text-primary); }
+.recent-build-desc { margin: 0; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; }
+.recent-build-results { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.4rem; }
+.recent-build-results li { position: relative; padding-left: 1rem; color: var(--text-secondary); font-size: 0.86rem; line-height: 1.55; }
+.recent-build-results li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: rgba(158, 212, 195, 0.6); }
+.recent-build-results strong { color: var(--text-primary); font-weight: 600; }
+.recent-build-stack { margin: 0; font-family: var(--font-mono); font-size: max(0.72rem, 11px); color: var(--text-muted); }
+.recent-build-links { display: flex; flex-wrap: wrap; gap: 1.1rem; margin-top: auto; padding-top: 0.35rem; }
+.recent-build-links a { color: #a4d9c4; font-size: 0.86rem; text-decoration: none; border-bottom: 1px solid transparent; }
+.recent-build-links a:hover, .recent-build-links a:focus-visible { border-bottom-color: currentColor; }

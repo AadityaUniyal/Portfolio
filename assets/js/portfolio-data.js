@@ -26,31 +26,31 @@ window.PORTFOLIO_DATA = {
   projects: [
     {
       id: "barrier-lens", index: "01", featured: true, title: "BarrierLens",
-      tagline: "Finds accessibility barriers by using the page with only a keyboard",
-      shortDesc: "Drives a website in headless Chromium with only the keyboard and flags traps, disordered tab order and silent updates.",
-      description: "BarrierLens operates a page instead of only reading its markup. A bounded agent presses one key per step, and detectors watch what each key press actually did.",
+      tagline: "Finds accessibility barriers by using the page with only a keyboard, and proves each trap",
+      shortDesc: "Uses a website in real Chromium with only the keyboard and reports proven traps, unreachable controls, missing names and silent updates.",
+      description: "BarrierLens operates a page instead of only reading its markup. A deterministic keyboard sweep and a fixed-policy journey walk press real keys, and detectors watch what each key press actually did. It makes no model calls.",
       problem: "Static linters inspect markup at load time. They miss a modal that traps focus once it opens, an error toast that appears silently, or a tab order that jumps around the screen.",
-      solution: "A keyboard-only agent in Playwright, with an observer injected into the page. Tarjan's strongly-connected components find keyboard traps, Kendall τ compares tab order with visual order, and an announcement-gap detector checks each visible change against live regions and focus. Findings carry WCAG tags and are exported as a conformance report.",
-      impact: "Catches interaction-time barriers that block keyboard and screen-reader users. Each detector is tested against a seeded fixture page in CI.",
-      architecture: "Target URL → guardrails → Chromium + page observer → keyboard step loop (ranker, LLM fallback) → focus graph · axe-core · announcement gap → Postgres → report",
-      tech: ["Next.js 15", "TypeScript", "Playwright", "Chrome DevTools Protocol", "Postgres", "WCAG"],
-      category: ["ai", "social"], color: "#f59e0b", colorDark: "#92400e", colorLight: "#fef3c7",
+      solution: "Playwright drives Chromium with an observer injected into the page. Tarjan's strongly-connected components find keyboard traps, and each trap is replayed in a fresh browser, shortened with delta debugging and kept as proven only at 3 of 3 reproductions. The Chrome DevTools Protocol finds click handlers the keyboard never reaches, and an announcement-gap detector checks each visible change against live regions and focus. Findings export as a VPAT-style report and as Playwright tests, and the same pipeline runs as a GitHub Action.",
+      impact: "On 19 labelled pages with negative controls: precision 1.00 in every category and recall 1.00 except accessible names (0.67), stable over 3 repeats; CI fails below F1 0.8. Exported tests failed 9/9 on the barrier pages and passed 9/9 on the fixed copies. Removing the earlier LLM cascade changed no measured result.",
+      architecture: "Target URL → guardrails → Postgres queue (SKIP LOCKED) → worker: Chromium + page observer → keyboard sweep · journey walk → trap proof (ddmin, 3/3) · announcement gap · axe-core → Postgres + SSE → report and Playwright tests",
+      tech: ["Next.js 15", "TypeScript", "Playwright", "Chrome DevTools Protocol", "Postgres", "GitHub Actions", "WCAG"],
+      category: ["quality", "social"], color: "#f59e0b", colorDark: "#92400e", colorLight: "#fef3c7",
       github: "https://github.com/AadityaUniyal/BarrierLens", demo: null,
-      diagramNodes: [{ label: "Target App", type: "input" }, { label: "Keyboard Agent", type: "process", pulse: true }, { label: "Detectors", type: "ai" }, { label: "Findings", type: "output" }]
+      diagramNodes: [{ label: "Target App", type: "input" }, { label: "Keyboard Sweep", type: "process", pulse: true }, { label: "Trap Proof", type: "ai" }, { label: "Findings", type: "output" }]
     },
     {
       id: "fitness-smarty", index: "02", featured: true, title: "Smarty (Fitness_Smarty)",
-      tagline: "An Indian food log you type like you talk, with a calorie target learned from your own data",
-      shortDesc: "Parses Hinglish meal descriptions against the Indian Nutrient Databank and resets the calorie target weekly from the user's own weigh-ins and logs.",
-      description: "A React PWA with offline logging and a FastAPI backend. A deterministic parser and a trigram BM25 index match typed meals to 1,050 foods; an adaptive coach estimates each user's real energy burn.",
+      tagline: "A gym trainer and diet planner for Indian food, tuned to what you actually lift, eat and weigh",
+      shortDesc: "Parses Hinglish meals against the Indian Nutrient Databank, builds workouts and meal plans, and resets targets weekly from the user's own weigh-ins, logs and lifts.",
+      description: "A React PWA with offline logging and a FastAPI backend. A deterministic parser and a trigram BM25 index match typed meals to 1,050 foods; an adaptive coach estimates each user's real energy burn; a trainer builds programs from a 67-exercise library; and Sakhi adds cycle-aware care for women with data encrypted in the browser.",
       problem: "Calorie apps don't know Indian home food, and their targets come from a formula that can be off by hundreds of calories for one person.",
       solution: "A rule-based parser reads Hindi and English amounts and household units; a trigram index picks 30 candidates for a hand-tuned scorer. Each Monday the coach blends a Mifflin-St Jeor prior with a 28-day regression of weigh-ins against logged intake, then applies safety caps. Meals go through an IndexedDB outbox with client ids, so they arrive exactly once.",
-      impact: "94% of foods matched on test meals (76% from the alias table alone); 6.4x faster matching with identical answers; in simulation the adaptive target cut the miss vs goal from 0.444 to 0.205 kg/week, though a weight-only controller did better (0.157). A learned ranker and a Kalman filter were not shipped because they lost on test data.",
+      impact: "94% of foods matched on test meals (76% from the alias table alone); 7.9x faster matching with identical answers; in simulation the adaptive target cut the miss vs goal from 0.444 to 0.205 kg/week, though a weight-only controller did better (0.157). Learning from swaps raised dishes kept from 65.5% to 74.4%, and from exercise ratings by 1.1 points, both against rules written first; a weekly planner and Thompson sampling failed theirs and did not ship. No real users yet: every result is from simulation or the developer's own meals.",
       architecture: "React PWA (service worker, IndexedDB outbox) → FastAPI (JWT, rate limits) → parser · trigram index · food catalog | burn estimate → weekly target → SQLAlchemy on SQLite or Postgres",
-      tech: ["Python", "FastAPI", "React", "TypeScript", "IndexedDB", "SQLAlchemy", "Statistics"],
+      tech: ["Python", "FastAPI", "React", "TypeScript", "IndexedDB", "SQLAlchemy", "Statistics", "WebCrypto", "Groq", "Gemini"],
       category: ["ai", "ml"], color: "#10b981", colorDark: "#064e3b", colorLight: "#d1fae5",
-      github: "https://github.com/AadityaUniyal/Fitness_Smarty", demo: "https://smarty-fawn-ten.vercel.app",
-      diagramNodes: [{ label: "Typed Meal", type: "input" }, { label: "Parser + Index", type: "process", pulse: true }, { label: "Adaptive Coach", type: "ai" }, { label: "Weekly Target", type: "output" }]
+      github: "https://github.com/AadityaUniyal/Fitness_Smarty", demo: "https://smartyfit.vercel.app",
+      diagramNodes: [{ label: "Typed Meal", type: "input" }, { label: "Parser + Index", type: "process", pulse: true }, { label: "Adaptive Coach", type: "ai" }, { label: "Plan + Target", type: "output" }]
     },
     {
       id: "quorum", index: "03", featured: true, title: "Quorum OS",
@@ -123,7 +123,7 @@ window.PORTFOLIO_DATA = {
   ],
   skills: {
     languages: { title: "Languages", icon: "⌘", color: "#00d4ff", items: ["Java", "Python", "C++", "JavaScript", "TypeScript", "SQL"] },
-    ai: { title: "AI & Applied ML", icon: "✳", color: "#a855f7", items: ["Agentic workflows", "LLM applications", "YOLOv8", "Gemini", "Groq", "LightGBM"] },
+    ai: { title: "AI & Applied ML", icon: "✳", color: "#a855f7", items: ["Agentic workflows", "LLM applications", "Playwright", "Gemini", "Groq", "LightGBM"] },
     backend: { title: "Backend & Infrastructure", icon: "⌂", color: "#0ea5e9", items: ["Spring Boot", "FastAPI", "REST APIs", "Docker", "AWS service concepts"] },
     databases: { title: "Data", icon: "▤", color: "#10b981", items: ["PostgreSQL", "Neon", "Redis", "SQLAlchemy"] },
     frontend: { title: "Frontend", icon: "◫", color: "#f59e0b", items: ["Next.js", "React", "TypeScript", "Tailwind CSS"] },
