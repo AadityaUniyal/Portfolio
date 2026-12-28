@@ -142,11 +142,7 @@
     link.className = 'case-study-link';
     link.href = `projects/${id}.html`;
     link.textContent = 'Read case study ↗';
-    const journey = document.createElement('a');
-    journey.className = 'case-study-link journey-link';
-    journey.href = `projects/${id}.html#journey`;
-    journey.textContent = 'Build journey →';
-    actions.prepend(link, journey);
+    actions.prepend(link);
     // The plain text link in the markup is the no-JS fallback; one call to action per card is enough.
     card.querySelector('.project-case-link')?.remove();
   });

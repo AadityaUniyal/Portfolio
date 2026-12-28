@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="assets/css/leetcode.css">
   <link rel="stylesheet" href="assets/css/mobile.css">
   <link rel="stylesheet" href="assets/css/command-palette.css">
+  <link rel="stylesheet" href="assets/css/refine.css">
   <script>try{if(sessionStorage.getItem('au-intro-seen')==='1'&&!/[?&]intro=1/.test(location.search))document.documentElement.classList.add('intro-skipped')}catch(e){}</script>
   <noscript><style>.cine-intro{display:none}</style></noscript>
   <meta name="theme-color" content="#101210">
@@ -340,7 +341,7 @@
     <section class="section" id="experience" data-scene="experience" aria-labelledby="experience-title">
       <div class="container">
         <div class="section-header">
-          <div class="section-indicator">[ 01 // EXPERIENCE ]</div>
+          <div class="section-indicator">01 · Experience</div>
           <h2 class="section-title" id="experience-title">Where I’ve shipped work.</h2>
           <p class="section-desc">Internships and technical roles, most recent first. Full chapters, with context, are on the <a href="experience.html">experience page</a>.</p>
         </div>
@@ -401,7 +402,7 @@
         
         <div class="projects-header-controls">
           <div class="section-header" style="margin-bottom: 0;">
-            <div class="section-indicator">[ 02 // PROJECTS ]</div>
+            <div class="section-indicator">02 · Projects</div>
             <h2 class="section-title">Selected Engineering Projects</h2>
             <p class="section-desc">I’m interested in AI and cloud because of what they let people do. These projects take that learning into practical workflows—from helping engineers find accessibility barriers to making document evidence reviewable and cloud systems easier to understand.</p>
           </div>
@@ -426,7 +427,8 @@
             </div>
 
             <!-- Visual Blueprint Flow -->
-            <div class="project-visual">
+            <div class="project-visual has-shot">
+              <a class="project-shot" href="projects/barrier-lens.html" tabindex="-1"><img src="assets/images/cases/barrierlens/landing-800.webp" srcset="assets/images/cases/barrierlens/landing-800.webp 800w, assets/images/cases/barrierlens/landing-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 560px" width="800" height="500" loading="lazy" decoding="async" alt="BarrierLens landing page: the headline “Make every next step possible” beside an interactive checkout example where focus moves one field at a time"></a>
               <div class="blueprint-grid"></div>
               <div class="laser-scan-line" id="laser-barrierlens"></div>
               <div class="project-diagram-preview">
@@ -485,7 +487,8 @@
               <span class="project-status"><span class="status-dot"></span>Evaluation-first</span>
             </div>
 
-            <div class="project-visual">
+            <div class="project-visual has-shot">
+              <a class="project-shot" href="projects/fitness-smarty.html" tabindex="-1"><img src="assets/images/cases/smarty/log-parsed-800.webp" srcset="assets/images/cases/smarty/log-parsed-800.webp 800w, assets/images/cases/smarty/log-parsed-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 560px" width="800" height="500" loading="lazy" decoding="async" alt="Smarty meal log: “2 roti” and “ek katori dal” typed in Hinglish, each matched to an Indian Nutrient Databank food with grams and calories"></a>
               <div class="blueprint-grid"></div>
               <div class="vision-reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
               <div class="project-diagram-preview">
@@ -546,7 +549,8 @@
               <span class="project-status"><span class="status-dot"></span>Document Intelligence</span>
             </div>
 
-            <div class="project-visual">
+            <div class="project-visual has-shot">
+              <a class="project-shot" href="projects/quorum.html" tabindex="-1"><img src="assets/images/cases/quorum/document-verified-800.webp" srcset="assets/images/cases/quorum/document-verified-800.webp 800w, assets/images/cases/quorum/document-verified-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 560px" width="800" height="500" loading="lazy" decoding="async" alt="Quorum document view: an invoice with highlighted fields beside a panel confirming the subtotal plus tax equals the printed total"></a>
               <div class="blueprint-grid"></div>
               <div class="evidence-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <div class="project-diagram-preview">
@@ -606,7 +610,8 @@
               <span class="project-status"><span class="status-dot"></span>Machine Learning</span>
             </div>
 
-            <div class="project-visual">
+            <div class="project-visual has-shot">
+              <a class="project-shot" href="projects/darkstori.html" tabindex="-1"><img src="assets/images/cases/darkstori/queue-800.webp" srcset="assets/images/cases/darkstori/queue-800.webp 800w, assets/images/cases/darkstori/queue-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 560px" width="800" height="421" loading="lazy" decoding="async" alt="DarkStori markdown queue: tonight’s near-expiry batches, stock value at risk, and a suggested price for coriander with the store’s policy"></a>
               <div class="blueprint-grid"></div>
               <div class="dispatch-route" aria-hidden="true"><i></i><i></i><i></i></div>
               <div class="project-diagram-preview">
@@ -672,7 +677,8 @@
               <span class="project-status"><span class="status-dot"></span>Local Cloud Simulation</span>
             </div>
 
-            <div class="project-visual">
+            <div class="project-visual has-shot">
+              <a class="project-shot" href="projects/mini-aws.html" tabindex="-1"><img src="assets/images/cases/minicloud/api-map-800.webp" srcset="assets/images/cases/minicloud/api-map-800.webp 800w, assets/images/cases/minicloud/api-map-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 560px" width="800" height="421" loading="lazy" decoding="async" alt="MiniCloud API map: the service groups it exposes, from EC2, S3 and Lambda to IAM, VPC, Route 53 and CloudWatch"></a>
               <div class="blueprint-grid"></div>
               <div class="cloud-pulse" aria-hidden="true"><i></i><i></i><i></i></div>
               <div class="project-diagram-preview">
@@ -778,7 +784,7 @@
     <section class="section" id="skills" data-scene="skills">
       <div class="container">
         <div class="section-header">
-          <div class="section-indicator">[ 03 // SKILLS ]</div>
+          <div class="section-indicator">03 · Skills</div>
           <h2 class="section-title">Tools I’ve used to build the work.</h2>
           <p class="section-desc">Every tool here is linked to the projects that use it. The number is how many of the five featured projects use it.</p>
         </div>
@@ -888,7 +894,7 @@
       <div class="container">
 
         <div class="section-header">
-          <div class="section-indicator">[ 04 // PROBLEM SOLVING ]</div>
+          <div class="section-indicator">04 · Problem Solving</div>
           <h2 class="section-title" id="lc-title">Knight on LeetCode.</h2>
           <p class="section-desc">I compete in weekly contests to practise reasoning under a clock: reading constraints fast, picking the right structure, and handling edge cases. The rating, solves and streak below come live from my public profile.</p>
         </div>
@@ -981,7 +987,7 @@
     <section class="section" id="leadership" data-scene="community">
       <div class="container">
         <div class="section-header">
-          <div class="section-indicator">[ 05 // LEADERSHIP ]</div>
+          <div class="section-indicator">05 · Leadership</div>
           <h2 class="section-title">Leading a campus of builders.</h2>
           <p class="section-desc">Organising events, workshops and study groups taught me to plan, communicate and ship with other people, not just on my own.</p>
         </div>
@@ -1017,7 +1023,7 @@
     <section class="approach-section" id="approach" data-scene="systems" aria-labelledby="approach-title">
       <div class="container">
         <header class="approach-heading">
-          <div class="section-indicator">[ 06 // HOW I BUILD ]</div>
+          <div class="section-indicator">06 · How I Build</div>
           <h2 id="approach-title">I like building the <span class="text-gradient">whole thing.</span></h2>
           <p>Across different projects, I keep asking: what does a person need, what does the system do, and how can we know the result is useful?</p>
           <a href="about.html" class="approach-more">More about me <span aria-hidden="true">↗</span></a>
@@ -1055,7 +1061,7 @@
     <section class="section" id="education" data-scene="credentials" style="background: rgba(15, 17, 24, 0.4); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
       <div class="container">
         <div class="section-header">
-          <div class="section-indicator">[ 07 // EDUCATION & CREDENTIALS ]</div>
+          <div class="section-indicator">07 · Education & Credentials</div>
           <h2 class="section-title">Certified across four clouds.</h2>
           <p class="section-desc">Oracle, Google Cloud, Microsoft and AWS, including professional-level Oracle certifications in AI Vector Search and AI Database@AWS architecture.</p>
         </div>
@@ -1118,7 +1124,7 @@
     <section class="section" id="contact" data-scene="contact">
       <div class="container">
         <div class="contact-card">
-          <div class="section-indicator" style="justify-content: center;">[ 08 // GET IN TOUCH ]</div>
+          <div class="section-indicator" style="justify-content: center;">08 · Get In Touch</div>
           <h2 style="font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 800; color: var(--text-primary); margin-bottom: 0.75rem;">
             Hiring for an internship? Let’s talk.
           </h2>
@@ -1212,16 +1218,16 @@
       </div>
 
       <div class="modal-body">
-        <h4 style="font-family: var(--font-mono); font-size: 0.8rem; color: #ef4743; text-transform: uppercase; margin-bottom: 0.35rem;">[ 01 // The Engineering Problem ]</h4>
+        <h4 style="font-family: var(--font-mono); font-size: 0.8rem; color: #ef4743; text-transform: uppercase; margin-bottom: 0.35rem;">01 · The Engineering Problem</h4>
         <p id="modal-problem" style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem;"></p>
 
-        <h4 style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-emerald); text-transform: uppercase; margin-bottom: 0.35rem;">[ 02 // Architectural Solution ]</h4>
+        <h4 style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-emerald); text-transform: uppercase; margin-bottom: 0.35rem;">02 · Architectural Solution</h4>
         <p id="modal-solution" style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem;"></p>
 
-        <h4 style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-cyan); text-transform: uppercase; margin-bottom: 0.35rem;">[ 03 // Data Flow & Topology Blueprint ]</h4>
+        <h4 style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-cyan); text-transform: uppercase; margin-bottom: 0.35rem;">03 · Data Flow & Topology Blueprint</h4>
         <pre class="arch-flow-diagram" id="modal-arch"></pre>
 
-        <h4 style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-purple); text-transform: uppercase; margin-bottom: 0.5rem;">[ 04 // Implementation Notes ]</h4>
+        <h4 style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-purple); text-transform: uppercase; margin-bottom: 0.5rem;">04 · Implementation Notes</h4>
         <ul id="modal-highlights" class="exp-bullet-list" style="margin-bottom: 2rem;"></ul>
 
         <div style="display: flex; gap: 1rem; flex-wrap: wrap;">

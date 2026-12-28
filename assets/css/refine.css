@@ -1,0 +1,132 @@
+/* Refine pass: restraint over decoration.
+   One accent, one type family plus mono, more space, nothing sitting on top of the content.
+   Loaded last, so deleting this file and its <link> restores the previous look. */
+
+:root {
+  --accent: #9ed4c3;
+  --accent-strong: #b9e6d6;
+  --ink: #f3f1eb;
+  --ink-2: #b5b4ad;
+  --ink-3: #8b8b84;
+  --line: rgba(241, 238, 226, 0.1);
+  --surface: rgba(255, 255, 255, 0.022);
+  --scene-accent: var(--accent);
+}
+
+/* One accent across every section instead of a colour per "world". */
+html[data-scene] { --scene-accent: var(--accent); }
+
+/* ---------- Typography ---------- */
+/* The display face was set at -0.06em to -0.075em, which made words run together
+   ("IbuildAIproducts"). Large type wants slightly negative tracking, not this much. */
+.hero-title { letter-spacing: -0.035em; line-height: 1.04; word-spacing: 0.02em; font-weight: 700; text-wrap: balance; }
+.section-title { letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; max-width: 22ch; }
+h3, .project-title, .cat-title { letter-spacing: -0.015em; }
+#leadership h3, .lead-card h3 { letter-spacing: -0.025em; line-height: 1.1; }
+p, li { text-wrap: pretty; }
+
+/* Solid type instead of a rainbow gradient: the second clause reads quieter, not louder. */
+/* Higher specificity than the hero rule, lower than an explicitly chosen theme. */
+html body .text-gradient,
+html body .hero-title .text-gradient {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: currentColor;
+  color: var(--ink-3);
+}
+
+/* Section labels: a small mono caption with a hairline, not a bracketed terminal string. */
+.section-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.1rem;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.section-indicator::after { content: ""; flex: 0 1 4rem; height: 1px; background: var(--line); }
+.section-desc { color: var(--ink-2); max-width: 60ch; }
+
+/* ---------- Space ---------- */
+.section { padding-block: clamp(5rem, 10vw, 9rem); }
+.section-header { margin-bottom: clamp(2.25rem, 4vw, 3.5rem); }
+
+/* ---------- Remove what sits on top of the content ---------- */
+/* Giant background words and the hero watermark. */
+.hero-section::before,
+.section[data-scene="projects"]::after,
+.section[data-scene="community"]::after,
+.section[data-scene="contact"]::after { content: none; }
+
+/* Per-section textures (dot grid, line grid, diagonal wash). */
+.section[data-scene="leetcode"],
+.section[data-scene="skills"],
+.section[data-scene="credentials"] { background-image: none; }
+.section[data-scene]::before { opacity: 0.35; }
+.impact-strip::after { opacity: 0.08; }
+.ambient-orb { opacity: 0.12; }
+.ambient-grid { opacity: 0.08; }
+
+/* The bottom-left scene chip duplicated the nav and covered body text. */
+.world-hud-readout { display: none; }
+
+/* The section rail overlapped cards below ~1440px. Show it only where there is a real gutter. */
+@media (max-width: 1439px) {
+  .world-rail { display: none; }
+}
+
+/* ---------- Project cards: fewer things competing ---------- */
+.project-card { border-color: var(--line); background: var(--surface); }
+.project-card:hover { border-color: rgba(158, 212, 195, 0.28); }
+/* The flow line and the tag row repeat the diagram and the facts row; the case study keeps both. */
+.project-card .project-proof-line,
+.project-card .project-tags,
+.project-card .project-audience { display: none; }
+.project-card .project-tagline { color: var(--ink-2); }
+.project-card .project-built { background: transparent; border-color: var(--line); }
+
+/* ---------- Small fixes ---------- */
+/* LeetCode mini stats overflowed their boxes in a narrow badge card. */
+.lc-mini { grid-template-columns: repeat(auto-fit, minmax(5.75rem, 1fr)); }
+.lc-mini dt { white-space: nowrap; }
+
+/* Quieter focus and selection that still meet contrast. */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb, .laser-scan-line { display: none; }
+}
+
+/* ---------- Project screenshots ---------- */
+/* A real screen of each product replaces the drawn box-and-arrow preview on the home cards. */
+.project-card .project-visual.has-shot {
+  min-height: 0;
+  padding: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0c0e0c;
+}
+/* Hide the diagram and every per-card decoration (reticle, orbit, route, pulse) drawn over it. */
+.project-visual.has-shot > :not(.project-shot) { display: none; }
+.project-shot { display: block; width: 100%; height: 100%; }
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* The old hover tilted and brightened the diagram; a slow, small zoom suits a screenshot better. */
+.project-card:hover .project-visual.has-shot { transform: none; filter: none; }
+.project-card:hover .project-shot img { transform: scale(1.025); }
+@media (prefers-reduced-motion: reduce) {
+  .project-shot img { transition: none; }
+  .project-card:hover .project-shot img { transform: none; }
+}
