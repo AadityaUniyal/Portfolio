@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 312" width="960" height="312" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title id="t">Sediment against RocksDB and Postgres on one recorded bus feed</title>
+<desc id="d">Writes: Sediment with its cache 160k pings a second, without 155k, RocksDB 221k, Postgres 44k. Median time to read one bus's hour: 349, 527, 167 and 1,208 microseconds. Median time to read one route's 15 minutes: 3,741, 6,635, 3,978 and 3,781 microseconds. GitHub Actions run 52472826808.</desc>
+<style>
+.surface{fill:#ffffff}.t1{fill:#1f2328}.t2{fill:#59636e}.grid{stroke:#d1d9e0}
+.sed{fill:#257de0}.off{fill:#ffffff;stroke:#257de0;stroke-width:1.5}.rdb{fill:#f47230}.pg{fill:#00b894}
+@media (prefers-color-scheme: dark){
+.surface{fill:#0d1117}.t1{fill:#f0f6fc}.t2{fill:#9198a1}.grid{stroke:#3d444d}
+.sed{fill:#338ced}.off{fill:#0d1117;stroke:#338ced}.rdb{fill:#e76624}.pg{fill:#00a888}}
+text{font-size:13px}.h{font-size:18px;font-weight:600}.p{font-size:14px;font-weight:600}.s{font-size:12px}
+</style>
+<rect class="surface" width="960" height="312" rx="8"/>
+<text class="t1 h" x="20" y="34">Sediment against RocksDB and Postgres, same 2.6 million pings, same machine</text>
+<text class="t2" x="20" y="58">A 2-hour recording of a simulated 5,528-bus city, replayed into each store as fast as it takes it. That city needs 361 pings a second.</text>
+<text class="t1" x="20" y="152.5" font-weight="600">Sediment, 8 MiB cache</text>
+<text class="t1" x="20" y="184.5">Sediment, cache off</text>
+<text class="t1" x="20" y="216.5">RocksDB</text>
+<text class="t1" x="20" y="248.5">Postgres</text>
+<text class="t1 p" x="188" y="92">Writes</text>
+<text class="t2 s" x="188" y="110">thousand pings a second, higher is better</text>
+<line class="grid" x1="188" y1="132" x2="188" y2="260" stroke-width="1"/>
+<path class="sed" d="M188,138h125.5a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-125.5z"/>
+<text class="t1" x="323.5" y="152.5">160k</text>
+<path class="off" d="M188.75,170.75h119.5a4,4 0 0 1 4,4v10.5a4,4 0 0 1 -4,4h-119.5z"/>
+<text class="t1" x="319.0" y="184.5">155k</text>
+<path class="rdb" d="M188,202h175.0a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-175.0z"/>
+<text class="t1" x="373.0" y="216.5" font-weight="600">221k</text>
+<path class="pg" d="M188,234h31.8a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-31.8z"/>
+<text class="t1" x="229.8" y="248.5">44k</text>
+<text class="t1 p" x="445" y="92">One bus's hour, median</text>
+<text class="t2 s" x="445" y="110">microseconds, lower is better</text>
+<line class="grid" x1="445" y1="132" x2="445" y2="260" stroke-width="1"/>
+<path class="sed" d="M445,138h47.7a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-47.7z"/>
+<text class="t1" x="502.7" y="152.5">349 µs</text>
+<path class="off" d="M445.75,170.75h72.6a4,4 0 0 1 4,4v10.5a4,4 0 0 1 -4,4h-72.6z"/>
+<text class="t1" x="529.1" y="184.5">527 µs</text>
+<path class="rdb" d="M445,202h20.7a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-20.7z"/>
+<text class="t1" x="475.7" y="216.5" font-weight="600">167 µs</text>
+<path class="pg" d="M445,234h175.0a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-175.0z"/>
+<text class="t1" x="630.0" y="248.5">1,208 µs</text>
+<text class="t1 p" x="702" y="92">One route's 15 minutes, median</text>
+<text class="t2 s" x="702" y="110">microseconds, lower is better</text>
+<line class="grid" x1="702" y1="132" x2="702" y2="260" stroke-width="1"/>
+<path class="sed" d="M702,138h96.9a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-96.9z"/>
+<text class="t1" x="808.9" y="152.5" font-weight="600">3,741 µs</text>
+<path class="off" d="M702.75,170.75h173.5a4,4 0 0 1 4,4v10.5a4,4 0 0 1 -4,4h-173.5z"/>
+<text class="t1" x="887.0" y="184.5">6,635 µs</text>
+<path class="rdb" d="M702,202h103.3a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-103.3z"/>
+<text class="t1" x="815.3" y="216.5">3,978 µs</text>
+<path class="pg" d="M702,234h98.0a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-98.0z"/>
+<text class="t1" x="810.0" y="248.5">3,781 µs</text>
+<text class="t2 s" x="20" y="290">Bold: the best in each panel. GitHub Actions runner, AMD EPYC 7763, 4 vCPUs, run 52472826808, one run per store. Full tables and p99s: docs/EVALUATION.md.</text>
+</svg>

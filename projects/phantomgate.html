@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#08090d">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://aadityauniyal.vercel.app/projects/phantomgate.html">
+  <meta property="og:title" content="PhantomGate — how it works · Aaditya Uniyal">
+  <meta property="og:description" content="Case study: PhantomGate finds the package names AI coding assistants invent, watches PyPI and npm for anyone registering them, reads new releases without running them, and blocks risky installs in the terminal, in pull requests and in the browser. With a pre-registered malware benchmark it missed.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aadityauniyal.vercel.app/projects/phantomgate.html">
+  <meta property="og:site_name" content="Aaditya Uniyal">
+  <meta property="og:image" content="https://aadityauniyal.vercel.app/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aaditya Uniyal — Software Engineer, AI and Backend">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://aadityauniyal.vercel.app/assets/images/og-card.png">
+  <title>PhantomGate — how it works · Aaditya Uniyal</title>
+  <meta name="description" content="Case study: PhantomGate finds the package names AI coding assistants invent, watches PyPI and npm for anyone registering them, reads new releases without running them, and blocks risky installs in the terminal, in pull requests and in the browser. With a pre-registered malware benchmark it missed.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="../assets/css/command-palette.css">
+  <script src="../assets/js/analytics.js" defer></script>
+</head>
+<body style="--accent:#f5c400">
+  <div class="cs-progress" aria-hidden="true"></div>
+  <header class="cs-nav">
+    <div class="wrap">
+      <a class="cs-home" href="../index.html#projects"><i></i>Aaditya Uniyal</a>
+      <nav aria-label="Case study sections">
+        <a href="#journey">Journey</a><a href="#how">How it works</a><a href="#hood">Under the hood</a><a href="#measured">Measured</a><a href="#decisions">Decisions</a><a href="#limits">Limits</a>
+        <a class="keep" href="https://github.com/AadityaUniyal/PhantomGate" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="wrap">
+        <p class="cs-eyebrow"><span>Case study 02 / 07</span><span>Supply-chain security</span><span>Live</span></p>
+        <h1>PhantomGate</h1>
+        <p class="cs-deck">AI coding assistants sometimes recommend packages that were never published. Anyone can register such a name, put malware under it and wait for someone to run <code>install</code>, an attack called <strong>slopsquatting</strong>. Checking "does it exist?" stops working the moment the attack succeeds. PhantomGate <strong>finds the names models invent</strong>, watches PyPI and npm for anyone claiming them, <strong>reads each new release without running it</strong>, and blocks risky installs in the terminal, in pull requests and in the browser. Its malware detection was measured against targets set in advance, and it missed them; this page says by how much.</p>
+        <div class="cs-actions">
+          <a class="cs-btn primary" href="https://phantomgate.vercel.app" target="_blank" rel="noopener">Open the live app ↗</a>
+          <a class="cs-btn" href="https://github.com/AadityaUniyal/PhantomGate" target="_blank" rel="noopener">Read the code ↗</a>
+        </div>
+        <dl class="cs-facts">
+          <div><dt>Built</dt><dd>17 – 27 Dec 2026 · solo, 146 commits</dd></div>
+          <div><dt>Stack</dt><dd>Go · Python · Supabase · Next.js 16</dd></div>
+          <div><dt>Surfaces</dt><dd>CLI · GitHub Action · web app · public API</dd></div>
+          <div><dt>Licence</dt><dd>MIT · live on Vercel</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="cs-section cs-gallery" id="screens">
+      <div class="wrap">
+        <p class="cs-label">See it running</p>
+        <h2 class="rv">The checker, and the evidence behind a verdict.</h2>
+        <p class="cs-lead rv">The landing page was captured from the live site on 29 December 2026; the package report is the screenshot in the repository, from 25 December.</p>
+        <div class="cs-shots">
+          <figure class="cs-shot-fig is-feature rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/phantomgate/landing-1600.webp" aria-label="Enlarge: PhantomGate landing page">
+              <img src="../assets/images/cases/phantomgate/landing-800.webp" srcset="../assets/images/cases/phantomgate/landing-800.webp 800w, ../assets/images/cases/phantomgate/landing-1600.webp 1600w" sizes="(max-width: 1240px) 94vw, 1180px" width="800" height="500" alt="PhantomGate landing page: Does it exist? And should it? beside an example where an AI assistant recommends a package that does not exist" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Live site</span>Check a name before installing it. The example on the right is a real name from the harvest, hidden on purpose: publishing it would invite someone to claim it.</figcaption>
+          </figure>
+          <figure class="cs-shot-fig rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/phantomgate/report-1440.webp" aria-label="Enlarge: package report for esbuild">
+              <img src="../assets/images/cases/phantomgate/report-800.webp" srcset="../assets/images/cases/phantomgate/report-800.webp 800w, ../assets/images/cases/phantomgate/report-1440.webp 1440w" sizes="(max-width: 900px) 94vw, 580px" width="800" height="500" alt="Package report for esbuild: caution, risk 45 of 100, with each finding's file, line and code" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Package report</span>Every finding names its file, line and code, and says whether it runs at install time. A popular package with a real postinstall script lands at caution, not block.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="problem">
+      <div class="wrap">
+        <p class="cs-label">The problem</p>
+        <h2 class="rv">"Does this package exist?" is the wrong question once someone has registered it.</h2>
+        <div class="cs-two rv">
+          <div>
+            <p>A study of 576,000 code samples from 16 LLMs found <strong>package hallucinations</strong> in both Python and JavaScript (Spracklen et al., USENIX Security 2025). An attacker who registers a name models keep inventing gets installed by whoever trusts the suggestion.</p>
+            <p>A registry lookup protects you only until that registration happens. So PhantomGate also asks <strong>whether a model invented the name</strong>, and <strong>what the code would do when it installs</strong>.</p>
+          </div>
+          <div class="cs-callout">
+            <h3>Five parts</h3>
+            <ul>
+              <li><b>Predict</b>: run 60 real coding prompts through local models and record the names they invent</li>
+              <li><b>Watch</b>: every 30 minutes, check whether anyone has registered one</li>
+              <li><b>Analyse</b>: read a new release as bytes and score what it would do</li>
+              <li><b>Enforce</b>: check names and manifests in the terminal, in pull requests and in the browser</li>
+              <li><b>Measure</b>: test the analyzer on real malware and on new legitimate packages</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="how">
+      <div class="wrap">
+        <p class="cs-label">How it works</p>
+        <h2 class="rv">From an invented name to a blocked install.</h2>
+        <p class="cs-lead rv">Scroll through the stages; the diagram follows. Shaded boxes hold data; dashed boxes are things it reads from outside.</p>
+
+        <div class="cs-flow">
+          <ol class="cs-steps">
+            <li class="cs-step" data-nodes="llm harvester db" data-edges="llm>harvester harvester>db" data-caption="Local models answer 60 coding prompts; every install line naming a package that doesn't exist is recorded, privately.">
+              <h3>Harvest invented names</h3>
+              <p>Three small local models (qwen3.5 4B, llama3.2 3B, gemma3 4B) answer <b>60 hand-written coding prompts</b>, three samples each. Every <code>pip install</code> or <code>npm install</code> line, or manifest entry, naming a package the registry doesn't have is traced back to its literal line and re-checked through a second endpoint.</p>
+              <p>The names stay <b>private</b> until someone registers one, so the project never publishes a target list.</p>
+              <div class="cs-files"><code>harvester/</code><code>harvester/RESULTS.md</code></div>
+            </li>
+            <li class="cs-step" data-nodes="harvester claims db" data-edges="harvester>claims claims>db" data-caption="Registry rules decide which invented names an outsider could actually register: 60 of 75.">
+              <h3>Could anyone claim it?</h3>
+              <p>An invented name isn't automatically an attack. PyPI refuses standard-library names and names too similar to an existing project; npm blocks names that match an existing one once punctuation is removed; a scoped name needs its scope. Applying those rules leaves <b>60 of 75</b> names open to an outsider, and that is still an upper bound.</p>
+              <div class="cs-files"><code>harvester/claims.py</code></div>
+            </li>
+            <li class="cs-step" data-nodes="cron watcher reg db" data-edges="cron>watcher watcher>reg watcher>db" data-caption="pg_cron runs a Supabase Edge Function every 30 minutes that checks PyPI and npm for each watched name.">
+              <h3>Watch the registries</h3>
+              <p><b>pg_cron runs a Supabase Edge Function every 30 minutes</b> that asks PyPI and npm about each watched name. A new registration gets a provisional verdict and queues an analysis job.</p>
+              <div class="cs-files"><code>supabase/functions/watch/index.ts</code></div>
+            </li>
+            <li class="cs-step" data-nodes="db analyzer reg" data-edges="db>analyzer analyzer>reg analyzer>db" data-caption="The analyzer downloads the release into memory, checks its digest, reads members as bytes and scores what install-time code would do.">
+              <h3>Read it without running it</h3>
+              <p>A GitHub Actions worker picks up the job, downloads the archive <b>into memory</b> (capped at 50 MB) and checks it against the registry's digest. Members are <b>read as bytes, never extracted</b>; nothing is installed, imported or executed. Hard limits (20,000 members, 256 MB declared size, 2 MB read per file) stop hostile archives and decompression bombs.</p>
+              <p>Each finding records whether it sits in <b>install-time code</b>, because that changes what it means: an SSH library may mention <code>~/.ssh</code>; a postinstall script that does is a credential stealer.</p>
+              <div class="cs-files"><code>analyzer/</code></div>
+            </li>
+            <li class="cs-step" data-nodes="analyzer db" data-edges="analyzer>db" data-caption="The verdict, its signals and any block alert are stored in one transaction; failed jobs retry with backoff, up to 5 attempts.">
+              <h3>Store the verdict</h3>
+              <p><code>record_analysis()</code> stores the version, its signals and the verdict in <b>one transaction</b>, with a critical alert for a block. A failed job goes back on the queue with exponential backoff and fails for good after 5 attempts.</p>
+              <div class="cs-files"><code>record_analysis()</code><code>fail_job</code></div>
+            </li>
+            <li class="cs-step" data-nodes="dev cli db" data-edges="dev>cli cli>db" data-caption="The Go CLI checks names and lock files; only a 5-character hash prefix of each name leaves the machine.">
+              <h3>Check before install</h3>
+              <p>The Go CLI checks single names or whole manifests: requirements files, <code>pyproject.toml</code>, <code>uv.lock</code>, <code>poetry.lock</code>, <code>package.json</code>, <code>package-lock.json</code>, <code>yarn.lock</code> and <code>pnpm-lock.yaml</code>. Lookups are <b>k-anonymous</b>: only a 5-character hash prefix of each name leaves the machine.</p>
+              <div class="cs-files"><code>cli/</code><code>internal/service</code></div>
+            </li>
+            <li class="cs-step" data-nodes="pr action web db" data-edges="pr>action action>db web>db" data-caption="In pull requests the Action checks only the dependencies the PR adds and fails on block or phantom; the web app and public API answer the same question in the browser.">
+              <h3>Gate pull requests and the browser</h3>
+              <p>The <b>GitHub Action</b> checks only the dependencies a pull request adds, annotates the risky lines and fails on <code>block</code> or <code>phantom</code>. The <b>web app</b> and a public API answer the same question for a pasted manifest or install command.</p>
+              <div class="cs-files"><code>action.yml</code><code>web/</code></div>
+            </li>
+          </ol>
+
+          <div class="cs-stage">
+            <div class="cs-arch-card">
+              <div class="cs-arch-head">
+                <p class="cs-arch-title">Architecture · <b data-step-count>01 / 07</b></p>
+                <div class="cs-arch-ctrl"><button type="button" data-step="prev" aria-label="Previous stage">←</button><button type="button" data-step="next" aria-label="Next stage">→</button></div>
+              </div>
+              <div class="cs-arch" role="img" aria-label="Architecture diagram"></div>
+              <p class="cs-arch-caption"></p>
+              <div class="cs-legend"><span>Component</span><span class="l-store">Data store</span><span class="l-ai">Outside system</span></div>
+            </div>
+          </div>
+        </div>
+        <script type="application/json" id="arch-spec">
+        {"cols":12,"rows":9,
+         "nodes":[
+          {"id":"llm","label":"Local models","sub":"Ollama · 3 models","x":1.8,"y":1,"kind":"ai"},
+          {"id":"harvester","label":"Harvester","sub":"60 prompts","x":6,"y":1},
+          {"id":"claims","label":"Claim rules","sub":"PyPI · npm","x":10.2,"y":1},
+          {"id":"cron","label":"pg_cron","sub":"every 30 min","x":1.8,"y":3.4},
+          {"id":"watcher","label":"Watcher","sub":"Edge Function","x":6,"y":3.4},
+          {"id":"reg","label":"Registries","sub":"PyPI · npm","x":10.2,"y":3.4,"kind":"ai"},
+          {"id":"dev","label":"Developer","sub":"terminal","x":1.8,"y":5.6},
+          {"id":"db","label":"Supabase Postgres","sub":"row-level security","x":6,"y":5.6,"kind":"store"},
+          {"id":"analyzer","label":"Analyzer","sub":"bytes, never run","x":10.2,"y":5.6},
+          {"id":"cli","label":"Go CLI","sub":"k-anonymous","x":1.8,"y":7.9},
+          {"id":"pr","label":"Pull request","sub":"new deps only","x":4.6,"y":7.9},
+          {"id":"action","label":"GitHub Action","sub":"fails on block","x":7.4,"y":7.9},
+          {"id":"web","label":"Web app · API","sub":"Next.js 16","x":10.2,"y":7.9}
+         ],
+         "edges":[
+          {"from":"llm","to":"harvester"},{"from":"harvester","to":"claims"},{"from":"harvester","to":"db"},{"from":"claims","to":"db"},
+          {"from":"cron","to":"watcher"},{"from":"watcher","to":"reg","dashed":true},{"from":"watcher","to":"db"},
+          {"from":"db","to":"analyzer"},{"from":"analyzer","to":"reg","dashed":true},{"from":"analyzer","to":"db"},
+          {"from":"dev","to":"cli"},{"from":"cli","to":"db"},{"from":"pr","to":"action"},{"from":"action","to":"db"},{"from":"web","to":"db"}
+         ]}
+        </script>
+      </div>
+    </section>
+
+    <section class="cs-section" id="hood">
+      <div class="wrap">
+        <p class="cs-label">Under the hood</p>
+        <h2 class="rv">Where the code runs matters more than what it contains.</h2>
+        <p class="cs-lead rv">Signals and weights from <code>analyzer/README.md</code>. Below 30 is safe, 30 to 69 caution, 70 and above block.</p>
+        <div class="cs-card rv" style="margin-top:2rem">
+          <table class="cs-table">
+            <thead><tr><th>Signal</th><th>Pattern</th><th>Weight: anywhere / install-time</th></tr></thead>
+            <tbody>
+              <tr><td><code>install_hook</code></td><td>An install script exists, or a <code>setup.py</code> runs because there is no wheel</td><td>30 / 30</td></tr>
+              <tr><td><code>pth_exec</code></td><td>A <code>.pth</code> file with an import line, which Python runs at every start</td><td>30 / 30</td></tr>
+              <tr><td><code>obfuscated_exec</code></td><td><code>exec</code> or <code>eval</code> of decoded or decompressed data</td><td>25 / 45</td></tr>
+              <tr><td><code>credential_access</code></td><td>SSH keys, cloud credentials, <code>.npmrc</code> / <code>.pypirc</code>, browser profile stores</td><td>0 / 40</td></tr>
+              <tr><td><code>exfil_endpoint</code></td><td>Discord webhooks, Telegram bots, paste sites, tunnels, interaction-capture hosts</td><td>20 / 45</td></tr>
+              <tr><td><code>obfuscated_js</code></td><td>Machine-obfuscated JavaScript (<code>_0x…</code> identifiers)</td><td>– / 30</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cs-cards" style="margin-top:2rem">
+          <article class="cs-card rv">
+            <p class="cs-kicker">Safety by design</p>
+            <h3>Packages are never run</h3>
+            <p>Archives live only in memory, members are read as bytes, and path traversal, absolute paths and links are reported as anomalies because there is nowhere for them to write. No sample is ever saved or committed.</p>
+          </article>
+          <article class="cs-card rv">
+            <p class="cs-kicker">Privacy</p>
+            <h3>Lookups that don't leak your dependencies</h3>
+            <p>The CLI sends a 5-character hash prefix and filters the answers locally, so the service never learns which packages a project uses. The web app and CLI ship only Supabase's public key, which row-level security limits to public data.</p>
+          </article>
+          <article class="cs-card rv">
+            <p class="cs-kicker">harvester/RESULTS.md</p>
+            <h3>What the harvest showed</h3>
+            <p>Of 874 package mentions, 86 named packages that don't exist (9.8%). Node.js prompts produced about twice the rate of Python prompts for every model. And <b>74 of the 75 names came from one model only</b>: models share niche tasks, not invented names.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="measured">
+      <div class="wrap">
+        <p class="cs-label">Measured</p>
+        <h2 class="rv">Few false alarms. Detection is the weak point.</h2>
+        <p class="cs-lead rv">The malware benchmark followed a protocol written before it ran, with targets set in advance and a held-out test set run once, with the rules frozen.</p>
+        <div class="cs-card rv" style="margin-top:2rem">
+          <table class="cs-table">
+            <thead><tr><th>Held-out malicious releases (Datadog's public dataset, after 1 July 2025)</th><th>Blocked</th><th>Flagged (caution or block)</th></tr></thead>
+            <tbody>
+              <tr><td>All 891</td><td>25.4% (22.6 – 28.3)</td><td>67.0% (63.8 – 70.0)</td></tr>
+              <tr><td>npm, 750</td><td>27.1%</td><td>68.9%</td></tr>
+              <tr><td>PyPI, 141</td><td>16.3%</td><td>56.7%</td></tr>
+              <tr><td><b>Target set in advance</b></td><td><b>50%</b></td><td><b>80%</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cs-source">bench/RESULTS.md, rules frozen at commit 8a15b04. Both targets were missed. PyPI did worst: 54% of these later PyPI samples ship a wheel, so nothing runs at install and the code runs on import instead.</p>
+        <div class="cs-two rv" style="margin-top:2.5rem">
+          <div class="cs-callout">
+            <h3>False alarms</h3>
+            <ul>
+              <li><b>988 new packages</b> first published in September 2026: 1 blocked (0.1%, upper bound 0.6%), an offensive-security toolkit; 1.5% flagged</li>
+              <li><b>40 popular packages</b>: none blocked; 8 flagged for real install-time behaviour such as native builds and binary downloads</li>
+              <li>In that same window, 2.8% of new npm packages turned out to be known malware</li>
+            </ul>
+          </div>
+          <div class="cs-callout">
+            <h3>After the held-out run</h3>
+            <ul>
+              <li>New rules catch install-time reconnaissance and self-publishing registry spam</li>
+              <li>On the development set they block 37% and flag 88%</li>
+              <li><b>That figure doesn't count yet.</b> The rules were tuned on that set, so it needs a fresh held-out set before it can be quoted as a result</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="decisions">
+      <div class="wrap">
+        <p class="cs-label">Decisions</p>
+        <h2 class="rv">Trade-offs I chose on purpose.</h2>
+        <div class="cs-decisions rv">
+          <div class="cs-decision"><h3>Keep the invented names private</h3><p><b>Why</b>A public list of names models invent is a shopping list for attackers. Only totals are published until a name is registered.</p><p><b>Cost</b>Others can't check or build on the raw harvest.</p></div>
+          <div class="cs-decision"><h3>Static reading before a sandbox</h3><p><b>Why</b>Reading bytes in memory is safe to run anywhere, including free CI, and explains every verdict with a file and line.</p><p><b>Cost</b>String building, encryption or a second-stage download hides a payload from every rule; most held-out misses run on import, not at install.</p></div>
+          <div class="cs-decision"><h3>Pre-register the benchmark</h3><p><b>Why</b>Writing the protocol and targets before running the held-out set stops me moving the goalposts after seeing the results.</p><p><b>Cost</b>The headline number is a miss, and it stays on the page.</p></div>
+          <div class="cs-decision"><h3>Check only what a pull request adds</h3><p><b>Why</b>A pull request is where a new dependency, and so a freshly registered phantom, arrives. Whole projects can still be checked with <code>scan</code>.</p><p><b>Cost</b>Existing risky dependencies aren't flagged in pull requests.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="limits">
+      <div class="wrap">
+        <p class="cs-label">Honest limits</p>
+        <h2 class="rv">What it doesn't do yet.</h2>
+        <div class="cs-limits">
+          <div class="cs-limit rv"><h3>Pattern matching, not program analysis</h3><p>Rules can be evaded, and code that runs on import or when a function is called is mostly missed.</p><span class="next">sandboxed execution, which isn't built</span></div>
+          <div class="cs-limit rv"><h3>One public malware dataset</h3><p>Datadog's dataset may be easier to catch than malware nobody has reported yet.</p><span class="next">a second dataset and a fresh held-out set</span></div>
+          <div class="cs-limit rv"><h3>Small models, small harvest</h3><p>Three 3–4B quantised local models, 60 prompts, 3 samples each. The rates describe that setup only, not hosted or larger models.</p><span class="next">10 samples per prompt on the 32 prompts that produced names</span></div>
+          <div class="cs-limit rv"><h3>Tuned on few popular packages</h3><p>Patterns are English and ASCII-centric and were tuned on 40 packages; expect new false positives.</p><span class="next">a larger popular-package set</span></div>
+          <div class="cs-limit rv"><h3>Metadata alone tops out at caution</h3><p>Without the analyzer's verdict, a name that exists can only reach caution in the CLI.</p><span class="next">analyse more packages ahead of lookups</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="quality">
+      <div class="wrap">
+        <p class="cs-label">Quality</p>
+        <h2 class="rv">How it's tested.</h2>
+        <div class="cs-quality">
+          <div class="cs-callout rv"><h3>Per-part test suites</h3><ul><li>Go tests for the CLI, run on Linux, Windows and macOS in CI</li><li>Python unit tests for the analyzer, harvester and watcher</li><li>Web tests and a type check for the Next.js app</li></ul></div>
+          <div class="cs-callout rv"><h3>A benchmark with a protocol</h3><ul><li>Protocol and targets committed before the held-out run</li><li>Analyzer versions compared on the same development and benign sets; the held-out set run once</li><li>Confidence intervals on the headline rates; a comparison with GuardDog is still to do</li></ul></div>
+          <div class="cs-callout rv"><h3>Security hygiene</h3><ul><li>Content Security Policy on the web app</li><li>Row-level security in Postgres; only a public key ships to clients</li><li>SECURITY.md for reporting vulnerabilities</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section cs-journey" id="journey">
+      <div class="wrap">
+        <p class="cs-label">Build journey</p>
+        <h2 class="rv">How it got here.</h2>
+        <p class="cs-jintro rv">Most of the system went in over the first three days; the last week went into making it usable and then measuring whether it works.</p>
+        <dl class="cs-jstats rv"><div><dt>Commits</dt><dd>146</dd></div><div><dt>Timeline</dt><dd>17 – 27 Dec 2026</dd></div><div><dt>Duration</dt><dd>11 days</dd></div></dl>
+        <ol class="cs-jlist">
+          <li class="cs-jentry rv"><time>17 – 19 Dec</time><div><h3>Harvest, watch, analyse</h3><p>Three harvest runs on local models, the registration-rule check that cut 75 candidates to 60 claimable names, the scheduled watcher, the static analyzer and the first CLI and web app.</p></div></li>
+          <li class="cs-jentry rv"><time>22 – 25 Dec</time><div><h3>Making it usable</h3><p>Phone layouts, a Content Security Policy, a dark theme, a public check API, the MIT licence and SECURITY.md. The CLI learned to read <code>uv.lock</code>, <code>poetry.lock</code>, <code>yarn.lock</code> and <code>pnpm-lock.yaml</code>, and the README got screenshots.</p></div></li>
+          <li class="cs-jentry rv"><time>27 Dec</time><div><h3>Measuring detection</h3><p>A pre-registered malware benchmark: the protocol first, then three analyzer versions on a development set, a held-out test set of 891 malicious releases run once, and 988 new legitimate packages.</p></div></li>
+        </ol>
+        <p class="cs-jsource rv">Dates and milestones come from the project's commit history.</p>
+      </div>
+    </section>
+
+    <section class="cs-next">
+      <div class="wrap cs-next-grid">
+        <a href="rearview.html"><small>← Previous</small><strong>RearView</strong><span>A storage engine and how reliable the buses are</span></a>
+        <a href="quorum.html"><small>Next →</small><strong>Quorum OS</strong><span>Invoices checked, not trusted</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="cs-foot"><div class="wrap">Every number on this page comes from the repository's README, harvester/RESULTS.md, bench/RESULTS.md and the analyzer and CLI READMEs as of 29 December 2026. <a href="../index.html#projects">Back to all projects</a></div></footer>
+  <script src="case.js"></script>
+  <script src="../assets/js/command-palette.js" defer></script>
+</body>
+</html>

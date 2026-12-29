@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#08090d">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://aadityauniyal.vercel.app/projects/rearview.html">
+  <meta property="og:title" content="RearView and Sediment — how it works · Aaditya Uniyal">
+  <meta property="og:description" content="Case study: RearView records a city's live bus feed and reports how long people usually wait at each stop. Underneath is Sediment, an LSM-tree storage engine written from scratch in Java and benchmarked against RocksDB and Postgres, including where it loses.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aadityauniyal.vercel.app/projects/rearview.html">
+  <meta property="og:site_name" content="Aaditya Uniyal">
+  <meta property="og:image" content="https://aadityauniyal.vercel.app/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aaditya Uniyal — Software Engineer, AI and Backend">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://aadityauniyal.vercel.app/assets/images/og-card.png">
+  <title>RearView and Sediment — how it works · Aaditya Uniyal</title>
+  <meta name="description" content="Case study: RearView records a city's live bus feed and reports how long people usually wait at each stop. Underneath is Sediment, an LSM-tree storage engine written from scratch in Java and benchmarked against RocksDB and Postgres, including where it loses.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="../assets/css/command-palette.css">
+  <script src="../assets/js/analytics.js" defer></script>
+</head>
+<body style="--accent:#f2994a">
+  <div class="cs-progress" aria-hidden="true"></div>
+  <header class="cs-nav">
+    <div class="wrap">
+      <a class="cs-home" href="../index.html#projects"><i></i>Aaditya Uniyal</a>
+      <nav aria-label="Case study sections">
+        <a href="#journey">Journey</a><a href="#how">How it works</a><a href="#hood">Under the hood</a><a href="#measured">Measured</a><a href="#decisions">Decisions</a><a href="#limits">Limits</a>
+        <a class="keep" href="https://github.com/AadityaUniyal/RearView" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="wrap">
+        <p class="cs-eyebrow"><span>Case study 01 / 07</span><span>Storage engines</span><span>Java</span></p>
+        <h1>RearView <span style="color:var(--muted, #8b8b84);font-weight:500">and Sediment</span></h1>
+        <p class="cs-deck">Indian cities publish where every bus is <strong>right now</strong>, but not where it has been. RearView records a city's live GTFS-Realtime feed and answers what a live tracker can't: <em>if I reach this stop at 8:40 on a weekday, how long do I usually wait, and how bad is a bad week?</em> Underneath is <strong>Sediment</strong>, a log-structured storage engine I wrote from scratch in about 4,000 lines of Java with nothing outside the JDK. It is benchmarked against RocksDB and Postgres on the same feed, and this page shows where it loses as well as where it holds up. So far it has run on simulated feeds only.</p>
+        <div class="cs-actions">
+          <a class="cs-btn primary" href="https://github.com/AadityaUniyal/RearView" target="_blank" rel="noopener">Read the code ↗</a>
+          <a class="cs-btn" href="#measured">See the benchmarks ↓</a>
+        </div>
+        <dl class="cs-facts">
+          <div><dt>Built</dt><dd>27 – 29 Dec 2026 · solo, 118 commits</dd></div>
+          <div><dt>Stack</dt><dd>Java 17 · Spring Boot · Next.js · MapLibre</dd></div>
+          <div><dt>Tested</dt><dd>525 JUnit tests (190 on the engine) · nightly soak</dd></div>
+          <div><dt>Status</dt><dd>Simulated feeds only · not yet deployed</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="cs-section cs-gallery" id="screens">
+      <div class="wrap">
+        <p class="cs-label">See it running</p>
+        <h2 class="rv">A route, its buses replayed, and the engine's own counters.</h2>
+        <p class="cs-lead rv">Captured on 29 December 2026 from a local run with the built-in simulator, which makes up a city of six routes laid over Delhi. The buses, timetable and positions are not real.</p>
+        <div class="cs-shots">
+          <figure class="cs-shot-fig is-feature rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/rearview/route-1600.webp" aria-label="Enlarge: RearView route page with a simulated route drawn across New Delhi">
+              <img src="../assets/images/cases/rearview/route-800.webp" srcset="../assets/images/cases/rearview/route-800.webp 800w, ../assets/images/cases/rearview/route-1600.webp 1600w" sizes="(max-width: 1240px) 94vw, 1180px" width="800" height="500" alt="RearView route page with a simulated route drawn across New Delhi and a list of its stops" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Local run · simulated city</span>A route and its stops. Picking a stop opens its wait heatmap by weekday and hour; the buses reported in the last five minutes are shown for context only, and no figure is taken from them.</figcaption>
+          </figure>
+          <figure class="cs-shot-fig rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/rearview/replay-1600.webp" aria-label="Enlarge: replaying a route's buses">
+              <img src="../assets/images/cases/rearview/replay-800.webp" srcset="../assets/images/cases/rearview/replay-800.webp 800w, ../assets/images/cases/rearview/replay-1600.webp 1600w" sizes="(max-width: 900px) 94vw, 580px" width="800" height="500" alt="Replay controls for route 101 with one bus on the map at 08:00" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Replay</span>Every bus on a route over two hours of a past day, played back at up to 120× speed, so the bunching behind a long wait is visible.</figcaption>
+          </figure>
+          <figure class="cs-shot-fig rv">
+            <button class="cs-shot" type="button" data-full="../assets/images/cases/rearview/hood-1600.webp" aria-label="Enlarge: the Under the hood page">
+              <img src="../assets/images/cases/rearview/hood-800.webp" srcset="../assets/images/cases/rearview/hood-800.webp 800w, ../assets/images/cases/rearview/hood-1600.webp 1600w" sizes="(max-width: 900px) 94vw, 580px" width="800" height="500" alt="Under the hood page explaining the log, memtable, compaction and Bloom filters, with live level sizes" loading="lazy" decoding="async">
+              <span class="cs-shot-zoom" aria-hidden="true">⤢</span>
+            </button>
+            <figcaption><span class="cs-shot-tag">Under the hood</span>Sediment's live counters on the running server: files and bytes per level, write amplification, Bloom filter skips, block cache hits and stalled writes.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="problem">
+      <div class="wrap">
+        <p class="cs-label">The problem</p>
+        <h2 class="rv">A live tracker tells you where the bus is. It can't tell you whether to trust it.</h2>
+        <div class="cs-two rv">
+          <div>
+            <p>Delhi and other Indian cities publish a <strong>GTFS-Realtime</strong> feed: every few seconds, where each bus is. Nobody keeps the history, so the question a daily commuter actually has, <em>how long do I usually wait here at this hour, and how bad does it get</em>, goes unanswered.</p>
+            <p>Answering it means keeping every position the feed ever reports. That is a steady stream of small writes, far more than are ever read back, read later as time ranges for one bus or one route. That workload is exactly what a <strong>log-structured merge tree</strong> is built for, so I wrote one.</p>
+          </div>
+          <div class="cs-callout">
+            <h3>Two parts</h3>
+            <ul>
+              <li><strong>Sediment</strong>: a key-value engine with a write-ahead log, skip-list memtable, SSTables with Bloom filters, leveled compaction, snapshots and a block cache</li>
+              <li><strong>RearView</strong>: feed polling and recording, ingest, arrival detection, wait figures, a REST API with an admin area, and the web app</li>
+              <li>Any store sits behind one <code>PingStore</code> interface. Sediment, RocksDB and Postgres all implement it, which is what keeps the comparison fair</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="how">
+      <div class="wrap">
+        <p class="cs-label">How it works</p>
+        <h2 class="rv">From a bus's position to a stop's typical wait.</h2>
+        <p class="cs-lead rv">Scroll through the stages; the diagram follows. Shaded boxes hold data on disk.</p>
+
+        <div class="cs-flow">
+          <ol class="cs-steps">
+            <li class="cs-step" data-nodes="feed poller rec" data-edges="feed>poller poller>rec" data-caption="One poller per feed fetches each snapshot at the feed's own interval and also keeps the raw snapshot on disk, so any run can be replayed.">
+              <h3>Poll and record</h3>
+              <p>An admin adds a city's feeds; one poller per feed fetches its snapshot at the feed's own interval, every 10 seconds by default. Each <b>raw snapshot is also written to disk</b>, one file per feed and hour, so a run can be replayed into any store at any speed later.</p>
+              <div class="cs-files"><code>rearview-server</code></div>
+            </li>
+            <li class="cs-step" data-nodes="poller ingest wal" data-edges="poller>ingest ingest>wal" data-caption="Each position is written twice, under its bus and under its route, in one all-or-nothing batch per snapshot.">
+              <h3>One atomic batch per snapshot</h3>
+              <p>Ingest parses the snapshot, skips positions that haven't changed, and writes each remaining <b>ping twice</b>: under its bus, for a bus's track, and under its route, for a route's time window. Both go in <b>one <code>WriteBatch</code></b>, encoded as a single log record, so a crash never leaves half a snapshot.</p>
+              <div class="cs-files"><code>WriteBatch.java</code><code>LogWriter.java</code></div>
+            </li>
+            <li class="cs-step" data-nodes="wal mem" data-edges="wal>mem" data-caption="The batch is appended to the write-ahead log with a CRC32C, then applied to a skip-list memtable.">
+              <h3>Log first, then memory</h3>
+              <p>Every record goes to the <b>write-ahead log</b> as <code>[crc32c][length][type][payload]</code>, then into the <b>memtable</b>, a skip list ordered by key ascending and sequence number descending. Writes are not forced to disk one by one; a crash can lose the last few seconds, but recovery always restores a <b>prefix of the writes, in order</b>.</p>
+              <div class="cs-files"><code>LogFormat.java</code><code>Memtable.java</code></div>
+            </li>
+            <li class="cs-step" data-nodes="mem sst" data-edges="mem>sst" data-caption="At 4 MiB the memtable is frozen, a new one and a new log start, and a background thread writes it out as a level-0 table.">
+              <h3>Flush to a table</h3>
+              <p>At <b>4 MiB</b> the memtable becomes immutable, a new memtable and log start, and a background thread writes it to a level-0 <b>SSTable</b>: data blocks of about 4 KiB with prefix-compressed keys, a <b>Bloom filter at 10 bits per key</b> (about 1% false positives), a block index and a footer. Every block ends with a CRC32C. Once the manifest records the flush, the old log is deleted.</p>
+              <div class="cs-files"><code>TableBuilder.java</code><code>BloomFilter.java</code><code>VersionEdit.java</code></div>
+            </li>
+            <li class="cs-step" data-nodes="compact sst" data-edges="compact>sst" data-caption="Compaction merges level 0 into deeper levels in the background; writes slow at 8 level-0 files and wait at 12.">
+              <h3>Compact in the background</h3>
+              <p>Level 0 scores its file count against a trigger of 4; deeper levels score bytes against a target. The highest score of at least 1 is compacted. A table with nothing to overlap moves down by a manifest edit alone. If compaction falls behind, each write is <b>delayed 1 ms at 8 level-0 files</b> and <b>waits at 12</b>, so the slowdown spreads out before the hard stop.</p>
+              <div class="cs-files"><code>CompactionPicker.java</code><code>Compactor.java</code></div>
+            </li>
+            <li class="cs-step" data-nodes="sst cache api" data-edges="sst>cache cache>api" data-caption="A read checks the memtables, then level-0 tables newest first, then one table per deeper level. Bloom filters skip most tables; an 8 MiB block cache keeps hot blocks.">
+              <h3>Read back a bus's hour</h3>
+              <p>A lookup checks the memtable, the immutable memtable, level-0 files newest to oldest, then <b>one file per deeper level</b> by binary search on key ranges. The Bloom filter is checked before any data block is read, and blocks come through a shared <b>8 MiB LRU block cache</b>. Range scans and snapshots run over a merging iterator.</p>
+              <div class="cs-files"><code>Lookup.java</code><code>BlockCache.java</code><code>MergingIterator.java</code></div>
+            </li>
+            <li class="cs-step" data-nodes="sst rel" data-edges="sst>rel" data-caption="Arrivals come from positions near a stop; the gaps between buses give the wait for someone who turns up at random.">
+              <h3>Arrivals, then waits</h3>
+              <p>A bus <b>arrives</b> when it first comes within 50 m of a stop, matched in trip order and checked against the timetable; stops passed between two pings are interpolated. The gaps between arrivals (<b>headways</b>) give the average wait for someone who turns up at random, <code>Σh² / (2·Σh)</code>. Each hour is finished 15 minutes after it ends, and late data reopens it.</p>
+              <div class="cs-files"><code>rearview-core</code></div>
+            </li>
+            <li class="cs-step" data-nodes="rel api web" data-edges="rel>api api>web" data-caption="A Spring Boot REST API serves the figures; a Next.js and MapLibre web app shows the heatmap, replay, live context and the engine's counters.">
+              <h3>Serve it</h3>
+              <p>A <b>Spring Boot</b> REST API serves each stop's waits by weekday and hour, replays, live context and the engine's counters, with an admin area for adding and health-checking feeds (feed keys are stored encrypted). The <b>Next.js and MapLibre</b> web app draws them.</p>
+              <div class="cs-files"><code>rearview-server</code><code>web/</code></div>
+            </li>
+          </ol>
+
+          <div class="cs-stage">
+            <div class="cs-arch-card">
+              <div class="cs-arch-head">
+                <p class="cs-arch-title">Architecture · <b data-step-count>01 / 08</b></p>
+                <div class="cs-arch-ctrl"><button type="button" data-step="prev" aria-label="Previous stage">←</button><button type="button" data-step="next" aria-label="Next stage">→</button></div>
+              </div>
+              <div class="cs-arch" role="img" aria-label="Architecture diagram"></div>
+              <p class="cs-arch-caption"></p>
+              <div class="cs-legend"><span>Component</span><span class="l-store">Data on disk</span></div>
+            </div>
+          </div>
+        </div>
+        <script type="application/json" id="arch-spec">
+        {"cols":12,"rows":9,
+         "nodes":[
+          {"id":"feed","label":"City feed","sub":"GTFS-RT · 10 s","x":1.8,"y":1},
+          {"id":"poller","label":"Poller","sub":"one per feed","x":6,"y":1},
+          {"id":"rec","label":"Recordings","sub":"raw snapshots","x":10.2,"y":1,"kind":"store"},
+          {"id":"ingest","label":"Ingest","sub":"atomic batch","x":1.8,"y":3.4},
+          {"id":"wal","label":"Write-ahead log","sub":"CRC32C","x":6,"y":3.4,"kind":"store"},
+          {"id":"mem","label":"Memtable","sub":"skip list · 4 MiB","x":10.2,"y":3.4},
+          {"id":"rel","label":"Reliability","sub":"arrivals → waits","x":1.8,"y":5.6},
+          {"id":"sst","label":"SSTables","sub":"L0–L6 · Bloom","x":6,"y":5.6,"kind":"store"},
+          {"id":"compact","label":"Compaction","sub":"background","x":10.2,"y":5.6},
+          {"id":"web","label":"Web app","sub":"Next.js · MapLibre","x":1.8,"y":7.9},
+          {"id":"api","label":"REST API","sub":"Spring Boot","x":6,"y":7.9},
+          {"id":"cache","label":"Block cache","sub":"8 MiB LRU","x":10.2,"y":7.9}
+         ],
+         "edges":[
+          {"from":"feed","to":"poller"},{"from":"poller","to":"rec"},{"from":"poller","to":"ingest"},
+          {"from":"ingest","to":"wal"},{"from":"wal","to":"mem"},{"from":"mem","to":"sst"},
+          {"from":"compact","to":"sst"},{"from":"sst","to":"cache"},{"from":"cache","to":"api"},
+          {"from":"sst","to":"rel"},{"from":"rel","to":"api"},{"from":"api","to":"web"}
+         ]}
+        </script>
+      </div>
+    </section>
+
+    <section class="cs-section" id="hood">
+      <div class="wrap">
+        <p class="cs-label">Under the hood</p>
+        <h2 class="rv">How I know the engine keeps what it's given.</h2>
+        <p class="cs-lead rv">A storage engine is only as good as its worst crash. These are the tests that try to break it.</p>
+        <div class="cs-cards">
+          <article class="cs-card rv">
+            <p class="cs-kicker">ModelTest</p>
+            <h3>Checked against a reference</h3>
+            <p>Seeded random puts, deletes, scans and reopens run against Sediment and a plain <code>TreeMap</code> side by side. Any difference fails the test with the seed that caused it.</p>
+          </article>
+          <article class="cs-card rv">
+            <p class="cs-kicker">CrashTest · SimStorage</p>
+            <h3>Crashes at random points</h3>
+            <p>A simulated disk loses whatever wasn't synced at a random moment, including in the middle of a flush or a compaction. After every crash, the store must reopen and hold a prefix of the writes, in order.</p>
+          </article>
+          <article class="cs-card rv">
+            <p class="cs-kicker">LogTornTailTest · CorruptionTest</p>
+            <h3>Torn logs and flipped bits</h3>
+            <p>The end of the log is cut at <b>every byte offset</b>, and bytes are flipped inside tables. A torn tail must be dropped cleanly; a checksum mismatch must be reported as corruption, <b>never returned as data</b>.</p>
+          </article>
+          <article class="cs-card rv">
+            <p class="cs-kicker">NegativeControlTest</p>
+            <h3>Planted bugs the tests must catch</h3>
+            <p>The tests are run against deliberately broken builds, one that skips an fsync and one that drops tombstones too early. If the suite passes on a broken engine, the suite is wrong.</p>
+          </article>
+          <article class="cs-card rv">
+            <p class="cs-kicker">The wait formula</p>
+            <h3>Why bunching matters</h3>
+<div class="cs-formula">wait = Σh² / (2·Σh)
+
+4 buses an hour, evenly spaced (15, 15, 15, 15 min)
+  → 900 / 120 = <span class="a">7.5 min</span>
+same 4 buses, in pairs (2, 28, 2, 28 min)
+  → 1,576 / 120 = <span class="a">13.1 min</span></div>
+            <p>The same number of buses can mean a much longer wait when they arrive in pairs. A timetable can't show that; recorded positions can. (My arithmetic, to illustrate the formula.)</p>
+          </article>
+          <article class="cs-card rv">
+            <p class="cs-kicker">Manifest · CURRENT</p>
+            <h3>Recovery that never reuses a file</h3>
+            <p>Open reads <code>CURRENT</code> and the manifest, checks every listed table exists, replays the logs it still needs, then starts a fresh manifest. Every numbered file on disk is marked used, so no file number is ever handed out twice; unlisted tables from an interrupted flush are reported and never read.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="measured">
+      <div class="wrap">
+        <p class="cs-label">Measured</p>
+        <h2 class="rv">Against RocksDB and Postgres, on the same feed.</h2>
+        <p class="cs-lead rv">One simulated recording, replayed into each store: 300 routes, 5,528 buses, two hours polled every 10 seconds, 2,600,474 pings, then 4,000 random reads. GitHub Actions runner, 4 vCPUs. Each store was measured once per run, so differences of a few percent mean nothing.</p>
+        <figure class="cs-card rv" style="margin-top:2rem;padding:1.25rem">
+          <img src="../assets/images/cases/rearview/benchmarks.svg" width="960" height="312" alt="Bar charts: writes per second, median time to read one bus's hour, and median time to read one route's 15 minutes, for Sediment with and without its block cache, RocksDB and Postgres" style="width:100%;height:auto;display:block" loading="lazy">
+        </figure>
+        <div class="cs-card rv" style="margin-top:1rem">
+          <table class="cs-table">
+            <thead><tr><th>Store</th><th>Pings / s</th><th>Write p50 / p99 (µs)</th><th>Bus's hour p50 / p99 (µs)</th><th>Route's 15 min p50 / p99 (µs)</th></tr></thead>
+            <tbody>
+              <tr><td>Sediment, 8 MiB block cache</td><td>160,072</td><td>8,695 / 148,075</td><td>349 / 1,332</td><td>3,741 / 13,770</td></tr>
+              <tr><td>Sediment, cache off</td><td>154,593</td><td>8,859 / 150,595</td><td>527 / 1,528</td><td>6,635 / 17,309</td></tr>
+              <tr><td>RocksDB 11.14 (defaults)</td><td>221,278</td><td>11,475 / 16,024</td><td>167 / 318</td><td>3,978 / 5,291</td></tr>
+              <tr><td>Postgres 18</td><td>44,185</td><td>74,757 / 103,962</td><td>1,208 / 2,281</td><td>3,781 / 7,082</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cs-source">GitHub Actions run 52472826808. Disk, from the earlier run 52459939705: Sediment 189.4 MB, RocksDB 84.5 MB, Postgres 546.8 MB. Every store was equally durable: writes reach its log but are not forced to disk.</p>
+
+        <div class="cs-two rv" style="margin-top:2.5rem">
+          <div class="cs-callout">
+            <h3>Where Sediment holds up</h3>
+            <ul>
+              <li><b>Route windows</b>: the block cache made them 44% faster, level with RocksDB and Postgres (3.7 ms median against 4.0 and 3.8)</li>
+              <li><b>Writes</b>: 3.6 times Postgres's throughput</li>
+              <li><b>Crash recovery</b>: given the same 26.1 MB of log, it reopens in 526 ms against RocksDB's 532 ms; as RearView runs it, with a 4 MB memtable, in 31 ms</li>
+              <li><b>0 pings lost</b> in 18 killed writers</li>
+            </ul>
+          </div>
+          <div class="cs-callout">
+            <h3>Where RocksDB wins, and why</h3>
+            <ul>
+              <li><b>Writes 1.4–1.7× faster with a far better tail</b> (p99 16 ms against 148 ms): Sediment's 4 MB memtable fills about three times a second at full speed and writes wait for the flush. RocksDB's buffer is 64 MB. Paced at 100× the feed's real speed, Sediment never stalls</li>
+              <li><b>One bus's hour about twice as fast</b> (167 against 349 µs median)</li>
+              <li><b>Less than half the disk</b>: it compresses blocks with LZ4; Sediment doesn't compress yet</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cs-card rv" style="margin-top:2.5rem">
+          <h3 style="margin-top:0">Is the wait figure right?</h3>
+          <p>Checked against the simulator's ground truth, with realistic faults switched on (missing GPS fixes, clocks off by 20 seconds, pings every 10 ± 3 s), over three seeds:</p>
+          <table class="cs-table">
+            <thead><tr><th>Measure</th><th>Messy feed, three seeds</th><th>Polled every 30 s</th></tr></thead>
+            <tbody>
+              <tr><td>Arrivals found</td><td>95.9 – 96.0%</td><td>91.2%</td></tr>
+              <tr><td>Precision</td><td>99.99 – 100%</td><td>99.99%</td></tr>
+              <tr><td>Wait across all hours</td><td>11 – 13% too long</td><td>41% too long</td></tr>
+              <tr><td>Median error per stop and hour</td><td>1.2 – 1.4%</td><td>1.3%</td></tr>
+            </tbody>
+          </table>
+          <p class="cs-source">From docs/EVALUATION.md. The simulator's fault rates were chosen for testing, not measured on a real feed, and its city is kind: buses move in straight lines and routes rarely share roads.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="decisions">
+      <div class="wrap">
+        <p class="cs-label">Decisions</p>
+        <h2 class="rv">Trade-offs I chose on purpose.</h2>
+        <div class="cs-decisions rv">
+          <div class="cs-decision"><h3>Write my own engine</h3><p><b>Why</b>The workload is exactly what an LSM tree is for, and building one is how I learned where its costs actually go: stalls, write amplification, recovery time. One <code>PingStore</code> interface lets RocksDB and Postgres run the same replay.</p><p><b>Cost</b>RocksDB still wins on write tail latency, single-bus reads and disk.</p></div>
+          <div class="cs-decision"><h3>Don't fsync every write</h3><p><b>Why</b>The feed resends every position every 10 seconds, so losing the last few seconds after a power cut costs little, and recovery always restores an in-order prefix.</p><p><b>Cost</b>A machine crash can lose writes since the last sync. The killed-process tests don't cover that.</p></div>
+          <div class="cs-decision"><h3>A small 4 MiB memtable</h3><p><b>Why</b>At most about 2.3 MB of log to replay, so the server reopens in about 31 ms.</p><p><b>Cost</b>At full replay speed writes stall on flushes, which is the 148 ms p99. A bigger buffer is the obvious next change.</p></div>
+          <div class="cs-decision"><h3>Keep the raw recordings</h3><p><b>Why</b>Every benchmark and every bug can be replayed from the same bytes, into any store, at any speed.</p><p><b>Cost</b>Disk for the raw snapshots, on top of the store itself.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="limits">
+      <div class="wrap">
+        <p class="cs-label">Honest limits</p>
+        <h2 class="rv">What it doesn't do yet.</h2>
+        <div class="cs-limits">
+          <div class="cs-limit rv"><h3>No real city yet</h3><p>Every figure here comes from simulated feeds. Delhi's feed hasn't been recorded, because I haven't yet read its licence terms.</p><span class="next">read the licence, record a real feed, check three routes by hand</span></div>
+          <div class="cs-limit rv"><h3>A kind simulator</h3><p>Buses move in straight lines and routes rarely share roads, so arrival matching is easier than it will be on real streets. Trip-matcher recall on a real feed isn't measured, and first and last stops are often missed.</p><span class="next">measure recall on a recorded real feed</span></div>
+          <div class="cs-limit rv"><h3>Benchmarks measured once</h3><p>One run per store, on shared CI hardware, with no store forced to disk. Compare stores within a run, not across runs.</p><span class="next">repeat runs and report spread</span></div>
+          <div class="cs-limit rv"><h3>No compression</h3><p>Sediment uses more than twice RocksDB's disk for the same data.</p><span class="next">block compression</span></div>
+          <div class="cs-limit rv"><h3>Killed process, not power cut</h3><p>The recovery tests kill the writer; data already handed to the operating system survives that. They don't test what a machine crash loses.</p><span class="next">a fault-injecting file system</span></div>
+          <div class="cs-limit rv"><h3>Not deployed, no users</h3><p>Who it's for is still a hypothesis until I've talked to commuters.</p><span class="next">deploy, then interviews (roadmap phase 10)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="quality">
+      <div class="wrap">
+        <p class="cs-label">Quality</p>
+        <h2 class="rv">How it's tested.</h2>
+        <div class="cs-quality">
+          <div class="cs-callout rv"><h3>525 JUnit tests</h3><ul><li>190 on Sediment: model, crash, corruption, torn-log, recovery and planted-bug tests</li><li>The rest on feeds, ingest, arrivals, waits, the API and admin sign-in, including a check that every admin endpoint refuses requests without a session</li><li>Web app logic tested with Vitest</li></ul></div>
+          <div class="cs-callout rv"><h3>GitHub Actions</h3><ul><li><code>ci.yml</code>: <code>mvn verify</code> with a Postgres service, plus a web job on Node 22</li><li><code>soak.yml</code>: a 20-minute soak under a long write stream, every night</li><li><code>bench.yml</code>: the benchmarks above, run on demand</li></ul></div>
+          <div class="cs-callout rv"><h3>Only the JDK</h3><ul><li>Sediment has no dependencies outside the JDK: 45 source files, about 4,000 lines without blanks and comments</li><li>RocksDB and Postgres are used only by the benchmark module</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section cs-journey" id="journey">
+      <div class="wrap">
+        <p class="cs-label">Build journey</p>
+        <h2 class="rv">How it got here.</h2>
+        <p class="cs-jintro rv">I planned RearView as small, testable steps and committed each one as soon as its tests passed. The roadmap's phases 0 to 9 are done; phase 10, putting it in front of real commuters, hasn't started.</p>
+        <dl class="cs-jstats rv"><div><dt>Commits</dt><dd>118</dd></div><div><dt>Timeline</dt><dd>27 – 29 Dec 2026</dd></div><div><dt>Phases done</dt><dd>0 – 9 of 10</dd></div></dl>
+        <ol class="cs-jlist">
+          <li class="cs-jentry rv"><time>27 Dec</time><div><h3>The engine</h3><p>Key ordering and encodings, then the log with every way a crash can tear its end, all-or-nothing write batches, a simulated disk that crashes at random points, SSTables with Bloom filters and an index, reads through memtables and tables, snapshots and range scans, compaction of level 0 into level 1, and a nightly soak.</p></div></li>
+          <li class="cs-jentry rv"><time>28 Dec</time><div><h3>The product on top</h3><p>Feeds for any city added by an admin, static GTFS timetables, raw recordings one file per feed and hour, pings stored with an atomic route index, replay at a chosen speed, headways per route and stop, hours finished fifteen minutes after they end, and buses with no trip placed on the timetable.</p></div></li>
+          <li class="cs-jentry rv"><time>29 Dec</time><div><h3>Showing it, and measuring it</h3><p>Admin sign-in with every endpoint checked for a session, the web app with its map, heatmap and Under the hood page, a benchmark module that replays one recorded feed into any store, crash-recovery timings, and the block cache measured before and after.</p></div></li>
+        </ol>
+        <p class="cs-jsource rv">Dates and milestones come from the project's commit history and docs/ROADMAP.md.</p>
+      </div>
+    </section>
+
+    <section class="cs-next">
+      <div class="wrap cs-next-grid">
+        <a href="mini-aws.html"><small>← Previous</small><strong>MiniCloud</strong><span>Local AWS in one Spring Boot application</span></a>
+        <a href="phantomgate.html"><small>Next →</small><strong>PhantomGate</strong><span>Stopping packages AI assistants invent</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="cs-foot"><div class="wrap">Every number on this page comes from the repository's README, docs/EVALUATION.md, docs/ARCHITECTURE.md, tests and CI configuration as of 29 December 2026. <a href="../index.html#projects">Back to all projects</a></div></footer>
+  <script src="case.js"></script>
+  <script src="../assets/js/command-palette.js" defer></script>
+</body>
+</html>

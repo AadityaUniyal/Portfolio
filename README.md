@@ -16,13 +16,17 @@ It has no framework and no build step: plain HTML, CSS and vanilla JavaScript, d
 
 ## Featured projects
 
-- **Quorum OS** — document intelligence with agent consensus, deterministic arithmetic and evidence provenance.
-- **DarkStori** — an operations platform for quick-commerce networks.
+Each has a case study in `projects/`, in this order on the home page:
+
+- **RearView** — records a city's live bus feed on Sediment, a log-structured storage engine written from scratch in Java and benchmarked against RocksDB and Postgres.
+- **PhantomGate** — catches the package names AI coding assistants invent, watches the registries for anyone claiming them, and blocks risky installs.
+- **Quorum OS** — an invoice checker with exact-decimal arithmetic, evidence on the page and a calibrated confidence gate.
 - **BarrierLens** — keyboard-only accessibility testing with proven traps, scored detectors and a GitHub Action.
 - **Smarty (Fitness_Smarty)** — a gym trainer and diet planner for Indian food, with a Hinglish meal parser, an adaptive coach and Sakhi.
+- **DarkStori** — nightly markdown pricing for near-expiry perishables.
 - **MiniCloud** — a local simulation of core AWS workflows.
 
-Recent builds, shown as compact cards without a case study: **PhantomGate** (catches package names AI coding assistants invent) and **Sulcus** (brain-tumour MRI research prototype, not for clinical use).
+"More work", shown as compact cards: **MiniCloud** (links to its case study), **Sulcus** (brain-tumour MRI research prototype, not for clinical use), **PackSentinel** (npm pre-install scanner) and **WellFed** (hackathon team project).
 
 ## Run locally
 

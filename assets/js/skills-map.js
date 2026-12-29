@@ -43,7 +43,7 @@
     const featured = ids.filter((id) => id !== 'site').map((id) => nameOf[id]);
     const onSite = ids.includes('site');
     let line;
-    if (featured.length === 5) line = 'used in all five featured projects';
+    if (featured.length === projects.filter((p) => p.dataset.project !== 'site').length) line = 'used in every project with a case study';
     else if (featured.length) line = `used in ${list(featured)}`;
     else line = 'used to build this site, by hand, with no framework';
     if (featured.length && onSite) line += ', and in this site';

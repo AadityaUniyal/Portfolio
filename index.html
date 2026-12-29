@@ -98,7 +98,7 @@
         <div class="ci-terminal" aria-label="Loading profile">
           <div class="ci-terminal-bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="ci-line"><span>~$</span><span>whoami --verbose</span></div>
-          <div class="ci-line"><span>›</span><span>loading projects</span><b>5 built · 3 live</b></div>
+          <div class="ci-line"><span>›</span><span>loading projects</span><b>7 case studies · 4 live</b></div>
           <div class="ci-line"><span>›</span><span>loading experience</span><b>2 AI internships</b></div>
           <div class="ci-line"><span>›</span><span>verifying credentials</span><b>Oracle · Google · Microsoft · AWS</b></div>
           <div class="ci-line"><span>›</span><span>leetcode.solved</span><b>600+</b></div>
@@ -258,7 +258,7 @@
             <ul class="hero-proof" aria-label="Highlights">
               <li><a href="#leetcode"><strong id="hero-lc-total">600+</strong><span>LeetCode problems solved</span></a></li>
               <li><a href="#experience"><strong>02</strong><span>AI internships completed</span></a></li>
-              <li><a href="#projects"><strong>05</strong><span>Products built · 3 live</span></a></li>
+              <li><a href="#projects"><strong>07</strong><span>Case studies · 4 live</span></a></li>
               <li><a href="#education"><strong>40+</strong><span>Certifications &amp; badges</span></a></li>
             </ul>
 
@@ -399,381 +399,284 @@
     <!-- SELECTED PROJECT CASE STUDIES -->
     <section class="section" id="projects" data-scene="projects">
       <div class="container">
-        
-        <div class="projects-header-controls">
-          <div class="section-header" style="margin-bottom: 0;">
-            <div class="section-indicator">02 · Projects</div>
-            <h2 class="section-title">Selected Engineering Projects</h2>
-            <p class="section-desc">I’m interested in AI and cloud because of what they let people do. These projects take that learning into practical workflows—from helping engineers find accessibility barriers to making document evidence reviewable and cloud systems easier to understand.</p>
-          </div>
-
-          <!-- Category Filter Bar -->
-          <div class="project-filter-bar">
-            <button class="filter-btn active" data-filter="all">All (5)</button>
-            <button class="filter-btn" data-filter="ai">AI & Multimodal</button>
-            <button class="filter-btn" data-filter="cloud">Cloud & Distributed</button>
-            <button class="filter-btn" data-filter="data">Data & ML</button>
-            <button class="filter-btn" data-filter="quality">Testing & Accessibility</button>
-          </div>
+        <div class="section-header work-header">
+          <div class="section-indicator">02 · Projects</div>
+          <h2 class="section-title">Selected engineering projects</h2>
+          <p class="section-desc">Six builds in depth: the problem, what I built, what I measured and where it still falls short. Every number below comes from the project's own tests, benchmarks or evaluation, and each one has a full case study.</p>
         </div>
 
-        <div class="projects-grid">
+        <div class="work-list">
 
-          <!-- PROJECT 01: BARRIERLENS -->
-            <article class="project-card" data-project-id="barrier-lens" data-category="quality">
-            <div class="project-badge-top">
-              <span class="project-index">01 / ACCESSIBILITY TESTING</span>
-              <span class="project-status"><span class="status-dot"></span>Accessibility</span>
-            </div>
-
-            <!-- Visual Blueprint Flow -->
-            <div class="project-visual has-shot">
-              <a class="project-shot" href="projects/barrier-lens.html" tabindex="-1"><img src="assets/images/cases/barrierlens/landing-800.webp" srcset="assets/images/cases/barrierlens/landing-800.webp 800w, assets/images/cases/barrierlens/landing-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 560px" width="800" height="500" loading="lazy" decoding="async" alt="BarrierLens landing page: the headline “Make every next step possible” beside an interactive checkout example where focus moves one field at a time"></a>
-              <div class="blueprint-grid"></div>
-              <div class="laser-scan-line" id="laser-barrierlens"></div>
-              <div class="project-diagram-preview">
-                <div class="diagram-node-flow">
-                  <div class="diagram-node">Web App</div>
-                  <span class="diagram-arrow">→</span>
-                  <div class="diagram-node active-pulse" style="border-color: #f59e0b; color: #f59e0b;">Keyboard Sweep</div>
-                  <span class="diagram-arrow">→</span>
-                  <div class="diagram-node">Proven Findings</div>
-                </div>
-                <div class="diagram-caption" style="color: #f59e0b;">Traps · Unreachable controls · Silent updates</div>
+          <!-- 01 · REARVIEW -->
+          <article class="work-row" data-project-id="rearview" style="--row-accent:#f2994a">
+            <div class="work-media">
+              <a class="work-shot" href="projects/rearview.html" aria-label="RearView case study">
+                <img src="assets/images/cases/rearview/route-800.webp" srcset="assets/images/cases/rearview/route-800.webp 800w, assets/images/cases/rearview/route-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 620px" width="800" height="500" loading="lazy" decoding="async" alt="RearView route page with a simulated route drawn across New Delhi and a list of its stops">
+                <span class="work-shot-tag">Local run · simulated city</span>
+              </a>
+              <div class="work-thumbs">
+                <a href="projects/rearview.html#how" tabindex="-1"><img src="assets/images/cases/rearview/replay-800.webp" width="800" height="500" loading="lazy" decoding="async" alt="Replay controls for route 101 with one bus on the map at 08:00"></a>
+                <a href="projects/rearview.html#hood" tabindex="-1"><img src="assets/images/cases/rearview/hood-800.webp" width="800" height="500" loading="lazy" decoding="async" alt="Under the hood page explaining the log, memtable, compaction and Bloom filters, with live level sizes"></a>
               </div>
             </div>
-
-            <div class="project-content">
-              <h3 class="project-title">BarrierLens</h3>
-              <div class="project-tagline">Finds accessibility barriers by using the page with only a keyboard</div>
-              <p class="project-description">
-                BarrierLens uses a website in real Chromium with only the keyboard. It records where focus goes and what each key press changed, then reports keyboard traps, controls the keyboard can never reach, missing names and updates a screen reader is never told about. No model calls: every run is reproducible.
-              </p>
-
-              <div class="project-proof-line">Flow: target URL → guardrails → Postgres queue → keyboard sweep + journey walk → trap proof (3 of 3 replays) → report + failing Playwright tests</div>
-              <p class="project-audience"><span>BUILT TO HELP</span> Engineers catch barriers that appear during real keyboard and assistive-technology use.</p>
-
-              <div class="project-facts"><span>Next.js 15 · Playwright</span><span>Scored on 19 labelled pages</span><span>GitHub Action</span></div>
-              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li>Finds traps with <strong>Tarjan’s strongly-connected components</strong> over the focus graph, then <strong>proves</strong> each one: replayed in a fresh browser, shortened with delta debugging, kept only at 3 of 3 reproductions.</li><li>Scored on 19 labelled pages with negative controls: precision 1.00 in every category, recall 1.00 except names (0.67); CI fails below F1 0.8.</li><li>Removed the LLM cascade when it changed <strong>no measured result</strong>; findings now export as Playwright tests (9/9 fail before the fix, 9/9 pass after).</li></ul></div>
-
-              <div class="project-tags">
-                <span class="tech-tag">Next.js</span>
-                <span class="tech-tag">React</span>
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">Playwright · CDP</span>
-                <span class="tech-tag">WCAG</span>
-                <span class="tech-tag">GitHub Actions</span>
-              </div>
-
-              <div class="project-actions">
-                <button class="project-inspect-btn" data-project="barrier-lens">
-                  <span>Inspect Full Architecture</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </button>
-                <div class="project-links">
-                  <a href="https://github.com/AadityaUniyal/BarrierLens" target="_blank" rel="noopener noreferrer" class="icon-btn" title="View Source on GitHub">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                  </a>
-                </div>
-              </div>
-              <a class="project-case-link" href="projects/barrier-lens.html">Read the engineering case study <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <!-- PROJECT 02: FITNESS_SMARTY -->
-          <article class="project-card" data-project-id="fitness-smarty" data-category="ai">
-            <div class="project-badge-top">
-              <span class="project-index">02 / FITNESS · NUTRITION</span>
-              <span class="project-status"><span class="status-dot"></span>Evaluation-first</span>
-            </div>
-
-            <div class="project-visual has-shot">
-              <a class="project-shot" href="projects/fitness-smarty.html" tabindex="-1"><img src="assets/images/cases/smarty/log-parsed-800.webp" srcset="assets/images/cases/smarty/log-parsed-800.webp 800w, assets/images/cases/smarty/log-parsed-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 560px" width="800" height="500" loading="lazy" decoding="async" alt="Smarty meal log: “2 roti” and “ek katori dal” typed in Hinglish, each matched to an Indian Nutrient Databank food with grams and calories"></a>
-              <div class="blueprint-grid"></div>
-              <div class="vision-reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-              <div class="project-diagram-preview">
-                <div class="diagram-node-flow">
-                  <div class="diagram-node">“2 roti, ek katori dal”</div>
-                  <span class="diagram-arrow">→</span>
-                  <div class="diagram-node active-pulse" style="border-color: #10b981; color: #10b981;">Parser + Index</div>
-                  <span class="diagram-arrow">→</span>
-                  <div class="diagram-node">Plan + Target</div>
-                </div>
-                <div class="diagram-caption" style="color: #10b981;">Hinglish meals · Trainer · Adaptive targets · Sakhi</div>
-              </div>
-            </div>
-
-            <div class="project-content">
-              <h3 class="project-title">Smarty <small style="font-weight:500;opacity:.6;font-size:.6em">Fitness_Smarty</small></h3>
-              <div class="project-tagline">A gym trainer and diet planner for Indian food, tuned to what you actually lift, eat and weigh</div>
-              <p class="project-description">
-                Type “2 roti, ek katori dal aur thoda chawal” and Smarty finds each dish in the Indian Nutrient Databank. It builds your workouts, plans your meals and resets your targets every Monday from your own data. Women also get Sakhi, cycle-aware care whose private data is encrypted in the browser. Every feature shipped only after a test written before it ran, and the README is upfront that nothing has been tried on real users yet.
-              </p>
-
-              <div class="project-proof-line">Flow: typed meal → parser → trigram index → review → offline outbox → weekly burn estimate → calorie target, meal plan and training program</div>
-              <p class="project-audience"><span>BUILT TO HELP</span> People who eat Indian home food train and eat for their goal, with targets that fit their own body.</p>
-
-              <div class="project-facts"><span>94% foods matched (76% alias-only)</span><span>761 tests</span><span>Live</span></div>
-              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li>A deterministic <strong>Hinglish meal parser</strong> and a <strong>character-trigram BM25 index</strong> over 1,050 foods (7.9× faster matching, same answers), scored against an alias-only baseline.</li><li>Plans that <strong>learn from what you turn down</strong>: Beta scores over kept and rejected dishes and exercises, each passing a pre-registered simulation test (dishes kept 65.5% → 74.4%).</li><li><strong>Sakhi’s cycle vault</strong>: AES-256-GCM in the browser with a passphrase key the server never sees; the server stores ciphertext only.</li></ul></div>
-
-              <div class="project-tags">
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">IndexedDB · PWA</span>
-                <span class="tech-tag">Statistics</span>
-                <span class="tech-tag">FastAPI</span>
-                <span class="tech-tag">React · TypeScript</span>
-                <span class="tech-tag">PostgreSQL</span>
-                <span class="tech-tag">WebCrypto</span>
-              </div>
-
-              <div class="project-actions">
-                <button class="project-inspect-btn" data-project="fitness-smarty">
-                  <span>Inspect Full Architecture</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </button>
-                <div class="project-links">
-                  <a href="https://github.com/AadityaUniyal/Fitness_Smarty" target="_blank" rel="noopener noreferrer" class="icon-btn" title="View Source on GitHub">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                  </a>
-                  <a href="https://smartyfit.vercel.app" target="_blank" rel="noopener noreferrer" class="project-live-link">Live demo ↗</a>
-                </div>
-              </div>
-              <a class="project-case-link" href="projects/fitness-smarty.html">Read the engineering case study <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <!-- PROJECT 03: QUORUM -->
-          <article class="project-card" data-project-id="quorum" data-category="cloud ai">
-            <div class="project-badge-top">
-              <span class="project-index">03 / INVOICE VERIFICATION</span>
-              <span class="project-status"><span class="status-dot"></span>Document Intelligence</span>
-            </div>
-
-            <div class="project-visual has-shot">
-              <a class="project-shot" href="projects/quorum.html" tabindex="-1"><img src="assets/images/cases/quorum/document-verified-800.webp" srcset="assets/images/cases/quorum/document-verified-800.webp 800w, assets/images/cases/quorum/document-verified-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 560px" width="800" height="500" loading="lazy" decoding="async" alt="Quorum document view: an invoice with highlighted fields beside a panel confirming the subtotal plus tax equals the printed total"></a>
-              <div class="blueprint-grid"></div>
-              <div class="evidence-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <div class="project-diagram-preview">
-                <div class="diagram-node-flow">
-                  <div class="diagram-node">Invoice</div>
-                  <span class="diagram-arrow">→</span>
-                  <div class="diagram-node active-pulse" style="border-color: #6366f1; color: #6366f1;">Exact Checks</div>
-                  <span class="diagram-arrow">→</span>
-                  <div class="diagram-node">Approve or Review</div>
-                </div>
-                <div class="diagram-caption" style="color: #6366f1;">Decimal arithmetic · Evidence on the page · Confidence gate</div>
-              </div>
-            </div>
-
-            <div class="project-content">
-              <h3 class="project-title">Quorum OS</h3>
-              <div class="project-tagline">An invoice checker that doesn’t take a model’s word for it</div>
-              <p class="project-description">
-                Quorum reads an invoice, re-does the arithmetic in exact decimals, finds every extracted value again on the page, and auto-approves only when every check passes. Everything else goes to a person, with the evidence boxed on the page.
-              </p>
-
-              <div class="project-proof-line">Held-out result (SROIE, n=326): 90.9% of auto-approvals fully correct; dates correct 32.5% → 92.3% after extraction fixes</div>
-              <p class="project-audience"><span>BUILT TO HELP</span> Reviewers inspect document findings, check calculations, and trace evidence to its source.</p>
-
-              <div class="project-facts"><span>Live demo</span><span>81 tests · CI</span><span>Evaluated on real receipts</span></div>
-              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li>A rule-based, layout-aware extractor followed by checking agents, each with a deterministic version; models are an optional fallback chain.</li><li>All arithmetic in <strong>Python Decimal with tolerance bands</strong>, so totals are recomputed, never generated.</li><li><strong>Calibrated per-field confidence</strong> decides what is auto-approved; every value is located on the page as reviewable evidence.</li></ul></div>
-
-              <div class="project-tags">
-                <span class="tech-tag">FastAPI</span>
-                <span class="tech-tag">Next.js</span>
-                <span class="tech-tag">Groq</span>
-                <span class="tech-tag">Gemini</span>
-                <span class="tech-tag">Neon Postgres</span>
-                <span class="tech-tag">Python Decimal</span>
-              </div>
-
-              <div class="project-actions">
-                <button class="project-inspect-btn" data-project="quorum">
-                  <span>Inspect Full Architecture</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </button>
-                <div class="project-links">
-                  <a href="https://github.com/AadityaUniyal/Quorum-" target="_blank" rel="noopener noreferrer" class="icon-btn" title="View Source on GitHub">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                  </a>
-                  <a href="https://quorum-os.vercel.app" target="_blank" rel="noopener noreferrer" class="project-live-link">Live demo ↗</a>
-                </div>
-              </div>
-              <a class="project-case-link" href="projects/quorum.html">Read the engineering case study <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <!-- PROJECT 04: DARKSTORI -->
-          <article class="project-card" data-project-id="darkstori" data-category="data">
-            <div class="project-badge-top">
-              <span class="project-index">04 / QUICK-COMMERCE OPS</span>
-              <span class="project-status"><span class="status-dot"></span>Machine Learning</span>
-            </div>
-
-            <div class="project-visual has-shot">
-              <a class="project-shot" href="projects/darkstori.html" tabindex="-1"><img src="assets/images/cases/darkstori/queue-800.webp" srcset="assets/images/cases/darkstori/queue-800.webp 800w, assets/images/cases/darkstori/queue-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 560px" width="800" height="421" loading="lazy" decoding="async" alt="DarkStori markdown queue: tonight’s near-expiry batches, stock value at risk, and a suggested price for coriander with the store’s policy"></a>
-              <div class="blueprint-grid"></div>
-              <div class="dispatch-route" aria-hidden="true"><i></i><i></i><i></i></div>
-              <div class="project-diagram-preview">
-                <div class="diagram-node-flow">
-                  <div class="diagram-node">Stock + Sales</div>
-                  <span class="diagram-arrow">→</span>
-                  <div class="diagram-node active-pulse" style="border-color: #f97316; color: #f97316;">Demand + Price</div>
-                  <span class="diagram-arrow">→</span>
-                  <div class="diagram-node">Approved Markdown</div>
-                </div>
-                <div class="diagram-caption" style="color: #f97316;">Censored demand · Dynamic pricing · Exactly-once delivery</div>
-              </div>
-            </div>
-
-            <div class="project-content">
-              <h3 class="project-title">DarkStori</h3>
-              <div class="project-tagline">Nightly markdown pricing for near-expiry perishables</div>
-              <p class="project-description">
-                Every night DarkStori tells a dark-store manager which near-expiry perishables to mark down, to what price, and why. It pushes the approved price to the storefront exactly once, then records what sold so tomorrow’s estimate is better informed.
-              </p>
-
-              <div class="project-proof-line">Evaluated on FreshRetailNet-50K: deviance −21.9% with a sell-out-aware demand model; in simulation, DP regret 1.4% vs 16.8%</div>
-              <p class="project-audience"><span>BUILT TO HELP</span> Store managers cut waste on perishables without guessing at discounts.</p>
-
-            <div class="project-metrics-chip" style="background: rgba(249, 115, 22, 0.08); border-color: rgba(249, 115, 22, 0.25); color: #fb923c;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-                <span>Every price ships with what the other policy would have done</span>
-              </div>
-
-              <div class="project-facts"><span>Live demo</span><span>166 + 20 tests</span><span>FastAPI · Postgres · React</span></div>
-              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li>A <strong>censored Poisson</strong> demand model that doesn’t mistake a sell-out for low demand.</li><li>A <strong>dynamic program</strong> over hours × units that picks discounts, with a simple freshness rule as the default and the other policy logged as a shadow.</li><li><strong>Idempotent price delivery</strong> through an outbox (960 duplicate requests → one row per key) and off-policy evaluation from logs.</li></ul></div>
-
-              <div class="project-tags">
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">FastAPI</span>
-                <span class="tech-tag">LightGBM</span>
-                <span class="tech-tag">React</span>
-                <span class="tech-tag">Neon Postgres</span>
-                <span class="tech-tag">Off-policy evaluation</span>
-                <span class="tech-tag">Optimization</span>
-              </div>
-
-              <div class="project-actions">
-                <button class="project-inspect-btn" data-project="darkstori">
-                  <span>Inspect Full Architecture</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </button>
-                <div class="project-links">
-                  <a href="https://github.com/AadityaUniyal/Darkstori" target="_blank" rel="noopener noreferrer" class="icon-btn" title="View Source on GitHub">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                  </a>
-                  <a href="https://darkstori.vercel.app" target="_blank" rel="noopener noreferrer" class="project-live-link">Live demo ↗</a>
-                </div>
-              </div>
-              <a class="project-case-link" href="projects/darkstori.html">Read the engineering case study <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <!-- PROJECT 05: MINI-AWS / MINICLOUD -->
-          <article class="project-card" data-project-id="mini-aws" data-category="cloud">
-            <div class="project-badge-top">
-              <span class="project-index">05 / CLOUD INFRASTRUCTURE</span>
-              <span class="project-status"><span class="status-dot"></span>Local Cloud Simulation</span>
-            </div>
-
-            <div class="project-visual has-shot">
-              <a class="project-shot" href="projects/mini-aws.html" tabindex="-1"><img src="assets/images/cases/minicloud/api-map-800.webp" srcset="assets/images/cases/minicloud/api-map-800.webp 800w, assets/images/cases/minicloud/api-map-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 560px" width="800" height="421" loading="lazy" decoding="async" alt="MiniCloud API map: the service groups it exposes, from EC2, S3 and Lambda to IAM, VPC, Route 53 and CloudWatch"></a>
-              <div class="blueprint-grid"></div>
-              <div class="cloud-pulse" aria-hidden="true"><i></i><i></i><i></i></div>
-              <div class="project-diagram-preview">
-                <div class="diagram-node-flow">
-                  <div class="diagram-node">Spring Boot Core</div>
-                  <span class="diagram-arrow">⇄</span>
-                  <div class="diagram-node active-pulse" style="border-color: #0ea5e9; color: #0ea5e9;">Cloud Services</div>
-                  <span class="diagram-arrow">⇄</span>
-                  <div class="diagram-node">Events + Telemetry</div>
-                </div>
-                <div class="diagram-caption" style="color: #0ea5e9;">Local cloud simulation · service boundaries · observability</div>
-              </div>
-            </div>
-
-            <div class="project-content">
-              <h3 class="project-title">Mini-AWS (MiniCloud)</h3>
-              <div class="project-tagline">A local cloud platform built as a modular monolith</div>
-              <p class="project-description">
-                MiniCloud imitates core AWS services inside one Spring Boot application: IAM-checked compute, S3-style storage whose uploads fire functions, messaging, billing and chaos, all on a laptop with no account and no bill, through a desktop UI, REST API or CLI.
-              </p>
-
-              <div class="project-proof-line">Flow: sign in → IAM policy check → launch / upload → S3 event → Lambda with retry + circuit breaker → live progress over WebSocket</div>
-              <p class="project-audience"><span>BUILT TO HELP</span> Developers explore cloud service boundaries and event flows in a local lab.</p>
-
-              <div class="project-metrics-chip" style="background: rgba(14, 165, 233, 0.08); border-color: rgba(14, 165, 233, 0.25); color: #38bdf8;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-                <span>S3 uploads trigger Lambda functions; progress streams live over WebSocket</span>
-              </div>
-
-              <div class="project-facts"><span>IAM · EC2 · S3 · Lambda · VPC · RDS</span><span>Java 17 · Spring Boot · Docker</span><span>282 JUnit tests</span></div>
-              <div class="project-built"><span class="project-built-label">WHAT I ENGINEERED</span><ul><li><strong>AWS-style IAM evaluation</strong> (explicit deny wins, then allow, else deny), enforced on every service call.</li><li>EC2 instances as <strong>Docker containers sized by instance type</strong>, and S3 events that trigger <strong>Lambda in sandboxed language containers</strong>, behind a concurrency cap, retry and circuit breaker.</li><li>Four ways in: a <strong>Java Swing desktop app, a REST API, a Java CLI</strong> and an S3-compatible endpoint signed with SigV4.</li></ul></div>
-
-              <div class="project-tags">
-                <span class="tech-tag">Java</span>
-                <span class="tech-tag">Spring Boot</span>
-                <span class="tech-tag">Java 17</span>
-                <span class="tech-tag">Docker</span>
-                <span class="tech-tag">Resilience4j</span>
-                <span class="tech-tag">picocli</span>
-              </div>
-
-              <div class="project-actions">
-                <button class="project-inspect-btn" data-project="mini-aws">
-                  <span>Inspect Full Architecture</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </button>
-                <div class="project-links">
-                  <a href="https://github.com/AadityaUniyal/Mini-AWS" target="_blank" rel="noopener noreferrer" class="icon-btn" title="View Source on GitHub">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                  </a>
-                  <a href="https://github.com/AadityaUniyal/Mini-AWS" target="_blank" rel="noopener noreferrer" class="project-live-link">Repository ↗</a>
-                </div>
-              </div>
-              <a class="project-case-link" href="projects/mini-aws.html">Read the engineering case study <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-        </div>
-
-        <!-- RECENT BUILDS: newer projects without a full case study yet -->
-        <div class="recent-builds" aria-labelledby="recent-builds-title">
-          <div class="recent-builds-head">
-            <h3 id="recent-builds-title" class="recent-builds-title">Recent builds</h3>
-            <p class="recent-builds-note">Newer work, still being measured. No case study yet; the README has the details.</p>
-          </div>
-          <div class="recent-builds-grid">
-            <article class="recent-build" data-project-id="phantomgate">
-              <div class="recent-build-meta"><span>SUPPLY-CHAIN SECURITY</span><span class="recent-build-status">Live</span></div>
-              <h4 class="recent-build-name">PhantomGate</h4>
-              <p class="recent-build-desc">Catches the package names AI coding assistants invent, before someone registers them and ships malware under that name.</p>
-              <ul class="recent-build-results">
-                <li><strong>75</strong> invented names from 3 local models; <strong>60</strong> were still free to register</li>
-                <li><strong>0 of 40</strong> popular packages blocked (4 flagged for caution)</li>
-                <li>Detection rate on real malware: not measured yet</li>
+            <div class="work-body">
+              <div class="work-meta"><span class="work-num">01</span><span>Storage engine · Java</span><span class="work-status">Simulated feeds</span></div>
+              <h3 class="work-title">RearView <span>and Sediment</span></h3>
+              <p class="work-pitch">Records a city's live bus feed so it can answer what a live tracker can't: how long you usually wait at this stop, at this hour.</p>
+              <dl class="work-brief">
+                <div><dt>Problem</dt><dd>Indian cities publish where every bus is right now, but nobody keeps where it has been. Keeping it means a steady stream of small writes, read back later as time ranges: the workload a log-structured merge tree is built for.</dd></div>
+                <div><dt>What I built</dt><dd><ul>
+                  <li><strong>Sediment</strong>, a key-value engine in about 4,000 lines of Java with nothing outside the JDK: write-ahead log, skip-list memtable, SSTables with Bloom filters, leveled compaction, snapshots and a block cache.</li>
+                  <li>Tested like a database: seeded random operations run side by side with a plain <code>TreeMap</code>, and the log is cut at every byte offset. A torn tail must be dropped cleanly; a flipped bit is reported as corruption, never returned as data.</li>
+                  <li>RearView on top: feed recording, arrival detection, wait figures, a Spring Boot API and a map app. Sediment, RocksDB and Postgres sit behind one interface, so all three are benchmarked on the same feed.</li>
+                </ul></dd></div>
+              </dl>
+              <ul class="work-stats">
+                <li><b>0</b><span>pings lost across 18 killed writers</span></li>
+                <li><b>160k</b><span>pings/s written (RocksDB 221k, Postgres 44k)</span></li>
+                <li><b>349&nbsp;µs</b><span>median to read one bus's hour (RocksDB 167&nbsp;µs)</span></li>
               </ul>
-              <p class="recent-build-stack">Go CLI · GitHub Action · Python analyzer · Supabase · Next.js</p>
-              <div class="recent-build-links">
-                <a href="https://github.com/AadityaUniyal/PhantomGate" target="_blank" rel="noopener noreferrer">Repository ↗</a>
-                <a href="https://phantomgate.vercel.app" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+              <p class="work-limit"><span>Where it falls short</span>Simulated feeds only, not deployed. Its slowest writes are far worse than RocksDB's (p99 148&nbsp;ms vs 16&nbsp;ms), and the benchmark was run once.</p>
+              <p class="work-stack">Java 17 · Spring Boot · Next.js · MapLibre · 525 JUnit tests</p>
+              <div class="work-links">
+                <a class="work-cta" href="projects/rearview.html">Read the case study <span aria-hidden="true">→</span></a>
+                <a href="https://github.com/AadityaUniyal/RearView" target="_blank" rel="noopener noreferrer">Code ↗</a>
               </div>
+            </div>
+          </article>
+
+          <!-- 02 · PHANTOMGATE -->
+          <article class="work-row" data-project-id="phantomgate" style="--row-accent:#f5c400">
+            <div class="work-media">
+              <a class="work-shot" href="projects/phantomgate.html" aria-label="PhantomGate case study">
+                <img src="assets/images/cases/phantomgate/landing-800.webp" srcset="assets/images/cases/phantomgate/landing-800.webp 800w, assets/images/cases/phantomgate/landing-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 620px" width="800" height="500" loading="lazy" decoding="async" alt="PhantomGate landing page: Does it exist? And should it? beside an example where an AI assistant recommends a package that does not exist">
+                <span class="work-shot-tag">Live · phantomgate.vercel.app</span>
+              </a>
+              <div class="work-thumbs">
+                <a href="projects/phantomgate.html#how" tabindex="-1"><img src="assets/images/cases/phantomgate/report-800.webp" width="800" height="500" loading="lazy" decoding="async" alt="Package report for esbuild: caution, risk 45 of 100, with each finding's file, line and code"></a>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta"><span class="work-num">02</span><span>Supply-chain security</span><span class="work-status is-live">Live</span></div>
+              <h3 class="work-title">PhantomGate</h3>
+              <p class="work-pitch">Catches the package names AI coding assistants invent, before someone registers one and ships malware under it.</p>
+              <dl class="work-brief">
+                <div><dt>Problem</dt><dd>Assistants sometimes recommend packages that were never published. Anyone can register that name and wait for an install (“slopsquatting”). A registry lookup says “exists” the moment the attack succeeds.</dd></div>
+                <div><dt>What I built</dt><dd><ul>
+                  <li>A harvester that runs 60 coding prompts through three local models and records every name they invent: <strong>75</strong> so far, <strong>60</strong> still free to register.</li>
+                  <li>A watcher that checks PyPI and npm every 30 minutes, and an analyzer that reads each new release as bytes, <strong>never running it</strong>, and scores what its install would do.</li>
+                  <li>Enforcement in three places: a Go CLI that checks names and lock files without revealing them, a GitHub Action on pull requests, and a public web app.</li>
+                </ul></dd></div>
+              </dl>
+              <ul class="work-stats">
+                <li><b>1 / 988</b><span>new legitimate releases blocked (0.1%)</span></li>
+                <li><b>67.0%</b><span>of 891 unseen malware samples flagged (target was 80%)</span></li>
+                <li><b>0 / 40</b><span>popular packages blocked (8 flagged for caution)</span></li>
+              </ul>
+              <p class="work-limit"><span>Where it falls short</span>It missed both detection targets set in advance: 25.4% of the unseen malware is blocked against a goal of 50%. No comparison with an existing scanner yet.</p>
+              <p class="work-stack">Go · Python · Supabase (pg_cron, Edge Functions) · Next.js 16</p>
+              <div class="work-links">
+                <a class="work-cta" href="projects/phantomgate.html">Read the case study <span aria-hidden="true">→</span></a>
+                <a href="https://phantomgate.vercel.app" target="_blank" rel="noopener noreferrer">Live app ↗</a>
+                <a href="https://github.com/AadityaUniyal/PhantomGate" target="_blank" rel="noopener noreferrer">Code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 · QUORUM -->
+          <article class="work-row" data-project-id="quorum" style="--row-accent:#7aa2f7">
+            <div class="work-media">
+              <a class="work-shot" href="projects/quorum.html" aria-label="Quorum OS case study">
+                <img src="assets/images/cases/quorum/review-tampered-800.webp" srcset="assets/images/cases/quorum/review-tampered-800.webp 800w, assets/images/cases/quorum/review-tampered-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 620px" width="800" height="500" loading="lazy" decoding="async" alt="Quorum review screen flagging a tampered invoice total">
+                <span class="work-shot-tag">A tampered total, caught</span>
+              </a>
+              <div class="work-thumbs">
+                <a href="projects/quorum.html" tabindex="-1"><img src="assets/images/cases/quorum/document-verified-800.webp" width="800" height="500" loading="lazy" decoding="async" alt="Quorum document view showing a verified invoice"></a>
+                <a href="projects/quorum.html" tabindex="-1"><img src="assets/images/cases/quorum/confidence-800.webp" width="800" height="500" loading="lazy" decoding="async" alt="Risk-coverage curve and per-field calibration plot"></a>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta"><span class="work-num">03</span><span>Document AI · verification</span><span class="work-status is-live">Live</span></div>
+              <h3 class="work-title">Quorum OS</h3>
+              <p class="work-pitch">An invoice checker that doesn't take a model's word for it.</p>
+              <dl class="work-brief">
+                <div><dt>Problem</dt><dd>Extraction gives you values, not proof: a wrong or tampered total looks exactly as confident as a right one. An invoice should be approved because its numbers check out.</dd></div>
+                <div><dt>What I built</dt><dd><ul>
+                  <li>A rule-based, layout-aware extractor followed by checking agents; models are only an optional fallback.</li>
+                  <li>All arithmetic redone in <strong>exact decimals</strong> with tolerance bands, so totals are recomputed, never generated, and every value is found again on the page as evidence.</li>
+                  <li>Calibrated per-field confidence decides what is auto-approved. Everything else goes to a reviewer with the evidence boxed.</li>
+                </ul></dd></div>
+              </dl>
+              <ul class="work-stats">
+                <li><b>90.9%</b><span>of auto-approvals fully correct (SROIE held-out, n = 326)</span></li>
+                <li><b>32.5→92.3%</b><span>dates read correctly, after extraction fixes</span></li>
+                <li><b>81</b><span>pytest tests, plus browser end-to-end checks</span></li>
+              </ul>
+              <p class="work-limit"><span>Where it falls short</span>The rule-based extractor only knows the layouts it was written for, and the free deployment runs without a message broker or Redis, on in-process fallbacks.</p>
+              <p class="work-stack">FastAPI · Next.js 16 · Postgres · Python Decimal</p>
+              <div class="work-links">
+                <a class="work-cta" href="projects/quorum.html">Read the case study <span aria-hidden="true">→</span></a>
+                <a href="https://quorum-os.vercel.app" target="_blank" rel="noopener noreferrer">Live app ↗</a>
+                <a href="https://github.com/AadityaUniyal/Quorum-" target="_blank" rel="noopener noreferrer">Code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 · BARRIERLENS -->
+          <article class="work-row" data-project-id="barrier-lens" style="--row-accent:#f59e0b">
+            <div class="work-media">
+              <a class="work-shot" href="projects/barrier-lens.html" aria-label="BarrierLens case study">
+                <img src="assets/images/cases/barrierlens/landing-800.webp" srcset="assets/images/cases/barrierlens/landing-800.webp 800w, assets/images/cases/barrierlens/landing-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 620px" width="800" height="500" loading="lazy" decoding="async" alt="BarrierLens landing page: the headline “Make every next step possible” beside an interactive checkout example where focus moves one field at a time">
+                <span class="work-shot-tag">Local run</span>
+              </a>
+            </div>
+            <div class="work-body">
+              <div class="work-meta"><span class="work-num">04</span><span>Accessibility testing</span><span class="work-status">Runs locally · CI</span></div>
+              <h3 class="work-title">BarrierLens</h3>
+              <p class="work-pitch">Finds accessibility barriers by using the page with only a keyboard, the way many disabled people do.</p>
+              <dl class="work-brief">
+                <div><dt>Problem</dt><dd>Static checkers read the markup. The barriers that stop keyboard and screen-reader users, such as traps, unreachable controls and silent updates, only show up when someone actually operates the page.</dd></div>
+                <div><dt>What I built</dt><dd><ul>
+                  <li>A sweep that drives real Chromium with keys and records what each press changed. Traps are found as <strong>strongly connected components</strong> of the focus graph.</li>
+                  <li>Each trap is <strong>proven</strong>: replayed in a fresh browser, shortened with delta debugging, kept only at 3 of 3 reproductions.</li>
+                  <li>Findings export as failing Playwright tests and run as a GitHub Action. No model calls, so every run is reproducible.</li>
+                </ul></dd></div>
+              </dl>
+              <ul class="work-stats">
+                <li><b>1.00</b><span>precision in every category, on 19 labelled pages</span></li>
+                <li><b>0.67</b><span>recall on missing names (1.00 elsewhere)</span></li>
+                <li><b>9 / 9</b><span>exported tests fail before the fix, pass after</span></li>
+              </ul>
+              <p class="work-limit"><span>Where it falls short</span>The benchmark is 19 short pages, all written by me, so perfect scores show the fixes work on these patterns, not that they generalise. Not hosted yet.</p>
+              <p class="work-stack">Next.js 15 · Playwright · CDP · Postgres · GitHub Actions</p>
+              <div class="work-links">
+                <a class="work-cta" href="projects/barrier-lens.html">Read the case study <span aria-hidden="true">→</span></a>
+                <a href="https://github.com/AadityaUniyal/BarrierLens" target="_blank" rel="noopener noreferrer">Code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05 · SMARTY -->
+          <article class="work-row" data-project-id="fitness-smarty" style="--row-accent:#4ade80">
+            <div class="work-media">
+              <a class="work-shot" href="projects/fitness-smarty.html" aria-label="Smarty case study">
+                <img src="assets/images/cases/smarty/log-parsed-800.webp" srcset="assets/images/cases/smarty/log-parsed-800.webp 800w, assets/images/cases/smarty/log-parsed-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 620px" width="800" height="500" loading="lazy" decoding="async" alt="A typed meal parsed into reviewable food rows">
+                <span class="work-shot-tag">“2 roti, ek katori dal”, parsed</span>
+              </a>
+              <div class="work-thumbs">
+                <a href="projects/fitness-smarty.html" tabindex="-1"><img src="assets/images/cases/smarty/coach-week-800.webp" width="800" height="500" loading="lazy" decoding="async" alt="Coach screen explaining this week's calorie target"></a>
+                <a href="projects/fitness-smarty.html" tabindex="-1"><img src="assets/images/cases/smarty/search-bench-800.webp" width="800" height="500" loading="lazy" decoding="async" alt="Bar chart of search latency before and after the trigram index"></a>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta"><span class="work-num">05</span><span>Full-stack · fitness and nutrition</span><span class="work-status is-live">Live</span></div>
+              <h3 class="work-title">Smarty</h3>
+              <p class="work-pitch">A gym trainer and diet planner for Indian food, tuned to what you actually lift, eat and weigh.</p>
+              <dl class="work-brief">
+                <div><dt>Problem</dt><dd>People describe Indian home food the way they say it (“2 roti, ek katori dal aur thoda chawal”), not as database entries. Targets copied from a formula also ignore what your own body is doing week to week.</dd></div>
+                <div><dt>What I built</dt><dd><ul>
+                  <li>A deterministic Hinglish meal parser and a character-trigram BM25 index over 1,050 foods from the Indian Nutrient Databank: <strong>7.9× faster</strong> matching, same answers.</li>
+                  <li>Weekly targets reset every Monday from your own weigh-ins and logs, and plans that learn from the dishes and exercises you turn down.</li>
+                  <li>Sakhi, cycle-aware care whose private data is encrypted in the browser (AES-256-GCM); the server stores ciphertext only.</li>
+                </ul></dd></div>
+              </dl>
+              <ul class="work-stats">
+                <li><b>94%</b><span>of foods matched (76% for an alias-only baseline)</span></li>
+                <li><b>65.5→74.4%</b><span>of suggested dishes kept, in a pre-registered simulation</span></li>
+                <li><b>7.9×</b><span>faster food search with the trigram index</span></li>
+              </ul>
+              <p class="work-limit"><span>Where it falls short</span>No real users yet: every result comes from simulated people or my own meals. The parser's test set is one person's writing, and too small to separate close matchers.</p>
+              <p class="work-stack">React 18 · TypeScript · FastAPI · Postgres · WebCrypto</p>
+              <div class="work-links">
+                <a class="work-cta" href="projects/fitness-smarty.html">Read the case study <span aria-hidden="true">→</span></a>
+                <a href="https://smartyfit.vercel.app" target="_blank" rel="noopener noreferrer">Live app ↗</a>
+                <a href="https://github.com/AadityaUniyal/Fitness_Smarty" target="_blank" rel="noopener noreferrer">Code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06 · DARKSTORI -->
+          <article class="work-row" data-project-id="darkstori" style="--row-accent:#e879a6">
+            <div class="work-media">
+              <a class="work-shot" href="projects/darkstori.html" aria-label="DarkStori case study">
+                <img src="assets/images/cases/darkstori/queue-800.webp" srcset="assets/images/cases/darkstori/queue-800.webp 800w, assets/images/cases/darkstori/queue-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 620px" width="800" height="500" loading="lazy" decoding="async" alt="DarkStori markdown queue with suggested prices">
+                <span class="work-shot-tag">Sandbox · simulated stores</span>
+              </a>
+              <div class="work-thumbs">
+                <a href="projects/darkstori.html" tabindex="-1"><img src="assets/images/cases/darkstori/why-800.webp" width="800" height="500" loading="lazy" decoding="async" alt="DarkStori pricing receipt explaining a suggested price"></a>
+                <a href="projects/darkstori.html" tabindex="-1"><img src="assets/images/cases/darkstori/policy-regret-800.webp" width="800" height="500" loading="lazy" decoding="async" alt="Dot plot of regret for five markdown policies across 20 simulated demand scenarios"></a>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta"><span class="work-num">06</span><span>Pricing · decision systems</span><span class="work-status is-live">Live sandbox</span></div>
+              <h3 class="work-title">DarkStori</h3>
+              <p class="work-pitch">Tells a dark-store manager, every night, which near-expiry perishables to mark down, to what price, and why.</p>
+              <dl class="work-brief">
+                <div><dt>Problem</dt><dd>Perishables that don't sell are thrown away, and discounts are guessed. Sales history also hides demand: a shelf that sold out at noon looks like low demand, not a lost sale.</dd></div>
+                <div><dt>What I built</dt><dd><ul>
+                  <li>A <strong>censored</strong> Poisson demand model that doesn't mistake a sell-out for low demand.</li>
+                  <li>A dynamic program over hours × units that picks discounts, with a simple freshness rule as the default and the other policy logged alongside for comparison.</li>
+                  <li>Exactly-once price delivery through an outbox and a signed, de-duplicated webhook, and off-policy evaluation from the logged decisions.</li>
+                </ul></dd></div>
+              </dl>
+              <ul class="work-stats">
+                <li><b>−21.9%</b><span>deviance with sell-out-aware demand, on FreshRetailNet-50K</span></li>
+                <li><b>1.4%</b><span>median regret for the DP in simulation (16.8% for the default rule)</span></li>
+                <li><b>960 → 1</b><span>duplicate price requests become one row per key</span></li>
+              </ul>
+              <p class="work-limit"><span>Where it falls short</span>The stores are simulated, so there are no field results. One elasticity (1.5) is used for every product, and its fit is associational, not causal.</p>
+              <p class="work-stack">Python · FastAPI · LightGBM · Postgres · React</p>
+              <div class="work-links">
+                <a class="work-cta" href="projects/darkstori.html">Read the case study <span aria-hidden="true">→</span></a>
+                <a href="https://darkstori.vercel.app" target="_blank" rel="noopener noreferrer">Live sandbox ↗</a>
+                <a href="https://github.com/AadityaUniyal/Darkstori" target="_blank" rel="noopener noreferrer">Code ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- MORE WORK -->
+        <div class="more-work" aria-labelledby="more-work-title">
+          <div class="more-work-head">
+            <h3 id="more-work-title" class="more-work-title">More work</h3>
+            <p class="more-work-note">Smaller or earlier builds. Each says plainly what was and wasn't measured.</p>
+          </div>
+          <div class="more-work-grid">
+            <article class="more-card" data-project-id="mini-aws">
+              <a class="more-shot" href="projects/mini-aws.html" tabindex="-1"><img src="assets/images/cases/minicloud/api-map-800.webp" width="800" height="500" loading="lazy" decoding="async" alt="MiniCloud Swagger UI listing 27 service groups"></a>
+              <div class="more-meta"><span>Cloud systems · Java</span><span>Case study</span></div>
+              <h4 class="more-name">MiniCloud</h4>
+              <p class="more-desc">AWS-style IAM, EC2, S3, Lambda and more inside one Spring Boot app. Instances run as Docker containers, and an S3 upload fires a sandboxed function.</p>
+              <p class="more-fact"><strong>282</strong> JUnit tests in CI, some against a real Docker daemon</p>
+              <p class="more-stack">Java 17 · Spring Boot · Docker · Resilience4j</p>
+              <div class="more-links"><a href="projects/mini-aws.html">Case study →</a><a href="https://github.com/AadityaUniyal/Mini-AWS" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
             </article>
-            <article class="recent-build" data-project-id="sulcus">
-              <div class="recent-build-meta"><span>MEDICAL IMAGING · RESEARCH</span><span class="recent-build-status">Live demo</span></div>
-              <h4 class="recent-build-name">Sulcus</h4>
-              <p class="recent-build-desc">Brain-tumour MRI classifier that says when it should not answer. A research prototype, not a medical device.</p>
-              <ul class="recent-build-results">
-                <li><strong>91.1%</strong> on 474 held-out slices from 35 patients (95% CI 84.0–96.7%)</li>
-                <li><strong>63.1%</strong> on an outside set of 222 images, where it declines most unfamiliar scans</li>
-                <li>Int8 model runs in the browser, so scans need not leave the device</li>
-              </ul>
-              <p class="recent-build-stack">PyTorch → ONNX · onnxruntime-web · FastAPI · React</p>
-              <div class="recent-build-links">
-                <a href="https://github.com/AadityaUniyal/Brain_Tumourr" target="_blank" rel="noopener noreferrer">Repository ↗</a>
-                <a href="https://neurovision-elite-backend.onrender.com" target="_blank" rel="noopener noreferrer" title="Free instance: may take a minute to wake">Live demo ↗</a>
-              </div>
+            <article class="more-card" data-project-id="sulcus">
+              <a class="more-shot" href="https://neurovision-elite-backend.onrender.com" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/images/cases/sulcus/landing-800.webp" width="800" height="500" loading="lazy" decoding="async" alt="Sulcus web app, the brain-tumour MRI research prototype"></a>
+              <div class="more-meta"><span>Medical imaging · research</span><span>Live demo</span></div>
+              <h4 class="more-name">Sulcus</h4>
+              <p class="more-desc">A brain-tumour MRI classifier that says when it shouldn't answer. A research prototype, not a medical device.</p>
+              <p class="more-fact"><strong>91.1%</strong> on 474 held-out slices from 35 patients; <strong>63.1%</strong> on an outside set of 222 images</p>
+              <p class="more-stack">PyTorch → ONNX (int8) · onnxruntime-web · FastAPI · React</p>
+              <div class="more-links"><a href="https://neurovision-elite-backend.onrender.com" target="_blank" rel="noopener noreferrer" title="Free instance: may take a minute to wake">Live demo ↗</a><a href="https://github.com/AadityaUniyal/Brain_Tumourr" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
+            </article>
+            <article class="more-card" data-project-id="packsentinel">
+              <a class="more-shot" href="https://github.com/AadityaUniyal/Cyber" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/images/cases/packsentinel/report-800.webp" width="800" height="506" loading="lazy" decoding="async" alt="PackSentinel package report with a score, a verdict and the evidence behind it"></a>
+              <div class="more-meta"><span>Supply-chain security</span><span>Local · CLI</span></div>
+              <h4 class="more-name">PackSentinel</h4>
+              <p class="more-desc">Scores an npm package before you install it and answers allow, warn or block, with the evidence. Runs as a CLI, a GitHub Action, an API and a dashboard.</p>
+              <p class="more-fact"><strong>0%</strong> blocked and <strong>0.4%</strong> warned on 500 popular releases. Recall on real malware not measured yet.</p>
+              <p class="more-stack">Python · FastAPI · Next.js · GitHub Actions</p>
+              <div class="more-links"><a href="https://github.com/AadityaUniyal/Cyber" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
+            </article>
+            <article class="more-card" data-project-id="wellfed">
+              <a class="more-shot" href="https://squad-pool-two.vercel.app" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/images/cases/wellfed/landing-800.webp" width="800" height="500" loading="lazy" decoding="async" alt="WellFed landing page"></a>
+              <div class="more-meta"><span>Hackathon · team</span><span>Live · test mode</span></div>
+              <h4 class="more-name">WellFed</h4>
+              <p class="more-desc">Parents fund a food allowance that a hostel student spends on Swiggy. Built for the Food for Thought 2.0 hackathon by a team at Graphic Era; all 86 commits are mine.</p>
+              <p class="more-fact">Every spend is HMAC-signed; payments are test-mode only. No tests or measured results yet. Not affiliated with Swiggy.</p>
+              <p class="more-stack">Next.js 16 · Supabase</p>
+              <div class="more-links"><a href="https://squad-pool-two.vercel.app" target="_blank" rel="noopener noreferrer">Live app ↗</a><a href="https://github.com/AadityaUniyal/Swiggy" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
             </article>
           </div>
         </div>
@@ -786,7 +689,7 @@
         <div class="section-header">
           <div class="section-indicator">03 · Skills</div>
           <h2 class="section-title">Tools I’ve used to build the work.</h2>
-          <p class="section-desc">Every tool here is linked to the projects that use it. The number is how many of the five featured projects use it.</p>
+          <p class="section-desc">Every tool here is linked to the projects that use it. The number is how many of the seven case-study projects use it.</p>
         </div>
 
         <div class="skills-category-grid" id="skills-grid">
@@ -796,13 +699,14 @@
               <h3 class="cat-title">Languages</h3>
             </div>
             <div class="skill-badges-container">
-              <button type="button" class="skill-pill" data-used-in="mini-aws">Java<b class="skill-count" aria-hidden="true">1</b></button>
-              <button type="button" class="skill-pill" data-used-in="fitness-smarty quorum darkstori">Python<b class="skill-count" aria-hidden="true">3</b></button>
+              <button type="button" class="skill-pill" data-used-in="rearview mini-aws">Java<b class="skill-count" aria-hidden="true">2</b></button>
+              <button type="button" class="skill-pill" data-used-in="phantomgate">Go<b class="skill-count" aria-hidden="true">1</b></button>
+              <button type="button" class="skill-pill" data-used-in="phantomgate quorum fitness-smarty darkstori">Python<b class="skill-count" aria-hidden="true">4</b></button>
               <span class="skill-pill skill-pill-plain">C++</span>
               <span class="skill-pill skill-pill-plain">C</span>
               <button type="button" class="skill-pill" data-used-in="site">JavaScript</button>
-              <button type="button" class="skill-pill" data-used-in="barrier-lens fitness-smarty">TypeScript<b class="skill-count" aria-hidden="true">2</b></button>
-              <button type="button" class="skill-pill" data-used-in="barrier-lens fitness-smarty quorum darkstori">SQL<b class="skill-count" aria-hidden="true">4</b></button>
+              <button type="button" class="skill-pill" data-used-in="rearview phantomgate barrier-lens fitness-smarty">TypeScript<b class="skill-count" aria-hidden="true">4</b></button>
+              <button type="button" class="skill-pill" data-used-in="rearview phantomgate quorum barrier-lens fitness-smarty darkstori">SQL<b class="skill-count" aria-hidden="true">6</b></button>
               <button type="button" class="skill-pill" data-used-in="site">HTML / CSS</button>
             </div>
           </div>
@@ -826,11 +730,11 @@
               <h3 class="cat-title">Backend &amp; Cloud</h3>
             </div>
             <div class="skill-badges-container">
-              <button type="button" class="skill-pill" data-used-in="mini-aws">Spring Boot<b class="skill-count" aria-hidden="true">1</b></button>
-              <button type="button" class="skill-pill" data-used-in="fitness-smarty quorum darkstori">FastAPI<b class="skill-count" aria-hidden="true">3</b></button>
-              <button type="button" class="skill-pill" data-used-in="mini-aws barrier-lens">Docker<b class="skill-count" aria-hidden="true">2</b></button>
+              <button type="button" class="skill-pill" data-used-in="rearview mini-aws">Spring Boot<b class="skill-count" aria-hidden="true">2</b></button>
+              <button type="button" class="skill-pill" data-used-in="quorum fitness-smarty darkstori">FastAPI<b class="skill-count" aria-hidden="true">3</b></button>
+              <button type="button" class="skill-pill" data-used-in="barrier-lens mini-aws">Docker<b class="skill-count" aria-hidden="true">2</b></button>
               <button type="button" class="skill-pill" data-used-in="mini-aws">Modular Monoliths<b class="skill-count" aria-hidden="true">1</b></button>
-              <button type="button" class="skill-pill" data-used-in="fitness-smarty quorum darkstori mini-aws">RESTful APIs<b class="skill-count" aria-hidden="true">4</b></button>
+              <button type="button" class="skill-pill" data-used-in="rearview phantomgate quorum fitness-smarty darkstori mini-aws">RESTful APIs<b class="skill-count" aria-hidden="true">6</b></button>
             </div>
           </div>
           <div class="skill-category-card">
@@ -839,10 +743,10 @@
               <h3 class="cat-title">Databases &amp; Storage</h3>
             </div>
             <div class="skill-badges-container">
-              <button type="button" class="skill-pill" data-used-in="barrier-lens fitness-smarty quorum darkstori">PostgreSQL<b class="skill-count" aria-hidden="true">4</b></button>
+              <button type="button" class="skill-pill" data-used-in="rearview phantomgate quorum barrier-lens fitness-smarty darkstori">PostgreSQL<b class="skill-count" aria-hidden="true">6</b></button>
               <button type="button" class="skill-pill" data-used-in="quorum darkstori">Redis<b class="skill-count" aria-hidden="true">2</b></button>
-              <button type="button" class="skill-pill" data-used-in="fitness-smarty quorum darkstori">SQLite<b class="skill-count" aria-hidden="true">3</b></button>
-              <button type="button" class="skill-pill" data-used-in="fitness-smarty quorum darkstori">Neon<b class="skill-count" aria-hidden="true">3</b></button>
+              <button type="button" class="skill-pill" data-used-in="quorum fitness-smarty darkstori">SQLite<b class="skill-count" aria-hidden="true">3</b></button>
+              <button type="button" class="skill-pill" data-used-in="quorum fitness-smarty darkstori">Neon<b class="skill-count" aria-hidden="true">3</b></button>
               <button type="button" class="skill-pill" data-used-in="fitness-smarty">SQLAlchemy<b class="skill-count" aria-hidden="true">1</b></button>
             </div>
           </div>
@@ -852,8 +756,8 @@
               <h3 class="cat-title">Frontend &amp; UI</h3>
             </div>
             <div class="skill-badges-container">
-              <button type="button" class="skill-pill" data-used-in="barrier-lens quorum">Next.js<b class="skill-count" aria-hidden="true">2</b></button>
-              <button type="button" class="skill-pill" data-used-in="barrier-lens fitness-smarty darkstori">React<b class="skill-count" aria-hidden="true">3</b></button>
+              <button type="button" class="skill-pill" data-used-in="rearview phantomgate quorum barrier-lens">Next.js<b class="skill-count" aria-hidden="true">4</b></button>
+              <button type="button" class="skill-pill" data-used-in="rearview phantomgate barrier-lens fitness-smarty darkstori">React<b class="skill-count" aria-hidden="true">5</b></button>
               <span class="skill-pill skill-pill-plain">Tailwind CSS</span>
               <button type="button" class="skill-pill" data-used-in="mini-aws">Java Swing<b class="skill-count" aria-hidden="true">1</b></button>
               <button type="button" class="skill-pill" data-used-in="mini-aws">CLI tools (picocli)<b class="skill-count" aria-hidden="true">1</b></button>
@@ -865,11 +769,11 @@
               <h3 class="cat-title">DevOps &amp; Tooling</h3>
             </div>
             <div class="skill-badges-container">
-              <button type="button" class="skill-pill" data-used-in="barrier-lens fitness-smarty quorum darkstori mini-aws site">Git &amp; GitHub<b class="skill-count" aria-hidden="true">5</b></button>
-              <button type="button" class="skill-pill" data-used-in="barrier-lens fitness-smarty quorum darkstori mini-aws">GitHub Actions CI/CD<b class="skill-count" aria-hidden="true">5</b></button>
-              <button type="button" class="skill-pill" data-used-in="mini-aws">Maven<b class="skill-count" aria-hidden="true">1</b></button>
-              <button type="button" class="skill-pill" data-used-in="barrier-lens fitness-smarty quorum darkstori mini-aws">Automated Tests<b class="skill-count" aria-hidden="true">5</b></button>
-              <button type="button" class="skill-pill" data-used-in="mini-aws barrier-lens">Docker Compose<b class="skill-count" aria-hidden="true">2</b></button>
+              <button type="button" class="skill-pill" data-used-in="rearview phantomgate quorum barrier-lens fitness-smarty darkstori mini-aws site">Git &amp; GitHub<b class="skill-count" aria-hidden="true">7</b></button>
+              <button type="button" class="skill-pill" data-used-in="rearview phantomgate quorum barrier-lens fitness-smarty darkstori mini-aws">GitHub Actions CI/CD<b class="skill-count" aria-hidden="true">7</b></button>
+              <button type="button" class="skill-pill" data-used-in="rearview mini-aws">Maven<b class="skill-count" aria-hidden="true">2</b></button>
+              <button type="button" class="skill-pill" data-used-in="rearview phantomgate quorum barrier-lens fitness-smarty darkstori mini-aws">Automated Tests<b class="skill-count" aria-hidden="true">7</b></button>
+              <button type="button" class="skill-pill" data-used-in="barrier-lens mini-aws">Docker Compose<b class="skill-count" aria-hidden="true">2</b></button>
             </div>
           </div>
         </div>
@@ -877,9 +781,11 @@
         <div class="skills-proof" id="skills-proof">
           <p class="skills-proof-readout" aria-live="polite"><span class="skills-proof-prompt" aria-hidden="true">&gt;</span> <span id="skills-proof-text">Pick a tool to see which projects use it, or a project to see its stack.</span></p>
           <ul class="skills-proof-projects" aria-label="Featured projects">
+            <li><a class="proof-project" href="projects/rearview.html" data-project="rearview">RearView</a></li>
+            <li><a class="proof-project" href="projects/phantomgate.html" data-project="phantomgate">PhantomGate</a></li>
+            <li><a class="proof-project" href="projects/quorum.html" data-project="quorum">Quorum OS</a></li>
             <li><a class="proof-project" href="projects/barrier-lens.html" data-project="barrier-lens">BarrierLens</a></li>
             <li><a class="proof-project" href="projects/fitness-smarty.html" data-project="fitness-smarty">Smarty</a></li>
-            <li><a class="proof-project" href="projects/quorum.html" data-project="quorum">Quorum OS</a></li>
             <li><a class="proof-project" href="projects/darkstori.html" data-project="darkstori">DarkStori</a></li>
             <li><a class="proof-project" href="projects/mini-aws.html" data-project="mini-aws">MiniCloud</a></li>
             <li><span class="proof-project proof-project-site" data-project="site" tabindex="0" title="Hand-written HTML, CSS and JavaScript, no framework">This site</span></li>

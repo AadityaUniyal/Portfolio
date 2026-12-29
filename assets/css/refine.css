@@ -79,16 +79,6 @@ html body .hero-title .text-gradient {
   .world-rail { display: none; }
 }
 
-/* ---------- Project cards: fewer things competing ---------- */
-.project-card { border-color: var(--line); background: var(--surface); }
-.project-card:hover { border-color: rgba(158, 212, 195, 0.28); }
-/* The flow line and the tag row repeat the diagram and the facts row; the case study keeps both. */
-.project-card .project-proof-line,
-.project-card .project-tags,
-.project-card .project-audience { display: none; }
-.project-card .project-tagline { color: var(--ink-2); }
-.project-card .project-built { background: transparent; border-color: var(--line); }
-
 /* ---------- Small fixes ---------- */
 /* LeetCode mini stats overflowed their boxes in a narrow badge card. */
 .lc-mini { grid-template-columns: repeat(auto-fit, minmax(5.75rem, 1fr)); }
@@ -101,32 +91,233 @@ html body .hero-title .text-gradient {
   .ambient-orb, .laser-scan-line { display: none; }
 }
 
-/* ---------- Project screenshots ---------- */
-/* A real screen of each product replaces the drawn box-and-arrow preview on the home cards. */
-.project-card .project-visual.has-shot {
-  min-height: 0;
-  padding: 0;
-  aspect-ratio: 16 / 10;
+/* ---------- Projects: one row per project, read top to bottom ---------- */
+/* Each row answers, in order: what is it, what problem, what I built, what I measured,
+   where it falls short. The screenshot stays in view on wide screens while the text is read. */
+.work-header { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.work-header .section-desc { max-width: 64ch; }
+
+.work-list { display: grid; gap: clamp(4.5rem, 9vw, 8rem); }
+
+.work-row {
+  --row-accent: var(--accent);
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: start;
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+.work-row:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+.work-row:nth-child(even) .work-media { order: 2; }
+
+.work-media { position: sticky; top: 6.5rem; display: grid; gap: 0.75rem; }
+.work-shot,
+.work-thumbs a,
+.more-shot {
+  position: relative;
+  display: block;
   overflow: hidden;
+  aspect-ratio: 16 / 10;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 14px;
   background: #0c0e0c;
 }
-/* Hide the diagram and every per-card decoration (reticle, orbit, route, pulse) drawn over it. */
-.project-visual.has-shot > :not(.project-shot) { display: none; }
-.project-shot { display: block; width: 100%; height: 100%; }
-.project-shot img {
+.work-shot img,
+.work-thumbs img,
+.more-shot img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top left;
-  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease;
 }
-/* The old hover tilted and brightened the diagram; a slow, small zoom suits a screenshot better. */
-.project-card:hover .project-visual.has-shot { transform: none; filter: none; }
-.project-card:hover .project-shot img { transform: scale(1.025); }
+.work-shot:hover img,
+.more-shot:hover img { transform: scale(1.02); }
+.work-shot-tag {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.32rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(8, 9, 8, 0.78);
+  backdrop-filter: blur(6px);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+}
+.work-thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.work-thumbs a { border-radius: 10px; }
+.work-thumbs img { opacity: 0.72; }
+.work-thumbs a:hover img { opacity: 1; }
+
+.work-body { min-width: 0; }
+.work-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.work-num { color: var(--row-accent); }
+.work-status {
+  margin-left: auto;
+  padding: 0.22rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  letter-spacing: 0.06em;
+}
+.work-status.is-live::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: #5ed39a;
+  vertical-align: 1px;
+}
+.work-title {
+  margin: 1rem 0 0.6rem;
+  color: var(--ink);
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.work-title span { color: var(--ink-3); font-weight: 500; }
+.work-pitch { margin: 0 0 1.75rem; max-width: 46ch; color: var(--ink); font-size: 1.1rem; line-height: 1.5; }
+
+.work-brief { display: grid; gap: 1.25rem; margin: 0 0 1.75rem; }
+.work-brief dt {
+  margin-bottom: 0.4rem;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.work-brief dt::before { content: ""; display: inline-block; width: 0.9rem; height: 1px; margin-right: 0.55rem; background: var(--row-accent); vertical-align: middle; }
+.work-brief dd { margin: 0; color: var(--ink-2); font-size: 0.96rem; line-height: 1.65; }
+.work-brief ul { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.work-brief li { position: relative; padding-left: 1.1rem; }
+.work-brief li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 5px; height: 1px; background: var(--ink-3); }
+.work-brief strong { color: var(--ink); font-weight: 600; }
+.work-brief code { font-family: var(--font-mono); font-size: 0.86em; color: var(--ink); }
+
+.work-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+  margin: 0 0 1.5rem;
+  padding: 1.25rem 0;
+  border-block: 1px solid var(--line);
+  list-style: none;
+}
+.work-stats li { display: grid; gap: 0.35rem; align-content: start; }
+.work-stats b {
+  color: var(--ink);
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.work-stats span { color: var(--ink-3); font-size: 0.8rem; line-height: 1.45; }
+
+.work-limit {
+  margin: 0 0 1.1rem;
+  padding: 0.85rem 1rem;
+  border-left: 2px solid var(--ink-3);
+  border-radius: 0 8px 8px 0;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.work-limit span {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.work-stack { margin: 0 0 1.5rem; color: var(--ink-3); font-family: var(--font-mono); font-size: 0.74rem; line-height: 1.6; }
+
+.work-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.4rem; }
+.work-links a { color: var(--ink-2); font-size: 0.92rem; text-decoration: none; }
+.work-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.work-links .work-cta {
+  padding: 0.7rem 1.15rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #10110f;
+  font-weight: 600;
+}
+.work-links .work-cta:hover { background: var(--accent-strong); color: #10110f; text-decoration: none; }
+.work-cta span { display: inline-block; transition: transform 0.2s ease; }
+.work-cta:hover span { transform: translateX(3px); }
+
+/* ---------- More work ---------- */
+.more-work { margin-top: clamp(5rem, 10vw, 8rem); padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--line); }
+.more-work-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1.75rem; }
+.more-work-title { margin: 0; color: var(--ink); font-size: clamp(1.4rem, 2.4vw, 1.75rem); letter-spacing: -0.02em; }
+.more-work-note { margin: 0; color: var(--ink-3); font-size: 0.9rem; }
+.more-work-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+@media (max-width: 1180px) { .more-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .more-work-grid { grid-template-columns: 1fr; } }
+.more-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.more-card .more-shot { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+.more-card > :not(.more-shot) { margin-inline: 1.1rem; }
+.more-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.more-name { margin-top: 0.6rem; margin-bottom: 0.45rem; color: var(--ink); font-size: 1.2rem; letter-spacing: -0.015em; }
+.more-desc { margin-top: 0; margin-bottom: 0.85rem; color: var(--ink-2); font-size: 0.88rem; line-height: 1.6; }
+.more-fact { margin-top: 0; margin-bottom: 0.85rem; padding-top: 0.75rem; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.84rem; line-height: 1.55; }
+.more-fact strong { color: var(--ink); }
+.more-stack { margin-top: auto; margin-bottom: 0.75rem; color: var(--ink-3); font-family: var(--font-mono); font-size: 0.7rem; }
+.more-links { display: flex; gap: 1.2rem; margin-bottom: 1.1rem; }
+.more-links a { color: var(--ink-2); font-size: 0.86rem; text-decoration: none; }
+.more-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 960px) {
+  .work-row, .work-row:nth-child(even) { grid-template-columns: 1fr; }
+  .work-row:nth-child(even) .work-media { order: 0; }
+  .work-media { position: static; }
+}
+@media (max-width: 620px) {
+  /* On a phone the extra screens add scrolling, not information; the case study has them. */
+  .work-thumbs { display: none; }
+}
+@media (max-width: 520px) {
+  .work-status { margin-left: 0; }
+  .work-stats { grid-template-columns: 1fr 1fr; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .project-shot img { transition: none; }
-  .project-card:hover .project-shot img { transform: none; }
+  .work-shot img, .work-thumbs img, .more-shot img, .work-cta span { transition: none; }
+  .work-shot:hover img, .more-shot:hover img, .work-cta:hover span { transform: none; }
 }

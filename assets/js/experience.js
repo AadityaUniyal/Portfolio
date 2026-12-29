@@ -88,7 +88,7 @@
     // threshold 0 + a bottom margin: a fixed ratio (e.g. 0.12) can never be reached by a
     // section taller than ~8 screens, which is what the projects grid becomes on phones.
     }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.section, .project-card, .experience-card, .edu-card, .contact-card').forEach((el) => {
+    document.querySelectorAll('.section, .work-row, .more-card, .experience-card, .edu-card, .contact-card').forEach((el) => {
       el.classList.add('story-reveal');
       reveal.observe(el);
     });
@@ -128,24 +128,6 @@
     }, { rootMargin: matchMedia('(max-width: 720px)').matches ? '-58% 0px -26% 0px' : '-42% 0px -42% 0px', threshold: [0, 0.2, 0.5, 0.8] });
     chapters.forEach((chapter) => chapterObserver.observe(chapter));
   }
-
-  document.querySelectorAll('.project-card[data-project-id]').forEach((card) => {
-    card.addEventListener('pointermove', (event) => {
-      const bounds = card.getBoundingClientRect();
-      card.style.setProperty('--card-x', `${event.clientX - bounds.left}px`);
-      card.style.setProperty('--card-y', `${event.clientY - bounds.top}px`);
-    });
-    const id = card.dataset.projectId;
-    const actions = card.querySelector('.project-actions');
-    if (!actions) return;
-    const link = document.createElement('a');
-    link.className = 'case-study-link';
-    link.href = `projects/${id}.html`;
-    link.textContent = 'Read case study ↗';
-    actions.prepend(link);
-    // The plain text link in the markup is the no-JS fallback; one call to action per card is enough.
-    card.querySelector('.project-case-link')?.remove();
-  });
 
   const progress = document.querySelector('.reading-progress');
   if (progress) {
