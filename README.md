@@ -67,6 +67,21 @@ Portfolio/
 └── serve.py, start-server.bat       # Local dev server
 ```
 
+## Hero avatar
+
+A stylised 3D figure built from simple shapes in three.js; there is no model file. It is progressive enhancement: the hero shows the photo until the figure is ready, and keeps the photo when the visitor prefers reduced motion, saves data, has fewer than 4 cores or 4 GB of memory, or has no WebGL.
+
+- `assets/js/avatar.js` decides whether to load it (after the page has loaded and the browser is idle), places it in the hero, turns it as the hero scrolls away, docks it in the right-hand margin on wide screens and changes its pose per section. The dock only appears when the margin is at least 80 px wide, and visitors can close it.
+- `assets/js/avatar-scene.js` builds the figure and its poses. To use a real avatar later (a GLB from Avaturn or VRoid, say), keep its interface and replace `buildFigure()`.
+- `assets/vendor/three-avatar.min.js` is three.js r188, cut down to the classes listed in `tools/three-avatar-entry.js` (about 137 kB gzipped). Rebuild it after changing that list:
+
+```bash
+npm install three@0.188.0 esbuild
+npx esbuild tools/three-avatar-entry.js --bundle --format=esm --minify --legal-comments=eof --target=es2020 --outfile=assets/vendor/three-avatar.min.js
+```
+
+Test switches: `?avatar=0` turns it off, `?avatar=1` skips the device checks.
+
 ## Maintenance
 
 - **LeetCode stats:** the section fetches live numbers in the browser and falls back to `assets/data/leetcode.json`. Refresh the fallback with `python tools/update_leetcode.py`.

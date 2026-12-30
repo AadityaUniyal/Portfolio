@@ -1,0 +1,108 @@
+/* Hero avatar (assets/js/avatar.js). Nothing here applies until the 3D figure has loaded:
+   the .has-avatar class is added by the script, so without it the photo hero is unchanged. */
+
+.avatar-stage {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  width: min(128%, 540px);
+  aspect-ratio: 0.88;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+}
+.avatar-stage::before {
+  /* a soft pool of light behind the figure */
+  content: "";
+  position: absolute;
+  inset: 16% 14% 10%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(158, 212, 195, 0.16), transparent 68%);
+  filter: blur(18px);
+}
+.avatar-canvas { display: block; width: 100%; height: 100%; }
+
+.has-avatar .avatar-stage { animation: avatarIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+.has-avatar .portrait-frame { visibility: hidden; }
+.has-avatar .hero-sculpture-scene { opacity: 0.35; }
+
+@keyframes avatarIn {
+  from { opacity: 0; transform: translate(-50%, -46%) scale(0.94); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* The real photo, kept beside the figure. */
+.avatar-real {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 4%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0.4rem 0.85rem 0.4rem 0.4rem;
+  border: 1px solid var(--line, rgba(241, 238, 226, 0.1));
+  border-radius: 999px;
+  background: rgba(12, 14, 12, 0.78);
+  backdrop-filter: blur(8px);
+  animation: avatarRealIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+}
+.avatar-real img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: center 20%; }
+.avatar-real figcaption {
+  color: var(--ink-2, #b5b4ad);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@keyframes avatarRealIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Docked: a small figure in the corner that changes pose per section. */
+.avatar-dock {
+  position: fixed;
+  z-index: 900;
+  right: 8px;
+  bottom: 1.25rem;
+  width: var(--dock-w, 150px);
+  height: calc(var(--dock-w, 150px) * 1.15);
+  border: 1px solid var(--line, rgba(241, 238, 226, 0.1));
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 50% 70%, rgba(158, 212, 195, 0.12), rgba(12, 14, 12, 0.8) 70%);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(16px) scale(0.92);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.avatar-dock.is-in { opacity: 1; transform: none; }
+.avatar-dock .avatar-canvas { border-radius: inherit; }
+.avatar-dock-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line, rgba(241, 238, 226, 0.1));
+  border-radius: 50%;
+  background: rgba(12, 14, 12, 0.85);
+  color: var(--ink-2, #b5b4ad);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.avatar-dock:hover .avatar-dock-close,
+.avatar-dock-close:focus-visible { opacity: 1; }
+
+@media (max-width: 1024px) {
+  .avatar-stage { width: min(100%, 420px); }
+}
+@media (max-width: 760px) {
+  .avatar-stage { width: min(92vw, 360px); }
+  .avatar-real { bottom: 0; }
+  .avatar-real img { width: 38px; height: 38px; }
+}
